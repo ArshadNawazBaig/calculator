@@ -3,9 +3,10 @@ import {advancedMathAlgorithms,runAdvancedMath} from "./math-advanced-engine";
 import {triangleSides} from "./geometry";
 import {solidGeometry} from './solid-geometry';
 import {simplifyExactRatio} from './exact-ratio';
+import {commonIntegerResult, factorPairs} from './integer-factors';
 import {extraMathAlgorithms,runExtraMath} from "./math-extra-engine";
 import Decimal from "decimal.js";
-import {num,positive,integer,list,gcd,factorial,choose,summarize,normalCdf,normalSf,invNormal,result} from "./helpers";
+import {num,positive,integer,list,factorial,choose,summarize,normalCdf,normalSf,invNormal,result} from "./helpers";
 import {distributionCdf,distributionSf,inverseStudent} from "./distributions";
 import {metric as m,numericTextMetric as textMetric,type Values,type Result} from "./types";
 function bigGcd(a:bigint,b:bigint):bigint{a=a<0n?-a:a;b=b<0n?-b:b;while(b)[a,b]=[b,a%b];return a;}
@@ -36,8 +37,9 @@ export async function run(op:string,v:Values,context:ExpressionContext={}):Promi
  if(op==="log"){const x=positive(N("value")),b=positive(N("base"));if(b===1)throw new Error("Logarithm base cannot be one.");return result(m("Logarithm",Math.log(x)/Math.log(b)));}
  if(op==="half-life"){const f=2**(-N("time")/positive(N("half")));return result(m("Remaining quantity",N("initial")*f),m("Remaining percentage",f*100,"percent"),m("Decayed quantity",N("initial")*(1-f)));}
  if(op==="half-life-solve"){const a=positive(N("initial")),b=positive(N("remaining"));if(b>=a)throw new Error("Remaining quantity must be smaller than the initial quantity.");return result(m("Half-life",positive(N("time"))*Math.LN2/Math.log(a/b)));}
- if(["gcd","lcm","common-factors"].includes(op)){const a=list(v.data).map(n=>integer(n,-1e12,1e12));const g=a.reduce(gcd);if(op==="gcd")return result(m("Greatest common factor",g));if(op==="lcm"){const l=a.reduce((x,y)=>x===0||y===0?0:Math.abs(x/gcd(x,y)*y));if(!Number.isSafeInteger(l))throw new Error("Result exceeds exact integer range.");return result(m("Least common multiple",l));}if(g===0)throw new Error("Zero has infinitely many integer factors.");return result(m("Common factors",factors(g).join(", ")));}
- if(op==="factors"||op==="prime-factors"){let x=integer(N("value"),1,1e12);if(op==="factors")return result(m("Factors",factors(x).join(", ")),m("Factor count",factors(x).length));const p=[];for(let d=2;d*d<=x;d+=(d===2?1:2)){while(x%d===0){p.push(d);x/=d;}}if(x>1)p.push(x);return result(m("Prime factorization",p.length?p.join(" × "):"1 has no prime factors"));}
+ if(op==="gcd"||op==="lcm"||op==="common-factors")return commonIntegerResult(op,v.data);
+ if(op==="factors")return factorPairs(N("value"));
+ if(op==="prime-factors"){let x=integer(N("value"),1,1e12);const p=[];for(let d=2;d*d<=x;d+=(d===2?1:2)){while(x%d===0){p.push(d);x/=d;}}if(x>1)p.push(x);return result(m("Prime factorization",p.length?p.join(" × "):"1 has no prime factors"));}
  if(op==="long-division"){const a=integer(N("dividend"),0,1e12),b=integer(N("divisor"),1,1e12);return result(m("Quotient",Math.floor(a/b)),m("Remainder",a%b),m("Decimal",a/b));}
  if(op==="round"){const x=safeDecimal(v.value);let digits=integer(N("digits"),0,15);if(v.method==="significant"){digits=positive(digits,"Significant figures");return result(m("Rounded value",x.toSignificantDigits(digits,Decimal.ROUND_HALF_UP).toString()));}return result(m("Rounded value",x.toDecimalPlaces(digits,Decimal.ROUND_HALF_UP).toFixed(digits)));}
  if(op==="scientific-notation"){const x=safeDecimal(v.value);return result(m("Scientific notation",x.toExponential()),m("Decimal form",x.toFixed()));}
@@ -90,6 +92,5 @@ export async function run(op:string,v:Values,context:ExpressionContext={}):Promi
  if(op==="matrix"){const math=await import("mathjs");const parse=(s:string)=>{const a=s.trim().split(/\n|;/).map(row=>list(row));if(!a.length||a.length>10||a[0].length>10||a.some(row=>row.length!==a[0].length))throw new Error("Use a rectangular matrix no larger than 10 × 10.");return a;};const a=parse(v.a),operation=v.operation;if(operation==="determinant")return result(m("Determinant",Number(math.det(a))));const b=["add","subtract","multiply"].includes(operation)?parse(v.b):[];const value=operation==="add"?math.add(a,b):operation==="subtract"?math.subtract(a,b):operation==="multiply"?math.multiply(a,b):operation==="scale"?math.multiply(a,N("scalar")):operation==="power"?math.pow(a,integer(N("power"),0,1000)):operation==="transpose"?math.transpose(a):math.inv(a);const arr=(Array.isArray(value)?value:(value as {toArray:()=>unknown}).toArray()) as number[][];return {metrics:[textMetric("Result",arr.map(row=>row.join("  ")).join("\n"))],table:{headers:arr[0].map((_,i)=>`Column ${i+1}`),rows:arr}};}
  throw new Error("This calculation mode is not available.");
 }
-function factors(x:number){const a=[],b=[];for(let i=1;i*i<=x;i++){if(x%i===0){a.push(i);if(i*i!==x)b.push(x/i);}}return [...a,...b.reverse()];}
 
 function safeDecimal(value:string){if(value.length>256)throw new Error("Use a shorter number.");const x=new Decimal(value);if(!x.isFinite()||Math.abs(x.e)>10000)throw new Error("Enter a finite number with an exponent within ±10,000.");return x;}

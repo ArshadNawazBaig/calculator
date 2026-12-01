@@ -36,6 +36,44 @@ it('samples the complete decimal grid without rejection loops or lexical sorting
   expect(out.metrics[0].value).toBe('-0.02, -0.01, 0.00, 0.01, 0.02');
 });
 async function run(slug:string,id:string,values:Values){const mode=definitionMap.get(slug)!.modes.find(m=>m.id===id)!;return calculate('math',mode,{...defaults(mode),...values});}
+describe('integer calculator breakdowns', () => {
+  it('shows how each pair contributes to the running LCM', async () => {
+    const answer = await run('lcm-calculator', 'numbers', {data: '-12, 18, 24'});
+    expect(answer.metrics[0].value).toBe(72);
+    expect(answer.table?.rows).toEqual([[6, '(12 ÷ 6) × 18 = 36'], [12, '(36 ÷ 12) × 24 = 72']]);
+    expect((await run('lcm-calculator', 'numbers', {data: '-12'})).metrics[0].value).toBe(12);
+    const large = '1000000000000,999999999999';
+    await expect(run('lcm-calculator', 'numbers', {data: large})).rejects.toThrow('exact integer range');
+    expect((await run('lcm-calculator', 'numbers', {data: large + ',0'})).metrics[0].value).toBe(0);
+  });
+
+  it('continues calculating after the displayed steps', async () => {
+    const values = [...Array<number>(21).fill(2), 3];
+    const answer = await run('lcm-calculator', 'numbers', {data: values.join(',')});
+    expect(answer.table?.rows).toHaveLength(20);
+    expect(answer.notes?.[0]).toContain('first 20');
+    expect(answer.metrics[0].value).toBe(6);
+  });
+
+  it('lists each positive factor pair once, including the square root', async () => {
+    const answer = await run('factor-calculator', 'factor', {value: '36'});
+    expect(answer.metrics.map(item => item.value)).toEqual(['1, 2, 3, 4, 6, 9, 12, 18, 36', 9]);
+    expect(answer.table?.rows).toEqual([[1, 36], [2, 18], [3, 12], [4, 9], [6, 6]]);
+    expect((await run('factor-calculator', 'factor', {value: '1'})).table?.rows).toEqual([[1, 1]]);
+  });
+
+  it('distinguishes the complete list of common factors from the GCF and verifies signed inputs', async () => {
+    const data = '-12,0,18';
+    const common = await run('common-factor-calculator', 'numbers', {data});
+    expect(common.metrics.map(item => item.value)).toEqual(['1, 2, 3, 6', 6]);
+    const greatest = await run('gcf-calculator', 'numbers', {data});
+    expect(greatest.table?.rows).toEqual([[-12, 6, -2], [0, 6, 0], [18, 6, 3]]);
+    expect((await run('common-factor-calculator', 'numbers', {data: '-6'})).metrics[0].value).toBe('1, 2, 3, 6');
+    expect((await run('gcf-calculator', 'numbers', {data: '0,0'})).table).toBeUndefined();
+    await expect(run('common-factor-calculator', 'numbers', {data: '0,0'})).rejects.toThrow('infinitely many');
+    await expect(run('gcf-calculator', 'numbers', {data: ' , ; '})).rejects.toThrow('Enter numbers');
+  });
+});
 it('normalizes mixed dimension units with dimensional result labels',async()=>{
   const out=await run('area-calculator','rectangle',{a:'12',aUnit:'in',b:'1',bUnit:'ft',outputUnit:'ft'});
   expect(out.metrics[0].value).toBeCloseTo(1,12);expect(out.metrics[0].unit).toBe('ft²');

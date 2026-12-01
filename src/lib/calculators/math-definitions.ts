@@ -30,8 +30,24 @@ add("exponent-calculator","Raise a number to a power and handle negative or frac
 add("root-calculator","Find square, cube, and nth roots of a real number.",[mode("root","Nth root","root",[n("value","Number",27),n("degree","Root degree",3,undefined,1,1000)],"Nth root = value ^ (1/n).","Negative values have real odd roots; even roots of negative values are complex and outside this mode.")]);
 add("log-calculator","Calculate a logarithm in any valid positive base.",[mode("log","Logarithm","log",[n("value","Number",1000,undefined,0),n("base","Base",10,undefined,0)],"log_b(x) = ln(x) / ln(b).","The argument and base must be positive, and the base cannot equal one.")]);
 add("half-life-calculator","Calculate exponential decay, remaining quantity, or half-life.",[mode("remaining","Remaining quantity","half-life",[n("initial","Initial quantity",100,undefined,0),n("half","Half-life",10,"time units",0),n("time","Elapsed time",20,"same units",0)],"N(t) = N₀ × 2^(−t / half-life).","Use the same unit for half-life and elapsed time."),mode("solve","Find half-life","half-life-solve",[n("initial","Initial quantity",100,undefined,0),n("remaining","Remaining quantity",25,undefined,0),n("time","Elapsed time",20,undefined,0)],"Half-life = t × ln(2) / ln(N₀/N).","This mode assumes a positive quantity that decreases exponentially.")]);
-for(const [slug,algorithm,description] of [["lcm-calculator","lcm","Find the least common multiple of a set of whole numbers."],["gcf-calculator","gcd","Find the greatest common factor of whole numbers."],["common-factor-calculator","common-factors","List factors shared by all entered whole numbers."]] as const){add(slug,description,[mode("numbers","Whole numbers",algorithm,[t("data","Whole numbers","12, 18, 24","textarea")],"gcd(a,b) = gcd(b, a mod b); lcm(a,b) = |a × b| / gcd(a,b).","The Euclidean algorithm finds the greatest common divisor. Factor lists contain positive factors.")]);}
-for(const [slug,algorithm] of [["factor-calculator","factors"],["prime-factorization-calculator","prime-factors"]] as const){add(slug,"Break a positive integer into factors and prime factors.",[mode("factor","Integer factorization",algorithm,[n("value","Positive integer",360,undefined,1,1000000000000)],"Test integer divisors up to √n, then divide repeatedly to obtain prime factors.","The input is limited to one trillion to keep trial division responsive.")]);}
+for (const [slug, algorithm, description] of [
+  ["lcm-calculator", "lcm", "Find the least common multiple of a set of whole numbers."],
+  ["gcf-calculator", "gcd", "Find the greatest common factor of whole numbers."],
+  ["common-factor-calculator", "common-factors", "List factors shared by all entered whole numbers."],
+] as const) {
+  const numbers = t("data", "Whole numbers", "12, 18, 24", "textarea", "Separate integers with commas, spaces or new lines.");
+  add(slug, description, [mode("numbers", "Whole numbers", algorithm, [numbers],
+    "gcd(a,b) = gcd(b, a mod b); lcm(a,b) = |a × b| / gcd(a,b).",
+    "The Euclidean algorithm finds the greatest common divisor. Factor lists contain positive factors.")]);
+}
+for (const [slug, algorithm, formula] of [
+  ["factor-calculator", "factors", "If d divides n, the paired factor is n ÷ d."],
+  ["prime-factorization-calculator", "prime-factors", "Test integer divisors up to √n, then divide repeatedly to obtain prime factors."],
+] as const) {
+  add(slug, "Break a positive integer into factors and prime factors.", [mode("factor", "Integer factorization", algorithm,
+    [n("value", "Positive integer", 360, undefined, 1, 1e12)], formula,
+    "The input is limited to one trillion to keep trial division responsive.")]);
+}
 add("long-division-calculator","Divide two integers and see the quotient and remainder.",[mode("divide","Long division","long-division",[n("dividend","Dividend",125,undefined,0,1e12),n("divisor","Divisor",7,undefined,1,1e12)],"Dividend = divisor × quotient + remainder.","The remainder is nonnegative and smaller than the positive divisor.")]);
 add("rounding-calculator","Round a number to decimal places or significant figures.",[mode("round","Round a number","round",[t("value","Number","123.4567"),n("digits","Digits",2,undefined,0,15),s("method","Rounding",[["decimal","Decimal places"],["significant","Significant figures"]])],"Decimal rounding selects the closest multiple of 10^(−digits).","Decimal arithmetic avoids binary floating-point surprises at decimal halfway points. Halfway values round away from zero.")]);
 add("scientific-notation-calculator","Convert between decimal and scientific notation.",[mode("notation","Scientific notation","scientific-notation",[t("value","Number","123456789")],"Scientific notation writes a number as a × 10ⁿ, with 1 ≤ |a| < 10.","For zero, the mantissa and exponent are both zero.")]);
