@@ -1,4 +1,6 @@
 import {describe, expect, it} from 'vitest';
+import calculatorContent from '@/data/calculator-content.json';
+import {guides} from '@/data/guides';
 import {payAndBorrowingGuides, payAndBorrowingGuideCalculators} from '@/data/guides/pay-and-borrowing-guides';
 import {calculate} from '@/lib/calculators/engine';
 import {definitionMap} from '@/lib/calculators/registry';
@@ -9,6 +11,38 @@ async function run(slug: string, id: string, values: Values) {
   return calculate('finance', mode, {...defaults(mode), ...values});
 }
 const value = (result: Result, label: string) => Number(result.metrics.find(metric => metric.label === label)!.value);
+
+describe('monthly housing budget examples', () => {
+  const dollars = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
+
+  it('reproduces the principal, interest and escrow figures in the mortgage guide', async () => {
+    const output = await run('mortgage-calculator', 'repayment', {
+      price: '400000', down: '20', rate: '6.5', years: '30',
+      tax: '2400', insurance: '1200', hoa: '0', pmi: '0', other: '0',
+    });
+    const guide = guides['understanding-mortgage-payments'].sections.flatMap(section => section.paragraphs).join(' ');
+    const payment = value(output, 'Regular monthly payment');
+    const budget = value(output, 'Initial monthly ownership cost');
+    expect(budget - payment).toBeCloseTo(300, 8);
+    expect(guide).toContain(dollars.format(payment));
+    expect(guide).toContain(dollars.format(budget));
+  });
+
+  it('reproduces the VA example with a manually entered financed fee and annual ownership costs', async () => {
+    const output = await run('va-mortgage-calculator', 'ownership-comparison', {
+      policySource: 'manual', homePrice: '250000', baseLoanAmount: '250000',
+      manualUpfrontRate: '2.15', financeUpfrontFee: 'yes', nominalAprPercent: '6', termMonths: '360',
+      ownershipCosts: JSON.stringify([
+        {name: 'Property tax', unit: 'annualDollars', amount: 2400, growthPercent: 0},
+        {name: 'Home insurance', unit: 'annualDollars', amount: 1200, growthPercent: 0},
+      ]),
+    });
+    const copy = calculatorContent['va-mortgage-calculator'].sections.flatMap(section => section.paragraphs).join(' ');
+    expect(value(output, 'Note principal')).toBe(255375);
+    expect(copy).toContain(dollars.format(value(output, 'Contractual monthly P&I')));
+    expect(copy).toContain(dollars.format(value(output, 'Initial required monthly budget')));
+  });
+});
 
 describe('salary comparison guide', () => {
   it('distinguishes paid leave from unpaid leave in the two-offer comparison', async () => {

@@ -6140,7 +6140,7 @@
     "seoTitle": "Love Calculator: Name-Match Game for Fun"
   },
   "mortgage-calculator": {
-    "description": "Estimate US fixed-rate mortgage payments and ownership costs, and compare monthly, annual or dated extra principal payments.",
+    "description": "Estimate a US mortgage payment with property tax, homeowners insurance, PMI and HOA dues. See principal and interest separately and compare extra payments.",
     "faqs": [
       {
         "question": "Can I compare dated extras and a biweekly schedule?",
@@ -6171,6 +6171,10 @@
           "Use the dated-extra-payment method when additional principal begins in a particular month. The ownership-cost worksheet gives each expense its own growth assumption, which is useful when insurance and property taxes do not rise together."
         ],
         "links": [
+          {
+            "label": "What makes up a mortgage payment?",
+            "href": "/guides/understanding-mortgage-payments"
+          },
           {
             "label": "CFPB guide to the Loan Estimate",
             "href": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/"
@@ -6261,7 +6265,7 @@
         ]
       }
     ],
-    "seoTitle": "Mortgage Calculator: Payments & Amortization"
+    "seoTitle": "Mortgage Calculator with Taxes and Insurance"
   },
   "mortgage-amortization-calculator": {
     "description": "See how mortgage payments divide between principal and interest, and how extra payments change the balance and payoff schedule.",
@@ -8189,7 +8193,7 @@
     "seoTitle": "FHA Loan Calculator: Payments, Fees & Mortgage Insurance"
   },
   "va-mortgage-calculator": {
-    "description": "Estimate VA purchase or refinance funding fees and payments, using the selected fee tier, financing choice and verified exemption assumptions.",
+    "description": "Estimate a VA loan payment and funding fee. Use the ownership-cost worksheet to include property taxes, homeowners insurance and HOA dues in your monthly budget.",
     "faqs": [
       {
         "question": "Does the calculator choose a funding-fee tier?",
@@ -8265,9 +8269,14 @@
       {
         "title": "Compare payment schedules without dropping ownership expenses",
         "paragraphs": [
+          "In the ownership-cost worksheet, choose manual fees and enter a $250,000 base loan. Financing the example fee of 2.15% gives a $255,375 balance. At 6% for 360 months, principal and interest are $1,531.10 a month. Annual property tax of $2,400 and homeowners insurance of $1,200 add $300 a month. With no HOA dues, the first monthly budget is $1,831.10.",
           "The ownership comparison keeps program fees, loan payments and recurring housing costs on separate timelines. Evaluate the same holding period for both choices, and include costs that continue after mortgage payoff. A smaller financed principal and a smaller cash requirement are different objectives."
         ],
         "links": [
+          {
+            "label": "Add taxes and insurance to a VA payment",
+            "href": "/va-mortgage-calculator#mode-ownership-comparison"
+          },
           {
             "label": "Use the VA policy inputs",
             "href": "/va-mortgage-calculator#mode-policy"
@@ -8285,7 +8294,7 @@
         ]
       }
     ],
-    "seoTitle": "VA Mortgage Calculator: Payments & Funding Fees"
+    "seoTitle": "VA Mortgage Calculator with Taxes, Insurance and Funding Fee"
   },
   "down-payment-calculator": {
     "description": "Calculate down-payment cash, a purchase-price budget or a savings timeline while allowing for entered closing costs.",

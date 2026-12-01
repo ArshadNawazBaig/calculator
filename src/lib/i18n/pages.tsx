@@ -166,7 +166,7 @@ export function localizedPage(locale: Locale) {
       const initial = def && !noInitialExampleTools.has(tool.slug) ? await calculate(tool.category, def.modes[0], defaults(def.modes[0])) : null;
       return <>
         <PageHero eyebrow={`${t(category.name)} · ${t('Free online tool')}`} title={t(route.title)} description={t(route.description)} breadcrumbs={[{label:t(category.name),href:`/calculators/${tool.category}`},{label:t(route.title)}]}>
-          {guide?.publishedAt && <CalculatorGuideByline publishedAt={guide.publishedAt} modifiedAt={guide.modifiedAt} locale={locale} messages={messages}/>}
+          {def && <CalculatorGuideByline publishedAt={guide?.publishedAt} modifiedAt={guide?.modifiedAt} showOperator={tool.category === 'finance'} locale={locale} messages={messages}/>}
         </PageHero>
         <TranslationMessages messages={cardMessages(messages,relatedTools(tool))}><div className="container tool-page page-content">
           {def&&isStudentCalculator(tool.slug)&&<StudentTools compact locale={locale} messages={messages}/>}
@@ -179,7 +179,7 @@ export function localizedPage(locale: Locale) {
           {tool.slug === 'real-estate-calculator' && <DirectoryGuidance path="/calculators/finance/mortgage-and-real-estate" messages={messages} locale={locale}/>}
           <div className="tool-reading">{def&&<CalculatorArticle definition={def} initial={initial} currency={currency} messages={messages} locale={locale} title={t(route.title)}/>}<aside className="related-tools"><h2>{t('Related calculators')}</h2><div className="related-card-grid">{relatedTools(tool).map(item => <CalculatorCard key={item.slug} tool={calculatorCardData(item)} size="compact"/>)}</div>{def&&<MethodologyNote messages={messages}/>}</aside></div>
           {def&&<CalculatorGuideArticleData slug={tool.slug} title={t(getCalculatorSeoTitle(tool.slug) || route.title)} description={t(route.description)} locale={locale}/>}
-          {def&&<JsonLd data={{'@context':'https://schema.org','@type':'WebApplication',...(guide?.publishedAt ? {'@id':site.url+localizedPath(path,locale)+'#calculator'} : {}),name:t(route.title),url:site.url+localizedPath(path,locale),description:t(route.description),inLanguage:locale,applicationCategory:'UtilitiesApplication',operatingSystem:'Any',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}}/>}
+          {def&&<JsonLd data={{'@context':'https://schema.org','@type':'WebApplication','@id':site.url+localizedPath(path,locale)+'#calculator',name:t(route.title),url:site.url+localizedPath(path,locale),description:t(route.description),inLanguage:locale,creator:organizationData(),applicationCategory:'UtilitiesApplication',operatingSystem:'Any',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}}/>}
           {def&&<JsonLd data={breadcrumbData([{name:t('Home'),path:'/'},{name:t(category.name),path:`/calculators/${tool.category}`},{name:t(route.title),path}],locale)}/>}
         </div></TranslationMessages>
       </>;

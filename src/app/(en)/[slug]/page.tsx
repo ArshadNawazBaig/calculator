@@ -190,12 +190,11 @@ export default async function Page({
           { label: tool.title },
         ]}
       >
-        {guide?.publishedAt && (
-          <CalculatorGuideByline
-            publishedAt={guide.publishedAt}
-            modifiedAt={guide.modifiedAt}
-          />
-        )}
+        <CalculatorGuideByline
+          publishedAt={guide?.publishedAt}
+          modifiedAt={guide?.modifiedAt}
+          showOperator={tool.category === 'finance'}
+        />
       </PageHero>
       <div className="container tool-page page-content">
         {isStudentCalculator(slug) && (
@@ -301,7 +300,7 @@ export default async function Page({
             <CalculatorQuestions slug={slug} />
             <ToolkitArticleData definition={def} />
             <p className="editorial-note">
-              {!guide?.publishedAt && 'Prepared by Finflo. '}See our{' '}
+              See our{' '}
               <Link href="/methodology">methodology</Link> and{' '}
               <Link href="/editorial-policy">editorial policy</Link>.{' '}
               {tool.category === 'finance' || tool.category === 'health' ? (

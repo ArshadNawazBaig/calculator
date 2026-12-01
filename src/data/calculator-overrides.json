@@ -176,7 +176,10 @@
   },
   "salary-calculator": {
     "sources": [],
-    "removeSources": []
+    "removeSources": [],
+    "notes": [
+      "Use the hours you are paid for each week. Count paid leave as paid time and enter unpaid days separately when estimating annual gross pay."
+    ]
   },
   "budget-calculator": {
     "sources": [],
@@ -916,6 +919,9 @@
         "title": "American Chemical Society guide to water displacement",
         "url": "https://www.acs.org/middleschoolchemistry/lessonplans/chapter3/lesson2.html"
       }
+    ],
+    "notes": [
+      "Measure the inside dimensions for tank capacity. A partially filled horizontal cylinder needs a separate calculation using the liquid level."
     ]
   },
   "square-footage-calculator": {
@@ -1020,6 +1026,9 @@
         "title": "NIST Handbook 44, 2026, Appendix C",
         "url": "https://www.nist.gov/document/2026-nist-handbook-44-appendix-c"
       }
+    ],
+    "notes": [
+      "Use the separate feet and inches fields for mixed units. Five feet six inches is 5 feet and 6 inches, or 5.5 decimal feet."
     ]
   },
   "engine-horsepower-calculator": {
@@ -1158,6 +1167,60 @@
     "removeSources": [
       "https://www.consumerfinance.gov/owning-a-home/",
       "https://www.investor.gov/use-financial-tools-and-calculators"
+    ]
+  },
+  "area-calculator": {
+    "sources": [],
+    "notes": [
+      "For an irregular boundary, divide the outline into shapes that do not overlap. Subtract cutouts such as doors from the total area."
+    ]
+  },
+  "ratio-calculator": {
+    "sources": [],
+    "notes": [
+      "When a ratio compares two lengths, convert them to the same unit first. Keep the quantities in the same order when scaling."
+    ]
+  },
+  "molecular-weight-calculator": {
+    "sources": [],
+    "notes": [
+      "Use the formula on the sample label, including any water of hydration. The calculation uses average atomic weights."
+    ]
+  },
+  "apr-calculator": {
+    "sources": [],
+    "notes": [
+      "Enter the upfront finance charges included in the lender’s APR disclosure. Changing the fees while keeping the interest rate fixed changes the calculated APR."
+    ]
+  },
+  "time-duration-calculator": {
+    "sources": [],
+    "notes": [
+      "Clock times alone do not identify daylight-saving changes. For an interval across a clock change, convert both endpoints to UTC before subtracting."
+    ]
+  },
+  "date-calculator": {
+    "sources": [],
+    "notes": [
+      "Choose whether the end date counts. For a business-day result, check the working week and any holidays for the location you are using."
+    ]
+  },
+  "rounding-calculator": {
+    "sources": [],
+    "notes": [
+      "Choose the tie rule before rounding a value exactly halfway between two possible results. Round once at the end when working through several steps."
+    ]
+  },
+  "scientific-notation-calculator": {
+    "sources": [],
+    "notes": [
+      "Keep the unrounded coefficient for later steps. Round the final result to the precision supported by the original measurements."
+    ]
+  },
+  "lcm-calculator": {
+    "sources": [],
+    "notes": [
+      "An LCM gives the repeat interval for whole-number cycles. To use it as the next meeting time, the cycles must start together."
     ]
   }
 }

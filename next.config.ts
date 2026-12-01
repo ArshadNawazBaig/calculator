@@ -1,4 +1,26 @@
 import type { NextConfig } from "next";
+
+// The App Router prerenders inline hydration scripts. A request nonce would require
+// dynamic rendering. Block inline event handlers and restrict external script origins.
+const dev = process.env.NODE_ENV === 'development';
+const analytics = process.env.NEXT_PUBLIC_INDEXABLE === 'true' &&
+  /^[a-f0-9]{32}$/i.test(process.env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN?.trim() ?? '');
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'" + (dev ? " 'unsafe-eval'" : '') +
+    (analytics ? ' https://static.cloudflareinsights.com' : ''),
+  "script-src-attr 'none'",
+  "style-src 'self' 'unsafe-inline'",
+  // Authors can publish HTTPS images from other hosts in blog posts.
+  "img-src 'self' https: data: blob:",
+  "font-src 'self'",
+  "connect-src 'self'" + (analytics ? ' https://cloudflareinsights.com' : '') + (dev ? ' ws: wss:' : ''),
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
+
 const config: NextConfig = {
   poweredByHeader: false,
   turbopack: { resolveAlias: { buffer: { browser: "buffer/" } } },
@@ -17,6 +39,21 @@ const config: NextConfig = {
   },
   async headers() {
     return [{
+      source: '/:path*',
+      headers: [
+        {key: 'Content-Security-Policy', value: contentSecurityPolicy},
+        {key: 'X-Frame-Options', value: 'DENY'},
+        {key: 'Cross-Origin-Opener-Policy', value: 'same-origin'},
+        {key: 'Cross-Origin-Resource-Policy', value: 'same-origin'},
+        {key: 'X-Content-Type-Options', value: 'nosniff'},
+        {key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin'},
+        {key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()'},
+      ],
+    }, {
+      // Public illustrations and social cards can be displayed on other sites.
+      source: '/:image((?:(?:avatars|home-images|illustrations)/.*|[^/]+)\\.(?:png|jpe?g|gif|webp|avif|svg|ico))',
+      headers: [{key: 'Cross-Origin-Resource-Policy', value: 'cross-origin'}],
+    }, {
       source: '/:path*',
       has: [{type: 'host', value: 'finflo\\.org'}],
       headers: [{key: 'Strict-Transport-Security', value: 'max-age=2592000'}],

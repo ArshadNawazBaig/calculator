@@ -26,11 +26,13 @@ function guideDate(date: string, locale: Locale = 'en') {
 export function CalculatorGuideByline({
   publishedAt,
   modifiedAt,
+  showOperator = false,
   locale = 'en',
   messages = {},
 }: {
-  publishedAt: string;
-  modifiedAt: string;
+  publishedAt?: string;
+  modifiedAt?: string;
+  showOperator?: boolean;
   locale?: Locale;
   messages?: Dictionary;
 }) {
@@ -43,14 +45,26 @@ export function CalculatorGuideByline({
           {site.name}
         </Link>
       </span>
-      <span>
-        {t('Published')}{' '}
-        <time dateTime={publishedAt}>{guideDate(publishedAt, locale)}</time>
-      </span>
-      <span>
-        {t('Updated')}{' '}
-        <time dateTime={modifiedAt}>{guideDate(modifiedAt, locale)}</time>
-      </span>
+      {showOperator && (
+        <span>
+          {t('Site operator')}{' '}
+          <Link href={localizedPath('/about#erush', locale)}>
+            {t('Erush, CFO')}
+          </Link>
+        </span>
+      )}
+      {publishedAt && (
+        <span>
+          {t('Published')}{' '}
+          <time dateTime={publishedAt}>{guideDate(publishedAt, locale)}</time>
+        </span>
+      )}
+      {publishedAt && modifiedAt && (
+        <span>
+          {t('Updated')}{' '}
+          <time dateTime={modifiedAt}>{guideDate(modifiedAt, locale)}</time>
+        </span>
+      )}
     </p>
   );
 }
