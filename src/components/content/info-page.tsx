@@ -3,15 +3,21 @@ import {InformationInsight} from './information-insight';
 import {GuideIllustration} from './guide-illustration';
 import Link from '@/components/i18n/link';
 import type {InfoPage as Content} from '@/data/information';
+import {SocialLinks} from '@/components/ui/social-links';
 import {PageHero} from './page-hero';
 import styles from './explanation.module.css';
 
 export function InfoPage({page,guide=false,highlight,slug,tools=[],messages={},locale='en'}:{page:Content;guide?:boolean;highlight?:string;slug?:string;tools?:{label:string;href:string}[];messages?:Dictionary;locale?:Locale}){
   const t=translator(messages);
+  const [lead = page.description, ...introParagraphs] = page.paragraphs ?? [];
+  const isAbout = !guide && slug === 'about';
   return <>
-    <PageHero eyebrow={guide?t('THE FINFLO GUIDE'):t('FINFLO · CLEAR BY DESIGN')} title={t(page.title)} description={t(page.description)} highlight={highlight} breadcrumbs={[...(guide?[{label:t('Guides'),href:'/guides'}]:[]),{label:t(page.title)}]}/>
+    <PageHero eyebrow={guide?t('THE FINFLO GUIDE'):t('FINFLO · CLEAR BY DESIGN')} title={t(page.title)} description={t(lead)} highlight={isAbout ? 'Finflo' : highlight} breadcrumbs={[...(guide?[{label:t('Guides'),href:'/guides'}]:[]),{label:t(page.title)}]}>
+      {isAbout && <SocialLinks headingId="about-social-title" contextHeadingId="page-title" t={t}/>}
+    </PageHero>
     <div className="container document-page page-content">
       <article className="document-body">
+        {introParagraphs.map(paragraph => <p key={paragraph}>{t(paragraph)}</p>)}
         {guide&&<p className="editorial-note"><Link href="/about">{t('Prepared by Finflo.')}</Link> <Link href="/methodology">{t('Our methodology')}</Link> · <Link href="/editorial-policy">{t('Editorial policy')}</Link></p>}
         {guide&&tools.length>0&&<nav className={styles.methodLinks} aria-label={t('Calculators for this guide')}>{tools.map(tool=><Link key={tool.href} href={tool.href}>{t(tool.label)}</Link>)}</nav>}
         {guide&&slug&&<GuideIllustration slug={slug} locale={locale} messages={messages}/>}

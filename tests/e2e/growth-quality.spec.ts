@@ -1,12 +1,31 @@
+import {readFile} from 'node:fs/promises';
 import {publishedLocales} from '../../src/lib/i18n/config';
 import {test,expect} from '@playwright/test';
 import review from '../../docs/research/editorial/copy-review-2026-10-11.json';
+import information from '../../src/data/information-content.json';
 
-test('publishes the authorized operator in every published language',async({page})=>{
+test('shows the About introduction, social profiles and operator in every published language',async({page})=>{
   const entry=review.entries.find(row=>row.source.startsWith('Finflo is operated by Erush'))!;
   for(const locale of publishedLocales) {
     await page.goto(`${locale==='en'?'':`/${locale}`}/about`);
-    await expect(page.locator('main')).toContainText(locale==='en'?entry.source:entry.translations[locale]);
+    const main = page.getByRole('main');
+    const translations: Record<string, string> = locale === 'en' ? {} :
+      JSON.parse(await readFile(`src/data/locales/content/${locale}.json`, 'utf8'));
+    for (const paragraph of information.about.paragraphs) {
+      await expect(main.getByText(locale === 'en' ? paragraph : translations[paragraph], {exact: true})).toBeVisible();
+    }
+    const footer = page.getByRole('contentinfo');
+    const socialTitle = await footer.locator('#footer-social-title').innerText();
+    const pageTitle = await main.getByRole('heading', {level: 1}).innerText();
+    const profiles = main.getByRole('navigation', {name: `${socialTitle} ${pageTitle}`, exact: true});
+    for (const platform of ['Facebook', 'Instagram', 'Pinterest', 'Quora']) {
+      const name = new RegExp('^' + platform);
+      const link = profiles.getByRole('link', {name});
+      const footerLink = footer.getByRole('link', {name});
+      await expect(link).toHaveAttribute('href', (await footerLink.getAttribute('href'))!);
+      await expect(link.locator('svg[aria-hidden="true"] use')).toHaveAttribute('href', new RegExp('#' + platform.toLowerCase() + '$'));
+    }
+    await expect(main.locator('#erush')).toContainText(locale==='en'?entry.source:entry.translations[locale]);
   }
 });
 

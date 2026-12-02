@@ -1,17 +1,9 @@
 "use client";
-import socialIcons from "@/assets/social-icons.svg";
 import {useI18n} from "@/components/i18n/provider";
 import Link from "@/components/i18n/link";
 import {Logo} from "@/components/ui/logo";
-import {SpriteIcon} from "@/components/ui/tool-icon";
+import {SocialLinks} from "@/components/ui/social-links";
 import {site} from "@/lib/site";
-
-const socialAccounts = [
-  {name: "Facebook", href: "https://www.facebook.com/share/1Hm5NHEAMX/?mibextid=wwXIfr"},
-  {name: "Instagram", href: "https://www.instagram.com/finflo.official?dmpr=MXgyZmlpMWV6Z2tiaQ%3D%3D&utm_source=qr"},
-  {name: "Pinterest", href: "https://www.pinterest.com/finfloofficial/_profile/"},
-  {name: "Quora", href: "https://www.quora.com/profile/Finflo"},
-];
 
 export function Footer() {
   const {t} = useI18n();
@@ -36,20 +28,7 @@ export function Footer() {
           <Link href="/editorial-policy">{t("Editorial policy")}</Link>
         </nav>
       </div>
-      <nav className="container footer-social" aria-labelledby="footer-social-title">
-        <strong id="footer-social-title">{t("Follow Finflo")}</strong>
-        <ul>
-          {socialAccounts.map(({name, href}) => (
-            <li key={name}>
-              <a href={href} target="_blank" rel="me noopener noreferrer">
-                <SpriteIcon sprite={socialIcons} symbol={name.toLowerCase()} size={18}
-                  viewBox="0 0 16 16" fill="currentColor" stroke="none"/>
-                {name}<span className="sr-only"> {t("(opens in a new tab)")}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <SocialLinks headingId="footer-social-title" className="container footer-social" t={t}/>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} {site.websiteName}. {t("All rights reserved.")}</span>
         <div>
