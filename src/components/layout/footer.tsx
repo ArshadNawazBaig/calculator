@@ -1,7 +1,9 @@
 "use client";
+import socialIcons from "@/assets/social-icons.svg";
 import {useI18n} from "@/components/i18n/provider";
 import Link from "@/components/i18n/link";
 import {Logo} from "@/components/ui/logo";
+import {SpriteIcon} from "@/components/ui/tool-icon";
 import {site} from "@/lib/site";
 
 const socialAccounts = [
@@ -40,6 +42,8 @@ export function Footer() {
           {socialAccounts.map(({name, href}) => (
             <li key={name}>
               <a href={href} target="_blank" rel="me noopener noreferrer">
+                <SpriteIcon sprite={socialIcons} symbol={name.toLowerCase()} size={18}
+                  viewBox="0 0 16 16" fill="currentColor" stroke="none"/>
                 {name}<span className="sr-only"> {t("(opens in a new tab)")}</span>
               </a>
             </li>
