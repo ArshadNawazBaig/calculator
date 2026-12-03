@@ -160,6 +160,11 @@ test('a 320px student calculator fits all four placements and reuses the choice 
   const acceptBox = (await accept.boundingBox())!;
   const cancelBox = (await cancel.boundingBox())!;
   const settingsBox = (await settingsLink.boundingBox())!;
+  const actionsWidth = await accept.evaluate(button => button.parentElement!.getBoundingClientRect().width);
+  expect(acceptBox.width).toBeCloseTo(actionsWidth, 0);
+  expect(cancelBox.y).toBeGreaterThanOrEqual(acceptBox.y + acceptBox.height + 8);
+  const pairCenter = (cancelBox.x + settingsBox.x + settingsBox.width) / 2;
+  expect(Math.abs(pairCenter - (acceptBox.x + acceptBox.width / 2))).toBeLessThan(1);
   expect(cancelBox.width).toBeLessThan(acceptBox.width);
   expect(cancelBox.height).toBeLessThan(acceptBox.height);
   expect(settingsBox.x).toBeGreaterThanOrEqual(cancelBox.x + cancelBox.width);

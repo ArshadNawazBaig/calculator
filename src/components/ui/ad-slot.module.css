@@ -115,6 +115,24 @@
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .actions button[aria-pressed='true'] { border-color: var(--color-ink); font-weight: 700; }
 
+@media (max-width: 600px) and (orientation: portrait) {
+  .modal { max-inline-size: 23rem; }
+  .notice { padding: clamp(1.25rem, 6vw, 1.75rem); }
+  .cookieIcon {
+    width: 2.625rem;
+    height: 2.625rem;
+    padding: .5625rem;
+    border-radius: 50%;
+    background: var(--color-selected);
+  }
+  .notice h2 { font-size: 1.5rem; }
+  .notice p { font-size: .9375rem; text-wrap: balance; }
+  .consentActions { display: flex; flex-wrap: wrap; row-gap: .75rem; }
+  .consentActions > button:first-child { flex: 0 0 100%; }
+  .consentActions .compactAction { font-size: .875rem; }
+  .consentActions a.compactAction { inline-size: 2.25rem; }
+}
+
 @media (max-width: 399px) {
   .slot[data-ad-placement='content'] {
     width: min(300px, 100vw);
