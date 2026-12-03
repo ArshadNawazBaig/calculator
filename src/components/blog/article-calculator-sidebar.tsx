@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect, useRef, type ReactNode} from 'react';
+import {AdSlot} from '@/components/ui/ad-slot';
 import styles from './blog.module.css';
 
 export function ArticleCalculatorSidebar({heading, children}: {heading: string; children: ReactNode}) {
@@ -50,5 +51,6 @@ export function ArticleCalculatorSidebar({heading, children}: {heading: string; 
     <span className="eyebrow">Keep exploring</span>
     <h2 id="article-calculators-heading">{heading}</h2>
     <div className="related-card-grid">{children}</div>
+    <AdSlot placement="sidebar"/>
   </aside>;
 }

@@ -1,4 +1,5 @@
 import { mathSearchContent } from '@/data/math-search-content';
+import { AdSlot } from '@/components/ui/ad-slot';
 import {
   CalculatorGuideByline,
   CalculatorGuideArticleData,
@@ -210,6 +211,7 @@ export default async function Page({
           currency={currency}
           privateInput={sensitiveTools.has(slug)}
         />
+        {!sensitiveTools.has(slug) && <AdSlot/>}
         <div className="tool-reading">
           <article className="document-body">
             <MathSearchAnswer slug={slug} />

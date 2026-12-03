@@ -1,4 +1,5 @@
 import {InfoPage} from '@/components/content/info-page';
+import {AdSlot} from '@/components/ui/ad-slot';
 import {FaqPage} from '@/components/content/faq-page';
 import {getFaqContent} from '@/lib/faq';
 import homeSeo from '@/data/locales/home-seo.json';
@@ -172,6 +173,7 @@ export function localizedPage(locale: Locale) {
           {def&&isStudentCalculator(tool.slug)&&<StudentTools compact locale={locale} messages={messages}/>}
           {def&&<CalculatorNavigation messages={messages}/>}
           {def ? <TranslationMessages messages={calculatorMessages(messages,tool.slug,tool.category)}><CalculatorForm key={`${locale}-${tool.slug}`} definition={def} title={t(`tool.${tool.slug}`)} category={tool.category} initial={compactDefaultExample(def.modes[0], initial)} currency={currency} privateInput={sensitiveTools.has(tool.slug)}/></TranslationMessages> : blocked[tool.slug] ? <div className="availability-panel"><h2>{t('Not available yet')}</h2><p>{t(blocked[tool.slug])}</p></div> : <ToolDirectory tools={relatedTools(tool)} grouped={false}/>}
+          {def&&!sensitiveTools.has(tool.slug)&&<AdSlot/>}
           {!def&&tool.slug==='real-estate-calculator'&&<>
             <CalculatorVisual slug={tool.slug} title={t(route.title)} locale={locale}/>
             <CalculatorExample slug={tool.slug} locale={locale} messages={messages}/>

@@ -1,4 +1,5 @@
 import {PercentageDemo} from '@/components/home/percentage-demo';
+import {AdSlot} from '@/components/ui/ad-slot';
 import {TimeCollection} from '@/components/time/time-collection';
 import {timeTools} from '@/lib/time/tools';
 import Link from '@/components/i18n/link';
@@ -37,6 +38,7 @@ export function LocalizedHome({messages}: {messages: Dictionary}) {
         <Link className={styles.categoryAll} href={category.href}>{t(category.id==='time'?'Explore time tools':category.id==='spin-wheels'?'Explore spin wheels':'All calculators')}<ChevronRight size={15}/></Link>
       </article>)}</div>
     </section>
+    <div className="container"><AdSlot/></div>
     <WheelCollection messages={messages} homepage/>
     <TimeCollection messages={messages} homepage/>
     <PlanningPathways messages={messages}/>

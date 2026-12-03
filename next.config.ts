@@ -50,6 +50,19 @@ const config: NextConfig = {
         {key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()'},
       ],
     }, {
+      // Only the isolated ad document can load Adsterra and its creative frames.
+      source: '/api/advertising/:size(160x300|300x250|320x50|728x90|native)',
+      headers: [
+        {key: 'X-Frame-Options', value: 'SAMEORIGIN'},
+        {key: 'Referrer-Policy', value: 'strict-origin'},
+        {key: 'Content-Security-Policy', value: [
+          "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox",
+          "default-src 'none'", "frame-ancestors 'self'", "base-uri 'none'", "form-action 'none'",
+          "script-src 'unsafe-inline' https://bauval.org", "style-src 'unsafe-inline' https:",
+          "frame-src https:", "img-src https: data:", "connect-src https:", "font-src https: data:",
+        ].join('; ')},
+      ],
+    }, {
       // Public illustrations and social cards can be displayed on other sites.
       source: '/:image((?:(?:avatars|home-images|illustrations)/.*|[^/]+)\\.(?:png|jpe?g|gif|webp|avif|svg|ico))',
       headers: [{key: 'Cross-Origin-Resource-Policy', value: 'cross-origin'}],
