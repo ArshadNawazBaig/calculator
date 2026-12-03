@@ -154,6 +154,7 @@ test('a 320px student calculator fits all four placements and reuses the choice 
   const accept = notice.getByRole('button', {name: 'I understand', exact: true});
   const cancel = notice.getByRole('button', {name: 'cancel', exact: true});
   const settingsLink = notice.getByRole('link', {name: 'Settings', exact: true});
+  await expect(page.locator('main')).toHaveCSS('filter', 'blur(7px)');
   await expect(cancel).toBeInViewport({ratio: 1});
   await expect(settingsLink).toBeInViewport({ratio: 1});
   await expect(settingsLink.locator('svg')).toBeVisible();
@@ -172,6 +173,7 @@ test('a 320px student calculator fits all four placements and reuses the choice 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await settingsLink.click();
   await expect(page).toHaveURL(settingsPath);
+  await expect(page.locator('main')).toHaveCSS('filter', 'none');
   await expect(page.getByRole('button', {name: 'Allow advertising cookies'})).toHaveAttribute('aria-pressed', 'false');
   await expect(page.getByRole('button', {name: 'Decline advertising cookies'})).toHaveAttribute('aria-pressed', 'false');
   await page.goBack();
@@ -182,6 +184,7 @@ test('a 320px student calculator fits all four placements and reuses the choice 
   expect(calls).toEqual([]);
   await accept.click();
   await expect(notice).toHaveCount(0);
+  await expect(page.locator('main')).toHaveCSS('filter', 'none');
   await checkFour(page, true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   for (const path of ['/', '/calculators/students', '/guides/understanding-mortgage-payments', '/blog',

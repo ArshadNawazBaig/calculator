@@ -115,6 +115,15 @@
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .actions button[aria-pressed='true'] { border-color: var(--color-ink); font-weight: 700; }
 
+@media screen and (max-width: 600px), screen and (pointer: coarse) {
+  /* Blur the inactive page directly on mobile so the fixed dialog stays crisp. */
+  body:has(> .overlay) > :is([inert], [aria-hidden='true']) { filter: blur(7px); }
+  body:has(> .overlay) > .overlay {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 @media (max-width: 600px) and (orientation: portrait) {
   .modal { max-inline-size: 23rem; }
   .notice { padding: clamp(1.25rem, 6vw, 1.75rem); }
