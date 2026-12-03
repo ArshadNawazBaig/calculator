@@ -175,6 +175,9 @@ test('a 320px student calculator fits all four placements and reuses the choice 
   await expect(page.getByRole('button', {name: 'Allow advertising cookies'})).toHaveAttribute('aria-pressed', 'false');
   await expect(page.getByRole('button', {name: 'Decline advertising cookies'})).toHaveAttribute('aria-pressed', 'false');
   await page.goBack();
+  await page.setViewportSize({width: 568, height: 245});
+  await checkCentered(page, notice);
+  await page.setViewportSize({width: 320, height: 720});
   await checkCentered(page, notice);
   expect(calls).toEqual([]);
   await accept.click();
