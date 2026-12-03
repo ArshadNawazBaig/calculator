@@ -52,6 +52,7 @@ export async function TimePage({path = '/time', locale = 'en', messages = {}}: {
           {!zone&&<section className={styles.answer}><h2>{t(guide.question)}</h2><p>{t(guide.answer)}</p></section>}
           {zone && <section><h2>{t('About the {place} clock', {place: zone.place})}</h2><p>{t('This page displays the current local time for {zone}. Its representative location is {place}. The clock’s date, UTC offset, and calendar information all use this selected zone.', {zone: zone.id, place: zone.place})}</p>{zone.country && <p>{t('Country or territory: {country}. Search the directory for other regional clocks and save the places you want to compare.', {country: countries[zone.country]})}</p>}{zone.aliases.length > 0 && <p>{t('Alternate time-zone names: {aliases}.', {aliases: zone.aliases.join(', ')})}</p>}</section>}
           {mode !== 'clock' && <TimeExample mode={mode} locale={locale}/>}
+          <SponsoredBanner placement="in-body"/>
           {initialSnapshot && !zone ? <SelectedClockComparison at={initialSnapshot.at} locale={locale}>{comparison}</SelectedClockComparison> : comparison}
           {(zone ? [] : guide.sections).map(section => <section key={section.title}><h2>{t(section.title)}</h2>{section.paragraphs.map(paragraph => <p key={paragraph}>{t(paragraph)}</p>)}</section>)}
           <p className={styles.note}>{t('Time-zone directory: IANA {version}. Clock rules use your runtime with verified IANA 2026f corrections for seven recently changed regions during 2026–2035; other dates use runtime rules. Future political changes can alter these projections.', {version: clockZoneVersion})}{' '}<a href="https://www.iana.org/time-zones">{t('IANA Time Zone Database')}</a></p>
@@ -64,7 +65,7 @@ export async function TimePage({path = '/time', locale = 'en', messages = {}}: {
       breadcrumbs={<Breadcrumbs items={breadcrumbs} tone="inverse"/>}
       introduction={<div className={styles.clockIntro}><h1 id="page-title">{title}</h1><p>{description}</p></div>}
       navigation={navigation}>{content}</WorldClock>
-      : <><PageHero showInlineAds={false} eyebrow={t('TIME & CLOCKS · FREE ONLINE TOOLS')} title={title} description={description} breadcrumbs={breadcrumbs}>{navigation}</PageHero>{content}</>}
+      : <><PageHero eyebrow={t('TIME & CLOCKS · FREE ONLINE TOOLS')} title={title} description={description} breadcrumbs={breadcrumbs}>{navigation}</PageHero>{content}</>}
     <JsonLd data={{'@context': 'https://schema.org', '@type': mode === 'directory' ? 'CollectionPage' : 'WebApplication', name: title, description, url: site.url + localizedPath(path, locale), inLanguage: locale, ...(mode !== 'directory' ? {applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}} : {})}}/>
     <JsonLd data={breadcrumbData([{name: t('Home'), path: '/'}, {name: t('Time & clocks'), path: '/time'}, ...(path === '/time' ? [] : [{name: title, path}])], locale)}/>
   </TranslationMessages>;

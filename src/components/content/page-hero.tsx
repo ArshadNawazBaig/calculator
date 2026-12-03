@@ -60,7 +60,7 @@ export function PageHero({
         {children && <div className={styles.actions}>{children}</div>}
       </div>
     </section>
-      {variant === 'default' && showInlineAds && <div className="container"><SponsoredBanner/></div>}
+      {variant === 'default' && showInlineAds && <SponsoredBanner placement="below-hero"/>}
     </>
   );
 }

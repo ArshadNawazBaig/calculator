@@ -28,6 +28,7 @@ export default function Home() {
     <PlanningPathways/>
     <FinanceToolkit/>
     <HealthToolkit/>
+    <SponsoredBanner placement="in-body"/>
     <EverydayToolkit/>
     <HowItWorks/>
     <PercentageDemo/>

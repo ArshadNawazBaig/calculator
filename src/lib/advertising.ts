@@ -1,6 +1,6 @@
 import {splitLocale} from './i18n/config';
 
-export type AdPlacement = 'masthead' | 'content' | 'after-content' | 'footer';
+export type AdPlacement = 'below-hero' | 'content' | 'in-body' | 'after-content';
 export const publisherOrigin = 'https://finflo.org';
 export const adChoiceCookie = '__Host-finflo-ads';
 // Honor an existing explicit Adsterra choice until its original expiry.
@@ -19,10 +19,10 @@ export type AdFormat = keyof typeof displayUnits | 'native';
 
 export function adFormat(placement: AdPlacement, width: number): AdFormat | null {
   switch (placement) {
-    case 'masthead': return width >= 728 ? '728x90' : width >= 320 ? '320x50' : null;
+    case 'below-hero': return width >= 728 ? '728x90' : width >= 320 ? '320x50' : null;
     case 'content': return width >= 300 ? '300x250' : null;
+    case 'in-body': return width >= 160 ? '160x300' : null;
     case 'after-content': return width >= 160 ? 'native' : null;
-    case 'footer': return width >= 160 ? '160x300' : null;
   }
 }
 

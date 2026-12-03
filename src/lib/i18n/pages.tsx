@@ -1,3 +1,4 @@
+import {SponsoredCardGrid} from '@/components/content/sponsored-card-grid';
 import {InfoPage} from '@/components/content/info-page';
 import {SponsoredBanner} from '@/components/ui/ad-slot';
 import {FaqPage} from '@/components/content/faq-page';
@@ -150,7 +151,9 @@ export function localizedPage(locale: Locale) {
         {path==='/sitemap'&&<SitemapIndex locale={locale} messages={messages}/>}
         <CategoryNavigation currentPath={path} locale={locale} messages={messages}/>
         {path==='/calculators'&&<StudentTools locale={locale} messages={messages}/>}
+        <SponsoredBanner/>
         <TranslationMessages messages={cardMessages(messages,catalog)}>{categories.map(c => <section className="category-directory" key={c.id} id={c.id}><div className="section-heading"><h2>{t(c.name)}</h2><Link className="text-link" href={`/calculators/${c.id}`}>{t(c.label)}</Link></div><ToolDirectory tools={catalog.filter(tool => tool.category === c.id)}/></section>)}</TranslationMessages>
+        <SponsoredBanner placement="in-body"/>
         <WheelCollection messages={messages}/><TimeCollection messages={messages}/><DirectoryGuidance path={path} messages={messages} locale={locale}/>
       </div>
     </>;
@@ -166,7 +169,7 @@ export function localizedPage(locale: Locale) {
       const currency = tool.slug === 'mortgage-calculator-uk' ? 'GBP' : tool.slug === 'canadian-mortgage-calculator' ? 'CAD' : 'USD';
       const initial = def && !noInitialExampleTools.has(tool.slug) ? await calculate(tool.category, def.modes[0], defaults(def.modes[0])) : null;
       return <>
-        <PageHero showInlineAds={false} eyebrow={`${t(category.name)} · ${t('Free online tool')}`} title={t(route.title)} description={t(route.description)} breadcrumbs={[{label:t(category.name),href:`/calculators/${tool.category}`},{label:t(route.title)}]}>
+        <PageHero eyebrow={`${t(category.name)} · ${t('Free online tool')}`} title={t(route.title)} description={t(route.description)} breadcrumbs={[{label:t(category.name),href:`/calculators/${tool.category}`},{label:t(route.title)}]}>
           {def && <CalculatorGuideByline publishedAt={guide?.publishedAt} modifiedAt={guide?.modifiedAt} showOperator={tool.category === 'finance'} locale={locale} messages={messages}/>}
         </PageHero>
         <TranslationMessages messages={cardMessages(messages,relatedTools(tool))}><div className="container tool-page page-content">
@@ -179,7 +182,7 @@ export function localizedPage(locale: Locale) {
             <CalculatorExample slug={tool.slug} locale={locale} messages={messages}/>
           </>}
           {tool.slug === 'real-estate-calculator' && <DirectoryGuidance path="/calculators/finance/mortgage-and-real-estate" messages={messages} locale={locale}/>}
-          <div className="tool-reading">{def&&<CalculatorArticle definition={def} initial={initial} currency={currency} messages={messages} locale={locale} title={t(route.title)}/>}<aside className="related-tools"><h2>{t('Related calculators')}</h2><div className="related-card-grid">{relatedTools(tool).map(item => <CalculatorCard key={item.slug} tool={calculatorCardData(item)} size="compact"/>)}</div>{def&&<MethodologyNote messages={messages}/>}</aside></div>
+          <div className="tool-reading">{def&&<CalculatorArticle definition={def} initial={initial} currency={currency} messages={messages} locale={locale} title={t(route.title)}/>}<aside className="related-tools"><h2>{t('Related calculators')}</h2><SponsoredBanner placement="in-body"/><div className="related-card-grid">{relatedTools(tool).map(item => <CalculatorCard key={item.slug} tool={calculatorCardData(item)} size="compact"/>)}</div>{def&&<MethodologyNote messages={messages}/>}</aside></div>
           {def&&<CalculatorGuideArticleData slug={tool.slug} title={t(getCalculatorSeoTitle(tool.slug) || route.title)} description={t(route.description)} locale={locale}/>}
           {def&&<JsonLd data={{'@context':'https://schema.org','@type':'WebApplication','@id':site.url+localizedPath(path,locale)+'#calculator',name:t(route.title),url:site.url+localizedPath(path,locale),description:t(route.description),inLanguage:locale,creator:organizationData(),applicationCategory:'UtilitiesApplication',operatingSystem:'Any',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}}/>}
           {def&&<JsonLd data={breadcrumbData([{name:t('Home'),path:'/'},{name:t(category.name),path:`/calculators/${tool.category}`},{name:t(route.title),path}],locale)}/>}
@@ -195,7 +198,7 @@ export function localizedPage(locale: Locale) {
       });
       return <><InfoPage page={route.info} guide={guide} slug={slug} tools={tools} messages={messages} locale={locale}/>{guide&&<><JsonLd data={guideData(t(route.title),t(route.description),path,locale)}/><JsonLd data={breadcrumbData([{name:t('Home'),path:'/'},{name:t('Guides'),path:'/guides'},{name:t(route.title),path}],locale)}/></>}</>;
     }
-    if (path === '/guides') return <><PageHero eyebrow="FINFLO" title={t('Guides')} description={t('Practical guides to the formulas, assumptions, and limits behind your calculations.')}/><div className="container directory-page page-content"><div className="guide-grid">{Object.entries(guides).filter(([slug])=>isTranslatedPage(`/guides/${slug}`)).map(([slug,guide]) => <article className="guide-card" key={slug}><h2><Link href={`/guides/${slug}`}>{t(guide.title)}</Link></h2><p>{t(guide.description)}</p></article>)}</div><ToolChooser slugs={['mortgage-calculator','compound-interest-calculator','bmi-calculator']} locale={locale} messages={messages}/></div></>;
+    if (path === '/guides') return <><PageHero eyebrow="FINFLO" title={t('Guides')} description={t('Practical guides to the formulas, assumptions, and limits behind your calculations.')}/><div className="container directory-page page-content"><SponsoredCardGrid className="guide-grid">{Object.entries(guides).filter(([slug])=>isTranslatedPage(`/guides/${slug}`)).map(([slug,guide]) => <article className="guide-card" key={slug}><h2><Link href={`/guides/${slug}`}>{t(guide.title)}</Link></h2><p>{t(guide.description)}</p></article>)}</SponsoredCardGrid><SponsoredBanner/><ToolChooser slugs={['mortgage-calculator','compound-interest-calculator','bmi-calculator']} locale={locale} messages={messages}/></div></>;
     return <PageHero eyebrow="FINFLO" title={t(route.title)} description={t(route.description)}><Link className="button button-primary" href="/">{t('Go home')}</Link></PageHero>;
   };
 }

@@ -1,3 +1,4 @@
+import {SponsoredBanner} from '@/components/ui/ad-slot';
 import {WheelOdds} from './wheel-odds';
 import Link from '@/components/i18n/link';
 import {TranslationMessages} from '@/components/i18n/provider';
@@ -28,11 +29,13 @@ export function WheelPage({slug, locale = 'en', messages = {}}: {slug: string; l
     <PageHero eyebrow={t("SPIN WHEELS · FREE ONLINE TOOL")} title={wheel.title} description={wheel.description} breadcrumbs={[{label: t('Spin wheels'), href: '/spin-wheels'}, {label: wheel.title}]}/>
     <div className="container tool-page page-content">
       <WheelEditor key={`${locale}-${wheel.slug}`} wheel={wheel}/>
+      <SponsoredBanner/>
       <div className={styles.articleLayout}>
         <article className={styles.article} aria-label={t("{wheel} guide", {wheel: wheel.title})}>
           <section className={styles.answer} id="about-wheel"><h2>{t(guide.question)}</h2><p>{t(guide.answer)}</p></section>
           <section id="how-to-use"><h2>{t("How to use {wheel}", {wheel: wheel.title})}</h2><ol>{guide.steps.map(step => <li key={step}>{t(step)}</li>)}</ol></section>
           {guide.sections.map((section, index) => <section id={`wheel-guide-${index + 1}`} key={t(section.title)}><h2>{t(section.title)}</h2>{section.paragraphs.map(paragraph => <p key={t(paragraph)}>{t(paragraph)}</p>)}</section>)}
+          <SponsoredBanner placement="in-body"/>
           <WheelOdds entries={wheel.entries} locale={locale}/>
           <section id="how-it-works"><h2>{t("How the random selection works")}</h2>
             <p>{t("Finflo uses your browser’s random-number generator to select an entry when you press Spin the wheel. Each nonempty line has the same probability. The animation then turns the wheel so the fixed pointer lands in the center of the selected entry. Spin speed, slice color, and the position of your click do not change the selected result.")}</p>

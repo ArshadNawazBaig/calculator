@@ -41,7 +41,7 @@ Review time-dependent datasets before their effective year changes and whenever 
 
 ## Advertising
 
-Finflo.org uses four Adsterra placements on eligible public pages after the visitor allows advertising cookies. The masthead uses a desktop or mobile banner according to the available width. The other placements use an in-content rectangle, a native unit after the main content, and a vertical banner in the footer. Visitors can change their choice under **Cookies → Advertising settings**.
+Finflo.org uses four Adsterra placements inside the main content of eligible public pages after the visitor allows advertising cookies. A desktop or mobile banner sits directly below the hero. A rectangle and a vertical banner appear among the page sections or related tools, and a native unit closes the main content above the site footer. Visitors can change their choice under **Cookies → Advertising settings**.
 
 The release source retains the supplied AdSense ownership metadata and authorized `ads.txt` entry. AdSense ad serving is disabled during review. Confirm the Google configuration on the deployed build before requesting another review. The [AdSense remediation notes](adsense-content-review.md) and [October 22 release record](adsense-release-2026-10-22.md) distinguish content changes, checks and remaining account actions. Approval remains Google's decision.
 

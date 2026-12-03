@@ -1,3 +1,4 @@
+import {SponsoredBanner} from '@/components/ui/ad-slot';
 import Link from '@/components/document-link';
 import {Accordion, AccordionItem} from '@/components/ui/accordion';
 import {getFaqContent} from '@/lib/faq';
@@ -20,13 +21,15 @@ export async function FaqPage({locale = 'en'}: {locale?: Locale}) {
         <nav aria-label={copy.topicsLabel} className={styles.methodLinks}>
           {copy.groups.map(group => <a key={group.id} href={`#${group.id}`}>{group.title}</a>)}
         </nav>
-        {copy.groups.map(group => <section id={group.id} key={group.id} aria-labelledby={`${group.id}-title`}>
+        <SponsoredBanner/>
+        {copy.groups.map((group, index) => <section id={group.id} key={group.id} aria-labelledby={`${group.id}-title`}>
           <h2 id={`${group.id}-title`}>{group.title}</h2>
           <p>{group.description}</p>
           <Accordion>{group.questions.map(item => <AccordionItem id={`faq-${item.id}`} key={item.id} title={item.question}>
             <p>{item.answer}</p>
             {item.link && <p><Link href={localizedPath(item.link.href, locale)}>{item.link.label}</Link></p>}
           </AccordionItem>)}</Accordion>
+          {index === Math.floor((copy.groups.length - 1) / 2) && <SponsoredBanner placement="in-body"/>}
         </section>)}
         <section aria-labelledby="faq-contact-title">
           <h2 id="faq-contact-title">{copy.contactTitle}</h2>

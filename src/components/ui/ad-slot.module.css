@@ -7,6 +7,7 @@
   width: min(100%, 72rem);
   margin-inline: auto;
 }
+.slot[data-ad-placement='in-body'] { grid-column: 1 / -1; }
 .space {
   width: 100%;
   min-height: 1px;

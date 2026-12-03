@@ -40,5 +40,5 @@ export function SearchHero({id,eyebrow,title,highlight,description,breadcrumbs,c
       </div>
       {category&&<p className={styles.searchScope}>{category==='time'?t('Time & clocks'):category==='spin-wheels'?t('Spin wheels'):t("Searching {category} calculators.",{category:t(categoryLabels[category]).toLowerCase()})} {onClearCategory&&<button type="button" onClick={onClearCategory}>{t("Search all categories")}</button>}</p>}
     </div>
-  </section>{compact && <div className="container"><SponsoredBanner/></div>}</>;
+  </section><SponsoredBanner placement="below-hero"/></>;
 }

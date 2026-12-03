@@ -2,7 +2,7 @@ import {expect, test, type BrowserContext, type Locator, type Page} from '@playw
 import {adChoiceCookie, displayConsent, displayUnits, nativeKey, publisherOrigin, tagOrigin, type AdPlacement} from '../../src/lib/advertising';
 
 const calculator = publisherOrigin + '/percent-calculator';
-const placements: AdPlacement[] = ['masthead', 'content', 'after-content', 'footer'];
+const placements: AdPlacement[] = ['below-hero', 'content', 'in-body', 'after-content'];
 const settingsPath = publisherOrigin + '/cookies#advertising';
 
 // Run the real publisher page at its approved HTTPS origin. Substitute only the
@@ -62,7 +62,7 @@ async function checkCentered(page: Page, dialog: Locator) {
 
 async function checkFour(page: Page, narrow: boolean) {
   await expect(page.locator('[data-ad-placement]')).toHaveCount(4);
-  const formats = [narrow ? '320x50' : '728x90', '300x250', 'native', '160x300'] as const;
+  const formats = [narrow ? '320x50' : '728x90', '300x250', '160x300', 'native'] as const;
   for (const [i, placement] of placements.entries()) {
     const slot = page.locator(`[data-ad-placement="${placement}"]`);
     await slot.scrollIntoViewIfNeeded();
@@ -80,6 +80,31 @@ async function checkFour(page: Page, narrow: boolean) {
   }
 }
 
+async function checkPlacementOrder(page: Page) {
+  const main = page.locator('main');
+  await expect(page.locator('[data-ad-placement]')).toHaveCount(4);
+  for (const placement of placements) {
+    await expect(main.locator(`[data-ad-placement="${placement}"]`)).toHaveCount(1);
+  }
+  await expect(page.locator('header [data-ad-placement], footer [data-ad-placement]')).toHaveCount(0);
+  const hero = main.locator('section').filter({has: page.getByRole('heading', {level: 1})}).first();
+  const banner = main.locator('[data-ad-placement="below-hero"]');
+  expect(await hero.evaluate(section => section.nextElementSibling?.getAttribute('data-ad-placement'))).toBe('below-hero');
+  const heroBox = (await hero.boundingBox())!;
+  expect((await banner.boundingBox())!.y).toBeGreaterThanOrEqual(heroBox.y + heroBox.height - 1);
+  expect(await main.locator('[data-ad-placement]').first().getAttribute('data-ad-placement')).toBe('below-hero');
+
+  const surroundingContent = await main.locator('[data-ad-placement="in-body"]').evaluate(slot => {
+    const main = slot.closest('main')!;
+    const content = [...main.querySelectorAll('h2, h3, p, nav')].filter(node => !node.closest('[data-ad-placement]'));
+    return {
+      before: content.some(node => node.compareDocumentPosition(slot) & Node.DOCUMENT_POSITION_FOLLOWING),
+      after: content.some(node => node.compareDocumentPosition(slot) & Node.DOCUMENT_POSITION_PRECEDING),
+    };
+  });
+  expect(surroundingContent).toEqual({before: true, after: true});
+}
+
 test.beforeEach(async ({request}) => {
   test.skip(!(await (await request.get('/robots.txt')).text()).includes('Sitemap:'), 'Ad units run on the indexable publisher build.');
 });
@@ -88,6 +113,33 @@ test.afterEach(async ({context}) => {
   await Promise.all(context.pages().map(page => page.goto('about:blank')));
   await context.unrouteAll({behavior: 'wait'});
 });
+
+for (const width of [320, 1280]) {
+  test(`all four ads are in the body and start below the hero at ${width}px`, async ({page, context, baseURL}) => {
+    test.setTimeout(150_000);
+    await interceptAds(context, baseURL!);
+    await allow(context);
+    await page.setViewportSize({width, height: 800});
+    const paths = ['/', '/grade-calculator', '/real-estate-calculator', '/calculators', '/calculators/students',
+      '/calculators/finance', '/calculators/finance/retirement', '/guides', '/guides/understanding-mortgage-payments',
+      '/about', '/faq', '/sitemap', '/blog', '/blog?category=Updates', '/spin-wheels', '/spin-wheels/wheel-of-names',
+      '/time', '/time/stopwatch', '/es', '/es/guides', '/es/calculators', '/es/sitemap', '/ar/percent-calculator'];
+    for (const path of paths) {
+      await test.step(path, async () => {
+        expect((await page.goto(publisherOrigin + path))?.ok()).toBe(true);
+        await checkPlacementOrder(page);
+        if (path === '/grade-calculator') await checkFour(page, width === 320);
+        if (path === '/blog') {
+          const article = page.locator('main article h2 a[href^="/blog/"]').first();
+          if (await article.count()) {
+            await page.goto(new URL((await article.getAttribute('href'))!, publisherOrigin).href);
+            await checkPlacementOrder(page);
+          }
+        }
+      });
+    }
+  });
+}
 
 test('one choice enables four direct desktop creatives and withdrawal reaches open pages', async ({page, context, baseURL}) => {
   const calls = await interceptAds(context, baseURL!);
@@ -211,7 +263,7 @@ test('a declined choice can be changed from the floating shortcut on a translate
   await notice.getByRole('button', {name: 'فهمت', exact: true}).click();
   await expect(notice).toHaveCount(0);
   await expect(shortcut).toHaveCount(0);
-  await expect(page.locator('[data-ad-placement="masthead"] img')).toBeVisible();
+  await expect(page.locator('[data-ad-placement="below-hero"] img')).toBeVisible();
 });
 
 test('cancel releases the page when the browser cannot save a choice', async ({page, context, baseURL}) => {

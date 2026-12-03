@@ -13,7 +13,7 @@ export function InfoPage({page,guide=false,highlight,slug,tools=[],messages={},l
   const [lead = page.description, ...introParagraphs] = page.paragraphs ?? [];
   const isAbout = !guide && slug === 'about';
   return <>
-    <PageHero showInlineAds={false} eyebrow={guide?t('THE FINFLO GUIDE'):t('FINFLO · CLEAR BY DESIGN')} title={t(page.title)} description={t(lead)} highlight={isAbout ? 'Finflo' : highlight} breadcrumbs={[...(guide?[{label:t('Guides'),href:'/guides'}]:[]),{label:t(page.title)}]}>
+    <PageHero eyebrow={guide?t('THE FINFLO GUIDE'):t('FINFLO · CLEAR BY DESIGN')} title={t(page.title)} description={t(lead)} highlight={isAbout ? 'Finflo' : highlight} breadcrumbs={[...(guide?[{label:t('Guides'),href:'/guides'}]:[]),{label:t(page.title)}]}>
       {isAbout && <SocialLinks headingId="about-social-title" contextHeadingId="page-title" t={t}/>}
     </PageHero>
     <div className="container document-page page-content">
@@ -24,6 +24,7 @@ export function InfoPage({page,guide=false,highlight,slug,tools=[],messages={},l
         {guide&&slug&&<GuideIllustration slug={slug} locale={locale} messages={messages}/>}
         {!guide&&slug&&<InformationInsight slug={slug} locale={locale}/>}
         {guide&&<nav aria-label={t('In this guide')} className={styles.panel}><strong>{t('In this guide')}</strong><ul>{page.sections.map((section,index)=><li key={section.title}><a href={`#guide-section-${index+1}`}>{t(section.title)}</a></li>)}</ul></nav>}
+        <SponsoredBanner/>
         {page.sections.map((s,i)=><section key={i} id={guide?`guide-section-${i+1}`:s.id}>
           <h2>{t(s.title)}</h2>{s.paragraphs.map((p,j)=><p key={j}>{t(p)}</p>)}
           {slug === 'cookies' && s.id === 'advertising' && <AdvertisingPreferences/>}
@@ -35,10 +36,9 @@ export function InfoPage({page,guide=false,highlight,slug,tools=[],messages={},l
             </table>
           </div>}
           {s.links&&<ul>{s.links.map(l=><li key={l.href}><Link href={l.href}>{t(l.label)}</Link></li>)}</ul>}
-          {i === Math.floor((page.sections.length - 1) / 2) && <SponsoredBanner/>}
+          {i === Math.floor((page.sections.length - 1) / 2) && <SponsoredBanner placement="in-body"/>}
         </section>)}
       </article>
-      {!page.sections.length && <SponsoredBanner/>}
     </div>
   </>;
 }

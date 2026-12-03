@@ -44,6 +44,7 @@ export function LocalizedHome({messages}: {messages: Dictionary}) {
     <PlanningPathways messages={messages}/>
     <FinanceToolkit messages={messages}/>
     <HealthToolkit messages={messages}/>
+    <SponsoredBanner placement="in-body"/>
     <EverydayToolkit messages={messages}/>
     <HowItWorks messages={messages}/>
     <PercentageDemo/>

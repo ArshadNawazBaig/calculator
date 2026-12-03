@@ -147,10 +147,12 @@ export default async function Page({
               grouped={false}
             />
           )}
+          <SponsoredBanner/>
           {slug === 'real-estate-calculator' && (
             <>
               <CalculatorVisual slug={slug} title={tool.title} />
               <CalculatorExample slug={slug} />
+              <SponsoredBanner placement="in-body"/>
               <DirectoryGuidance path="/calculators/finance/mortgage-and-real-estate" />
             </>
           )}
@@ -178,7 +180,6 @@ export default async function Page({
   return (
     <>
       <PageHero
-        showInlineAds={false}
         eyebrow={`${category.name} · FREE ONLINE TOOL`}
         title={tool.title}
         description={def.description}
@@ -325,6 +326,7 @@ export default async function Page({
                 />
               ))}
             </div>
+            <SponsoredBanner placement="in-body"/>
             <MethodologyNote />
           </aside>
         </div>
