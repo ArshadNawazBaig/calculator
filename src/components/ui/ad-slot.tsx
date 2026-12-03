@@ -88,20 +88,18 @@ function CookiePopup({ declined }: { declined: boolean }) {
   return (
     <>
       {(declined || !open) && (
-        <div className={`${styles.dock} no-print`}>
-          <button
-            type="button"
-            className={styles.shortcut}
-            ref={shortcut}
-            aria-haspopup="dialog"
-            onClick={() => setView('editing')}
-          >
-            <SlidersHorizontal size={16} aria-hidden="true" />
-            {t('Advertising settings')}
-          </button>
-        </div>
+        <button
+          type="button"
+          className={styles.shortcut}
+          ref={shortcut}
+          aria-haspopup="dialog"
+          onClick={() => setView('editing')}
+        >
+          <SlidersHorizontal size={16} aria-hidden="true" />
+          {t('Advertising settings')}
+        </button>
       )}
-      {!open && (
+      {open && (
         <ModalOverlay
           isOpen
           onOpenChange={(next) => {
@@ -137,8 +135,7 @@ function CookiePopup({ declined }: { declined: boolean }) {
                 <button
                   type="button"
                   className={`button button-secondary ${styles.compactAction}`}
-                  // onClick={cancel}
-                  onClick={() => setFailed(!saveAdChoice('allow'))}
+                  onClick={cancel}
                 >
                   {t('cancel')}
                 </button>

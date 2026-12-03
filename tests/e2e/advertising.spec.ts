@@ -303,6 +303,46 @@ test('cancel releases the page when the browser cannot save a choice', async ({p
   expect(calls).toEqual([]);
 });
 
+test('back to top stays reachable beside cookie settings and keeps the current link', async ({page, context, baseURL}) => {
+  const calls = await interceptAds(context, baseURL!);
+  await context.addCookies([{name: adChoiceCookie, value: 'decline', url: publisherOrigin, secure: true, sameSite: 'Lax'}]);
+  for (const [width, path, label, settingsLabel] of [
+    [1280, '/percent-calculator', 'Back to top', 'Advertising settings'],
+    [320, '/ar/percent-calculator', 'العودة إلى أعلى الصفحة', 'إعدادات الإعلانات'],
+  ] as const) {
+    await page.setViewportSize({width, height: 720});
+    await page.emulateMedia({reducedMotion: width === 320 ? 'reduce' : 'no-preference'});
+    const url = publisherOrigin + path;
+    await page.goto(url);
+    const arrow = page.getByRole('button', {name: label, exact: true});
+    const settings = page.getByRole('button', {name: settingsLabel, exact: true});
+    await expect(settings).toBeVisible();
+    await expect(arrow).toHaveCount(0);
+
+    await page.goto(url + '#how-it-works');
+    await expect(arrow).toBeInViewport({ratio: 1});
+    const middle = (await arrow.boundingBox())!;
+    await page.evaluate(() => window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'}));
+    const bottom = (await arrow.boundingBox())!;
+    expect(Math.abs(bottom.y - middle.y)).toBeLessThan(1);
+    expect(bottom.width).toBeGreaterThanOrEqual(44);
+    expect(bottom.height).toBeGreaterThanOrEqual(44);
+    const rtl = await page.locator('html').getAttribute('dir') === 'rtl';
+    expect(rtl ? bottom.x : width - bottom.x - bottom.width).toBeLessThanOrEqual(24);
+    await expect(settings).toBeInViewport({ratio: 1});
+    const settingsBox = (await settings.boundingBox())!;
+    expect(bottom.x + bottom.width <= settingsBox.x || settingsBox.x + settingsBox.width <= bottom.x).toBe(true);
+
+    await arrow.focus();
+    await page.keyboard.press('Enter');
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(page.locator('.site-header .logo')).toBeFocused();
+    await expect(arrow).toHaveCount(0);
+    await expect(page).toHaveURL(url + '#how-it-works');
+  }
+  expect(calls).toEqual([]);
+});
+
 test('private pages, saved calculations and browser privacy signals keep the tags off', async ({page, context, baseURL}) => {
   const calls = await interceptAds(context, baseURL!);
   await allow(context);

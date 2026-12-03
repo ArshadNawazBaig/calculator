@@ -23,19 +23,6 @@
 .slot:has(.creative :is(iframe, img, a[href])) { margin-block: 1.25rem; }
 .slot:has(.creative :is(iframe, img, a[href])) .caption { display: block; }
 
-/* Keep the settings shortcut accessible when the visitor reaches the footer. */
-.dock {
-  --gap: clamp(.75rem, 2vw, 1.5rem);
-  --inline-gap: max(var(--gap), env(safe-area-inset-left), env(safe-area-inset-right));
-  --bottom-gap: max(var(--gap), env(safe-area-inset-bottom));
-  position: sticky;
-  inset-block-end: var(--bottom-gap);
-  z-index: 55;
-  align-self: flex-end;
-  flex: none;
-  max-inline-size: calc(100% - var(--inline-gap) - var(--inline-gap));
-  margin: var(--gap) var(--inline-gap) var(--bottom-gap);
-}
 .overlay {
   position: fixed;
   inset: 0;
@@ -159,4 +146,4 @@
     min-height: 0;
   }
 }
-@media print { .slot, .dock, .overlay { display: none; } }
+@media print { .slot, .overlay { display: none; } }

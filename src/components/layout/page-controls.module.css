@@ -1,0 +1,28 @@
+.controls {
+  --gap: clamp(.75rem, 2vw, 1.5rem);
+  --edge: max(var(--gap), env(safe-area-inset-left), env(safe-area-inset-right));
+  position: fixed;
+  inset-inline-end: var(--edge);
+  inset-block-end: max(var(--gap), env(safe-area-inset-bottom));
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  max-inline-size: calc(100% - 2 * var(--edge));
+  pointer-events: none;
+}
+
+.controls > button { pointer-events: auto; }
+.controls .backToTop {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
+}
+
+/* Leave room for the fixed controls below the footer's last row of links. */
+:global(.site-footer):has(+ .controls > button) {
+  padding-block-end: calc(5rem + env(safe-area-inset-bottom));
+}

@@ -1,7 +1,7 @@
 "use client";
 import {useI18n} from "@/components/i18n/provider";
 import Link from "@/components/i18n/link";
-import {AdvertisingNotice} from '@/components/ui/ad-slot';
+import {PageControls} from './page-controls';
 import {Logo} from "@/components/ui/logo";
 import {SocialLinks} from "@/components/ui/social-links";
 import {site} from "@/lib/site";
@@ -41,6 +41,6 @@ export function Footer() {
         </div>
         <span>{t("Made for everyday decisions.")}</span>
       </div>
-    </footer><AdvertisingNotice/></>
+    </footer><PageControls/></>
   );
 }
