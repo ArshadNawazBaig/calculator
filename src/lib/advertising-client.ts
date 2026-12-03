@@ -37,7 +37,8 @@ function eligibleDocument(): boolean {
 
 export function getPlacementChoice(): AdChoice {
   const choice = getAdChoice();
-  return (choice === 'allow' || choice === 'undecided') && !eligibleDocument() ? 'unavailable' : choice;
+  if (choice === 'blocked' || choice === 'unavailable') return choice;
+  return eligibleDocument() ? choice : 'unavailable';
 }
 
 function changed() {

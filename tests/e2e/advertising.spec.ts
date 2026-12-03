@@ -80,20 +80,34 @@ test.afterEach(async ({context}) => {
 test('one choice enables four direct desktop creatives and withdrawal reaches open pages', async ({page, context, baseURL}) => {
   const calls = await interceptAds(context, baseURL!);
   await page.goto(calculator);
-  const notice = page.getByRole('region', {name: 'Advertising cookies', exact: true});
-  await expect(notice).toHaveCount(1);
-  await notice.getByRole('button', {name: 'Decline advertising cookies'}).click();
+  const notice = page.getByRole('dialog', {name: 'Advertising cookies', exact: true});
+  const shortcut = page.getByRole('button', {name: 'Advertising settings', exact: true});
+  await expect(notice).toBeInViewport({ratio: 1});
+  const percentage = page.locator('#of-percent');
+  await percentage.click();
+  await percentage.fill('20');
+  await expect(percentage).toHaveValue('20');
+  await expect(notice).toBeInViewport({ratio: 1});
+  await notice.getByRole('button', {name: 'Decline', exact: true}).click();
+  await expect(shortcut).toBeFocused();
   await page.reload();
   await expect(notice).toHaveCount(0);
+  await expect(shortcut).toBeInViewport({ratio: 1});
+  await shortcut.click();
+  await expect(notice.getByRole('heading')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(shortcut).toBeFocused();
   await expect(page.getByRole('link', {name: 'View sponsored offer'})).toHaveCount(0);
   expect(calls).toEqual([]);
 
   const settings = await context.newPage();
   await settings.goto(settingsPath);
+  await expect(settings.getByRole('dialog', {name: 'Advertising cookies'})).toHaveCount(0);
   const decline = settings.getByRole('button', {name: 'Decline advertising cookies'});
   await expect(decline).toHaveAttribute('aria-pressed', 'true');
   await settings.getByRole('button', {name: 'Allow advertising cookies'}).click();
   await page.bringToFront();
+  await expect(shortcut).toHaveCount(0);
   await checkFour(page, false);
   const paths = calls.filter(call => call.page === calculator);
   expect(paths.map(call => call.path).sort()).toEqual([
@@ -103,14 +117,29 @@ test('one choice enables four direct desktop creatives and withdrawal reaches op
   expect(paths.every(call => call.referrer === publisherOrigin + '/')).toBe(true);
   await Promise.all([page.waitForEvent('load'), decline.click()]);
   await expect(page.locator('[data-ad-placement]')).toHaveCount(0);
+  await expect(shortcut).toBeInViewport({ratio: 1});
   await expect(decline).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('a 320px student calculator fits all four placements and reuses the choice on later pages', async ({page, context, baseURL}) => {
-  await interceptAds(context, baseURL!);
-  await allow(context);
+  const calls = await interceptAds(context, baseURL!);
   await page.setViewportSize({width: 320, height: 720});
   await page.goto(publisherOrigin + '/grade-calculator');
+  const notice = page.getByRole('dialog', {name: 'Advertising cookies'});
+  await expect(notice).toBeInViewport({ratio: 1});
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight / 2));
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(720);
+  await expect(notice).toBeInViewport({ratio: 1});
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  const footer = page.getByRole('contentinfo');
+  await expect(footer.getByRole('link', {name: 'Cookies', exact: true})).toBeInViewport();
+  const footerBox = (await footer.boundingBox())!;
+  expect(footerBox.y + footerBox.height).toBeLessThanOrEqual((await notice.boundingBox())!.y);
+  await page.reload();
+  await expect(notice).toBeInViewport({ratio: 1});
+  expect(calls).toEqual([]);
+  await notice.getByRole('button', {name: 'Allow', exact: true}).click();
+  await expect(notice).toHaveCount(0);
   await checkFour(page, true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   for (const path of ['/', '/calculators/students', '/guides/understanding-mortgage-payments', '/blog',
@@ -118,6 +147,25 @@ test('a 320px student calculator fits all four placements and reuses the choice 
     await page.goto(publisherOrigin + path);
     await expect(page.locator('[data-ad-placement]'), path).toHaveCount(4);
   }
+});
+
+test('a declined choice can be changed from the floating shortcut on a translated page', async ({page, context, baseURL}) => {
+  const calls = await interceptAds(context, baseURL!);
+  await context.addCookies([{name: adChoiceCookie, value: 'decline', url: publisherOrigin, secure: true, sameSite: 'Lax'}]);
+  await page.goto(publisherOrigin + '/workspace');
+  await expect(page.getByRole('button', {name: 'Advertising settings'})).toHaveCount(0);
+  await page.goto(publisherOrigin + '/ar/percent-calculator');
+  const shortcut = page.getByRole('button', {name: 'إعدادات الإعلانات'});
+  await expect(shortcut).toBeInViewport({ratio: 1});
+  expect((await shortcut.boundingBox())!.x).toBeLessThan(45);
+  await shortcut.click();
+  const notice = page.getByRole('dialog', {name: 'ملفات تعريف الارتباط الإعلانية'});
+  await expect(notice).toBeInViewport({ratio: 1});
+  expect(calls).toEqual([]);
+  await notice.getByRole('button', {name: 'السماح', exact: true}).click();
+  await expect(notice).toHaveCount(0);
+  await expect(shortcut).toHaveCount(0);
+  await expect(page.locator('[data-ad-placement="masthead"] img')).toBeVisible();
 });
 
 test('private pages, saved calculations and browser privacy signals keep the tags off', async ({page, context, baseURL}) => {

@@ -2,6 +2,7 @@
 
 import {useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import {usePathname, useSelectedLayoutSegments} from 'next/navigation';
+import {Cookie, SlidersHorizontal} from 'lucide-react';
 import Link from '@/components/i18n/link';
 import {useI18n} from '@/components/i18n/provider';
 import {splitLocale} from '@/lib/i18n/config';
@@ -13,14 +14,23 @@ function useAdChoice(getSnapshot = getAdChoice) {
   return useSyncExternalStore(subscribeAdChoice, getSnapshot, serverAdChoice);
 }
 
-function ChoiceButtons() {
+type CookieDecision = 'allow' | 'decline';
+
+function ChoiceButtons({compact = false, onDeclined}: {compact?: boolean; onDeclined?: () => void}) {
   const {t} = useI18n();
   const choice = useAdChoice();
   const [failed, setFailed] = useState(false);
+  function choose(decision: CookieDecision) {
+    const saved = saveAdChoice(decision);
+    setFailed(!saved);
+    if (saved && decision === 'decline') onDeclined?.();
+  }
   return <>
     <div className={styles.actions}>
-      <button type="button" className="button button-secondary" aria-pressed={choice === 'allow'} onClick={() => setFailed(!saveAdChoice('allow'))}>{t('Allow advertising cookies')}</button>
-      <button type="button" className="button button-secondary" aria-pressed={choice === 'decline'} onClick={() => setFailed(!saveAdChoice('decline'))}>{t('Decline advertising cookies')}</button>
+      <button type="button" className="button button-secondary"
+        aria-pressed={choice === 'allow'} onClick={() => choose('allow')}>{compact ? t('Allow') : t('Allow advertising cookies')}</button>
+      <button type="button" className="button button-secondary"
+        aria-pressed={choice === 'decline'} onClick={() => choose('decline')}>{compact ? t('Decline') : t('Decline advertising cookies')}</button>
     </div>
     {failed && <p role="status">{t('Your browser could not save this choice.')}</p>}
   </>;
@@ -34,18 +44,49 @@ export function AdvertisingPreferences() {
   return <ChoiceButtons/>;
 }
 
-function AdvertisingNotice() {
+function CookiePopup({declined}: {declined: boolean}) {
   const {t} = useI18n();
-  const choice = useAdChoice(getPlacementChoice);
-  if (choice !== 'undecided' || splitLocale(location.pathname).path === '/cookies') return null;
-  return <section className={`${styles.notice} no-print`} aria-label={t('Advertising cookies')}>
-    <div>
-      <strong>{t('Advertising cookies')}</strong>
-      <p>{t('Adsterra and its partners use cookies and device information to select and measure ads. You can use Finflo with either choice.')}{' '}
+  const [editing, setEditing] = useState(false);
+  const title = useRef<HTMLHeadingElement>(null);
+  const shortcut = useRef<HTMLButtonElement>(null);
+  const returnFocus = useRef(false);
+  const expanded = !declined || editing;
+
+  useEffect(() => {
+    if (editing) title.current?.focus({preventScroll: true});
+    if (!expanded && returnFocus.current) {
+      shortcut.current?.focus({preventScroll: true});
+      returnFocus.current = false;
+    }
+  }, [expanded, editing]);
+
+  function collapse() {
+    returnFocus.current = true;
+    setEditing(false);
+  }
+
+  return <div className={`${styles.dock} no-print`}>
+    {expanded ? <section className={styles.notice} role="dialog" aria-labelledby="advertising-popup-title"
+      aria-describedby="advertising-popup-copy" onKeyDown={event => {
+        if (declined && event.key === 'Escape') collapse();
+      }}>
+      <h2 id="advertising-popup-title" ref={title} tabIndex={-1}>
+        <Cookie size={21} aria-hidden="true"/>{t('Advertising cookies')}
+      </h2>
+      <p id="advertising-popup-copy">{t('Adsterra and its partners use cookies and device information to select and measure ads. You can use Finflo with either choice.')}{' '}
         <Link href="/cookies#advertising">{t('Advertising settings')}</Link></p>
-    </div>
-    <ChoiceButtons/>
-  </section>;
+      <ChoiceButtons compact onDeclined={collapse}/>
+    </section> : <button type="button" className={styles.shortcut} ref={shortcut} aria-haspopup="dialog"
+      onClick={() => setEditing(true)}>
+      <SlidersHorizontal size={16} aria-hidden="true"/>{t('Advertising settings')}
+    </button>}
+  </div>;
+}
+
+export function AdvertisingNotice() {
+  const choice = useAdChoice(getPlacementChoice);
+  if ((choice !== 'undecided' && choice !== 'decline') || splitLocale(location.pathname).path === '/cookies') return null;
+  return <CookiePopup declined={choice === 'decline'}/>;
 }
 
 function Creative({placement}: {placement: AdPlacement}) {
@@ -100,5 +141,5 @@ export function SiteSponsoredBanner({placement}: {placement: Exclude<AdPlacement
   const path = usePathname() || '/';
   const segments = useSelectedLayoutSegments();
   if (!publicAdPath(path) || segments?.some(segment => segment === '/_not-found' || segment === '_not-found')) return null;
-  return <>{placement === 'masthead' && <AdvertisingNotice/>}<SponsoredBanner placement={placement}/></>;
+  return <SponsoredBanner placement={placement}/>;
 }
