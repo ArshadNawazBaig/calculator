@@ -45,8 +45,8 @@
 
 @media (max-width: 399px) {
   .slot[data-ad-placement='content'] {
-    width: 100vw;
-    margin-inline: calc((100% - 100vw) / 2);
+    width: min(300px, 100vw);
+    margin-inline: calc((100% - min(300px, 100vw)) / 2);
   }
 }
 @media print { .slot, .notice { display: none; } }

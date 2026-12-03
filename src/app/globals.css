@@ -107,8 +107,8 @@
   box-sizing: border-box;
 }
 
-/* Slim native scrollbars, with system styling retained in high-contrast mode. */
-@media (forced-colors: none) {
+/* System scrollbars preserve the full 320px viewport on narrow WebKit screens. */
+@media (forced-colors: none) and (min-width: 336px) {
   @supports not selector(::-webkit-scrollbar) {
     * {
       scrollbar-width: thin;

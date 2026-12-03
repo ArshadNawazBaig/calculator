@@ -54,7 +54,7 @@ The worked examples in `src/data/calculator-examples/` supply both the accessibl
 
 The volume calculator cover and share image use the geometry theme. Its tank, planter, and pipe illustrations use the same tile layout from `scripts/illustrations/sources/calculator-artwork.tsx`. Edit their measurements and drawings in `scripts/illustrations/sources/volume-examples.tsx` and export them with `npm run illustrations:generate`.
 
-The browser suite requires Playwright Chromium (`npx playwright install chromium`). Tests include independently derived fixtures, numerical boundaries, composed ledgers, versioned tax rules, invalid inputs, UI interactions, offline use and accessibility checks. Default catalog execution is a smoke check, not independent proof of every mode.
+The browser suite uses Chromium for site checks and also runs the advertising checks in WebKit. Install both with `npx playwright install chromium webkit`. Tests include independently derived fixtures, numerical boundaries, composed ledgers, versioned tax rules, invalid inputs, UI interactions, offline use and accessibility checks. Default catalog execution is a smoke check, not independent proof of every mode.
 
 Pass `caret: 'initial'` to Playwright page and locator screenshots: the default caret hiding temporarily changes input styles and can race with hydration. Before client-controlled interactions, wait for the control's actual hydrated readiness, such as an initially disabled slider becoming enabled. Check `console.error` messages for hydration diagnostics as well as `pageerror`; attribute mismatches may not throw an exception.
 
