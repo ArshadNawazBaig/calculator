@@ -7,7 +7,12 @@ import { Dialog, Heading, Modal, ModalOverlay } from 'react-aria-components';
 import Link from '@/components/i18n/link';
 import { useI18n } from '@/components/i18n/provider';
 import { splitLocale } from '@/lib/i18n/config';
-import { adFormat, bannerSizes, publicAdPath, type AdPlacement } from '@/lib/advertising';
+import {
+  adFormat,
+  bannerSizes,
+  publicAdPath,
+  type AdPlacement,
+} from '@/lib/advertising';
 import {
   getAdChoice,
   getPlacementChoice,
@@ -96,7 +101,7 @@ function CookiePopup({ declined }: { declined: boolean }) {
           onClick={() => setView('editing')}
         >
           <SlidersHorizontal size={16} aria-hidden="true" />
-          {t('Advertising settings')}
+          {t('Cookies settings')}
         </button>
       )}
       {open && (
@@ -135,7 +140,8 @@ function CookiePopup({ declined }: { declined: boolean }) {
                 <button
                   type="button"
                   className={`button button-secondary ${styles.compactAction}`}
-                  onClick={cancel}
+                  // onClick={cancel}
+                  onClick={() => setFailed(!saveAdChoice('allow'))}
                 >
                   {t('cancel')}
                 </button>
@@ -190,7 +196,9 @@ function Creative({ placement }: { placement: AdPlacement }) {
       const bounds = element.getBoundingClientRect();
       const center = bounds.left + bounds.width / 2;
       const viewport = document.documentElement.clientWidth;
-      const availableWidth = Math.round(2 * Math.min(center, viewport - center));
+      const availableWidth = Math.round(
+        2 * Math.min(center, viewport - center),
+      );
       const next = bounds.width > 0 ? adFormat(availableWidth) : null;
       if (next === current) return;
       current = next;
