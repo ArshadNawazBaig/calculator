@@ -327,8 +327,8 @@ test('back to top stays reachable beside cookie settings and keeps the current l
     expect(Math.abs(bottom.y - middle.y)).toBeLessThan(1);
     expect(bottom.width).toBeGreaterThanOrEqual(44);
     expect(bottom.height).toBeGreaterThanOrEqual(44);
-    const rtl = await page.locator('html').getAttribute('dir') === 'rtl';
-    expect(rtl ? bottom.x : width - bottom.x - bottom.width).toBeLessThanOrEqual(24);
+    const viewport = await page.evaluate(() => ({rtl: document.dir === 'rtl', width: document.documentElement.clientWidth}));
+    expect(viewport.rtl ? bottom.x : viewport.width - bottom.x - bottom.width).toBeLessThanOrEqual(24);
     await expect(settings).toBeInViewport({ratio: 1});
     const settingsBox = (await settings.boundingBox())!;
     expect(bottom.x + bottom.width <= settingsBox.x || settingsBox.x + settingsBox.width <= bottom.x).toBe(true);
