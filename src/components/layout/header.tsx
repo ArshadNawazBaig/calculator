@@ -1,6 +1,7 @@
 "use client";
 import {usePathname} from "next/navigation";
 import Link from "@/components/i18n/link";
+import {SiteSponsoredBanner} from '@/components/ui/ad-slot';
 import {Logo} from "@/components/ui/logo";
 import {HeaderLanguage} from "./header-language";
 import {HeaderSearch} from "./header-search";
@@ -14,7 +15,7 @@ import {navigationLinks,secondaryNavigationLinks,isNavigationActive} from './nav
 export function Header(){
   const pathname=splitLocale(usePathname()).path;
   const {t}=useI18n();
-  return <header className={`site-header ${styles.header}`} data-theme-surface="dark">
+  return <><header className={`site-header ${styles.header}`} data-theme-surface="dark">
     <div className={`container ${styles.inner}`}>
       <Logo loading="eager"/>
       <nav aria-label={t('Main navigation')} className={styles.desktopNav}>
@@ -29,5 +30,5 @@ export function Header(){
         <MobileNavigation key={pathname} links={navigationLinks.map(link=>({...link,label:t(link.label)}))} secondaryLinks={secondaryNavigationLinks.map(link=>({...link,label:t(link.label)}))} pathname={pathname}/>
       </div>
     </div>
-  </header>;
+  </header><SiteSponsoredBanner placement="masthead"/></>;
 }

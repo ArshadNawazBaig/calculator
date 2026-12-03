@@ -1,3 +1,4 @@
+import {SponsoredBanner} from '@/components/ui/ad-slot';
 import {TimeExample} from './time-examples';
 import {ClockComparison} from './clock-comparison';
 import {SelectedClockComparison} from './selected-clock-comparison';
@@ -45,6 +46,7 @@ export async function TimePage({path = '/time', locale = 'en', messages = {}}: {
   const content = <div className={`container tool-page${mode === 'clock' ? '' : ' page-content'}`}>
       {(mode === 'timer' || mode === 'stopwatch') && <TimerTool stopwatch={mode === 'stopwatch'}/>}
       {(mode === 'clock' || mode === 'directory') && <ZoneDirectory countries={countries} compact={mode === 'clock'}/>}
+      <SponsoredBanner/>
       <div className={styles.guideLayout}>
         <article className={styles.article} aria-label={t('Guide to {title}', {title})}>
           {!zone&&<section className={styles.answer}><h2>{t(guide.question)}</h2><p>{t(guide.answer)}</p></section>}
@@ -62,7 +64,7 @@ export async function TimePage({path = '/time', locale = 'en', messages = {}}: {
       breadcrumbs={<Breadcrumbs items={breadcrumbs} tone="inverse"/>}
       introduction={<div className={styles.clockIntro}><h1 id="page-title">{title}</h1><p>{description}</p></div>}
       navigation={navigation}>{content}</WorldClock>
-      : <><PageHero eyebrow={t('TIME & CLOCKS · FREE ONLINE TOOLS')} title={title} description={description} breadcrumbs={breadcrumbs}>{navigation}</PageHero>{content}</>}
+      : <><PageHero showInlineAds={false} eyebrow={t('TIME & CLOCKS · FREE ONLINE TOOLS')} title={title} description={description} breadcrumbs={breadcrumbs}>{navigation}</PageHero>{content}</>}
     <JsonLd data={{'@context': 'https://schema.org', '@type': mode === 'directory' ? 'CollectionPage' : 'WebApplication', name: title, description, url: site.url + localizedPath(path, locale), inLanguage: locale, ...(mode !== 'directory' ? {applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}} : {})}}/>
     <JsonLd data={breadcrumbData([{name: t('Home'), path: '/'}, {name: t('Time & clocks'), path: '/time'}, ...(path === '/time' ? [] : [{name: title, path}])], locale)}/>
   </TranslationMessages>;

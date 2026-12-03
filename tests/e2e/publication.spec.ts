@@ -73,11 +73,11 @@ test('public navigation and sitemap only advertise published language versions',
 
 test('privacy claims match the advertising behavior on published pages',async({page})=>{
   const advertising:string[]=[];
-  page.on('request',request=>{if(/googlesyndication|doubleclick|adtrafficquality|bauval\.org|\/api\/advertising\//.test(request.url()))advertising.push(request.url());});
+  page.on('request',request=>{if(/googlesyndication|doubleclick|adtrafficquality|araplhn\.org|bauval\.org|\/api\/advertising\//.test(request.url()))advertising.push(request.url());});
   for(const path of ['/privacy','/cookies','/credit-card-calculator','/search?q=loan','/this-calculator-does-not-exist']){
     await page.goto(path);
     await expect(page.locator('script[src*="adsbygoogle"]')).toHaveCount(0);
-    if(path==='/privacy')await expect(page.locator('main')).toContainText('Finflo requests Adsterra ads only after you choose Allow ads.');
+    if(path==='/privacy')await expect(page.locator('main')).toContainText('Viewing these banners uses no advertising cookies and sends no request to Adsterra.');
   }
   expect(advertising).toEqual([]);
 });

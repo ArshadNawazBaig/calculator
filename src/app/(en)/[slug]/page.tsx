@@ -1,5 +1,5 @@
 import { mathSearchContent } from '@/data/math-search-content';
-import { AdSlot } from '@/components/ui/ad-slot';
+import { SponsoredBanner } from '@/components/ui/ad-slot';
 import {
   CalculatorGuideByline,
   CalculatorGuideArticleData,
@@ -178,6 +178,7 @@ export default async function Page({
   return (
     <>
       <PageHero
+        showInlineAds={false}
         eyebrow={`${category.name} · FREE ONLINE TOOL`}
         title={tool.title}
         description={def.description}
@@ -211,7 +212,7 @@ export default async function Page({
           currency={currency}
           privateInput={sensitiveTools.has(slug)}
         />
-        {!sensitiveTools.has(slug) && <AdSlot/>}
+        <SponsoredBanner/>
         <div className="tool-reading">
           <article className="document-body">
             <MathSearchAnswer slug={slug} />

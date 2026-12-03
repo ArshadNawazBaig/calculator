@@ -3,6 +3,7 @@ import {useI18n} from "@/components/i18n/provider";
 import Link from '@/components/i18n/link';
 import {Check,BookOpen,UserRoundCheck} from 'lucide-react';
 import {Search} from '@/components/search';
+import {SponsoredBanner} from '@/components/ui/ad-slot';
 import {toolCategoryLabels as categoryLabels,type ToolCategoryId} from '@/lib/site';
 import {Breadcrumbs,type BreadcrumbItem} from './breadcrumbs';
 import styles from './search-hero.module.css';
@@ -23,7 +24,7 @@ export function SearchHero({id,eyebrow,title,highlight,description,breadcrumbs,c
  const {t,locale}=useI18n();
 
   const index=title.lastIndexOf(highlight);
-  return <section className={`${styles.intro}${compact?` ${styles.compact}`:""}`} aria-labelledby={id} data-search-hero data-theme-surface="dark">
+  return <><section className={`${styles.intro}${compact?` ${styles.compact}`:""}`} aria-labelledby={id} data-search-hero data-theme-surface="dark">
     {breadcrumbs&&<div className={`container ${styles.heroBreadcrumbs}`}><Breadcrumbs items={breadcrumbs} tone="inverse"/></div>}
     <div className={`container ${styles.introInner}`}>
       <span className={styles.heroEyebrow}>{eyebrow}</span>
@@ -39,5 +40,5 @@ export function SearchHero({id,eyebrow,title,highlight,description,breadcrumbs,c
       </div>
       {category&&<p className={styles.searchScope}>{category==='time'?t('Time & clocks'):category==='spin-wheels'?t('Spin wheels'):t("Searching {category} calculators.",{category:t(categoryLabels[category]).toLowerCase()})} {onClearCategory&&<button type="button" onClick={onClearCategory}>{t("Search all categories")}</button>}</p>}
     </div>
-  </section>;
+  </section>{compact && <div className="container"><SponsoredBanner/></div>}</>;
 }

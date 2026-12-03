@@ -21,7 +21,7 @@ export function BlogArticle({post,relatedPosts=[]}: {post:BlogPost;relatedPosts?
   const updated=post.publishedAt&&new Date(post.updatedAt).getTime()>new Date(post.publishedAt).getTime()+1000;
   return <>
     <div className={styles.articlePage}>
-      <PageHero eyebrow={`FINFLO BLOG · ${post.category.toUpperCase()}`} title={post.title} description={post.excerpt} breadcrumbs={[{label:'Blog',href:'/blog'},{label:post.title}]}/>
+      <PageHero showInlineAds={false} eyebrow={`FINFLO BLOG · ${post.category.toUpperCase()}`} title={post.title} description={post.excerpt} breadcrumbs={[{label:'Blog',href:'/blog'},{label:post.title}]}/>
       <div className={`container document-page page-content ${styles.articleBody}`}>
         <article className={styles.article} aria-labelledby="page-title">
           <BlogByline authorName={post.authorName}>

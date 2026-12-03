@@ -1,32 +1,61 @@
-.slot {
-  container-type: inline-size;
+.banner {
+  --ad-background: light-dark(#f0f4f8, #202a33);
+  --ad-border: light-dark(#b7c8d5, #465d6c);
+  --ad-text: light-dark(#244761, #c1d9eb);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
   width: 100%;
-  margin-block: 2rem;
-  padding-block: 1rem;
-  border-block: 1px solid var(--color-line);
-  color: var(--color-muted);
-  text-align: center;
-  font-size: 0.875rem;
+  min-width: 0;
+  margin-block: 1.5rem;
+  padding: .4rem clamp(.75rem, 2vw, 1.5rem);
+  border: 1px solid var(--ad-border);
+  border-inline-start-width: 4px;
+  border-radius: 6px;
+  background: var(--ad-background);
+  color: var(--ad-text);
 }
 
-.slot p { margin: 0 auto 0.75rem; max-width: 60ch; }
-.actions, .caption { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
-.slot .actions, .caption { justify-content: center; }
-.actions button[aria-pressed='true'] { border-color: var(--color-ink); font-weight: 700; }
-.link { color: var(--color-article-link); text-decoration: underline; }
-.slot > .link { display: inline-block; margin-top: 0.75rem; }
-.caption { margin-bottom: 0.5rem; font-size: 0.75rem; }
-.space { display: grid; justify-items: center; }
-.space iframe { display: block; border: 0; }
-@container (min-width: 320px) { .space { min-height: 50px; } }
-@container (min-width: 728px) { .space { min-height: 90px; } }
-@container (min-width: 160px) {
-  .space[data-placement='sidebar'], .space[data-placement='article'] { min-height: 300px; }
+.banner:not([data-ad-placement='content']) {
+  width: min(calc(100% - 2rem), 72rem);
+  margin-inline: auto;
 }
-@container (min-width: 300px) {
-  .space[data-placement='sidebar'], .space[data-placement='article'] { min-height: 250px; }
+
+.banner[data-ad-placement='content'] {
+  --ad-background: light-dark(#edf4ef, #1e2c25);
+  --ad-border: light-dark(#b5cbbb, #496252);
+  --ad-text: light-dark(#285137, #c3e1cd);
 }
-@container (min-width: 728px) { .space[data-placement='article'] { min-height: 200px; } }
-@media (max-width: 359px) {
-  .slot { width: 100vw; margin-inline: calc((100% - 100vw) / 2); }
+
+.banner[data-ad-placement='after-content'] {
+  --ad-background: light-dark(#f3f0f8, #2b2633);
+  --ad-border: light-dark(#c9bed8, #62516f);
+  --ad-text: light-dark(#4e3c68, #decef1);
 }
+
+.banner[data-ad-placement='footer'] {
+  --ad-background: light-dark(#f6f2e9, #302b21);
+  --ad-border: light-dark(#d1c2a5, #6d6145);
+  --ad-text: light-dark(#574626, #e8d9b4);
+}
+
+.label { font-size: .75rem; font-weight: 600; }
+.offer {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .45rem;
+  color: inherit;
+  font-size: .9375rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.offer svg { flex: none; }
+.offer:hover { text-decoration-thickness: 2px; }
+
+/* Route-level error views can replace a page inside the regular site layout. */
+:global(body:has(main [data-system-page])) .banner { display: none; }
+@media print { .banner { display: none; } }

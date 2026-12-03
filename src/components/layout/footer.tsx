@@ -1,6 +1,7 @@
 "use client";
 import {useI18n} from "@/components/i18n/provider";
 import Link from "@/components/i18n/link";
+import {SiteSponsoredBanner} from '@/components/ui/ad-slot';
 import {Logo} from "@/components/ui/logo";
 import {SocialLinks} from "@/components/ui/social-links";
 import {site} from "@/lib/site";
@@ -9,6 +10,7 @@ export function Footer() {
   const {t} = useI18n();
 
   return (
+    <><SiteSponsoredBanner placement="after-content"/>
     <footer className="site-footer" data-theme-surface="dark">
       <div className="container footer-top">
         <div>
@@ -29,6 +31,7 @@ export function Footer() {
         </nav>
       </div>
       <SocialLinks headingId="footer-social-title" className="container footer-social" t={t}/>
+      <SiteSponsoredBanner placement="footer"/>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} {site.websiteName}. {t("All rights reserved.")}</span>
         <div>
@@ -39,6 +42,6 @@ export function Footer() {
         </div>
         <span>{t("Made for everyday decisions.")}</span>
       </div>
-    </footer>
+    </footer></>
   );
 }

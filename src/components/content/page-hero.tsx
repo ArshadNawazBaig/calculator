@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Breadcrumbs, type BreadcrumbItem } from './breadcrumbs';
+import {SponsoredBanner} from '@/components/ui/ad-slot';
 import styles from './page-hero.module.css';
 
 type PageHeroProps = {
@@ -10,6 +11,7 @@ type PageHeroProps = {
   breadcrumbs?: BreadcrumbItem[];
   showBreadcrumbs?: boolean;
   variant?: 'default' | 'system';
+  showInlineAds?: boolean;
   children?: ReactNode;
 };
 
@@ -22,12 +24,13 @@ export function PageHero({
   breadcrumbs,
   showBreadcrumbs = true,
   variant = 'default',
+  showInlineAds = true,
   children,
 }: PageHeroProps) {
   const accent = highlight ?? title.slice(title.lastIndexOf(' ') + 1);
   const index = title.lastIndexOf(accent);
   return (
-    <section
+    <><section
       className={`${styles.hero}${variant === 'system' ? ` ${styles.system}` : ''}`}
       aria-labelledby="page-title"
       data-page-hero
@@ -57,5 +60,7 @@ export function PageHero({
         {children && <div className={styles.actions}>{children}</div>}
       </div>
     </section>
+      {variant === 'default' && showInlineAds && <div className="container"><SponsoredBanner/></div>}
+    </>
   );
 }

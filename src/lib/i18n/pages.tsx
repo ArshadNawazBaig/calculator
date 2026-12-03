@@ -1,5 +1,5 @@
 import {InfoPage} from '@/components/content/info-page';
-import {AdSlot} from '@/components/ui/ad-slot';
+import {SponsoredBanner} from '@/components/ui/ad-slot';
 import {FaqPage} from '@/components/content/faq-page';
 import {getFaqContent} from '@/lib/faq';
 import homeSeo from '@/data/locales/home-seo.json';
@@ -166,14 +166,14 @@ export function localizedPage(locale: Locale) {
       const currency = tool.slug === 'mortgage-calculator-uk' ? 'GBP' : tool.slug === 'canadian-mortgage-calculator' ? 'CAD' : 'USD';
       const initial = def && !noInitialExampleTools.has(tool.slug) ? await calculate(tool.category, def.modes[0], defaults(def.modes[0])) : null;
       return <>
-        <PageHero eyebrow={`${t(category.name)} · ${t('Free online tool')}`} title={t(route.title)} description={t(route.description)} breadcrumbs={[{label:t(category.name),href:`/calculators/${tool.category}`},{label:t(route.title)}]}>
+        <PageHero showInlineAds={false} eyebrow={`${t(category.name)} · ${t('Free online tool')}`} title={t(route.title)} description={t(route.description)} breadcrumbs={[{label:t(category.name),href:`/calculators/${tool.category}`},{label:t(route.title)}]}>
           {def && <CalculatorGuideByline publishedAt={guide?.publishedAt} modifiedAt={guide?.modifiedAt} showOperator={tool.category === 'finance'} locale={locale} messages={messages}/>}
         </PageHero>
         <TranslationMessages messages={cardMessages(messages,relatedTools(tool))}><div className="container tool-page page-content">
           {def&&isStudentCalculator(tool.slug)&&<StudentTools compact locale={locale} messages={messages}/>}
           {def&&<CalculatorNavigation messages={messages}/>}
           {def ? <TranslationMessages messages={calculatorMessages(messages,tool.slug,tool.category)}><CalculatorForm key={`${locale}-${tool.slug}`} definition={def} title={t(`tool.${tool.slug}`)} category={tool.category} initial={compactDefaultExample(def.modes[0], initial)} currency={currency} privateInput={sensitiveTools.has(tool.slug)}/></TranslationMessages> : blocked[tool.slug] ? <div className="availability-panel"><h2>{t('Not available yet')}</h2><p>{t(blocked[tool.slug])}</p></div> : <ToolDirectory tools={relatedTools(tool)} grouped={false}/>}
-          {def&&!sensitiveTools.has(tool.slug)&&<AdSlot/>}
+          <SponsoredBanner/>
           {!def&&tool.slug==='real-estate-calculator'&&<>
             <CalculatorVisual slug={tool.slug} title={t(route.title)} locale={locale}/>
             <CalculatorExample slug={tool.slug} locale={locale} messages={messages}/>

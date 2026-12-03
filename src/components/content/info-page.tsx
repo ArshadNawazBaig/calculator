@@ -4,7 +4,7 @@ import {GuideIllustration} from './guide-illustration';
 import Link from '@/components/i18n/link';
 import type {InfoPage as Content} from '@/data/information';
 import {SocialLinks} from '@/components/ui/social-links';
-import {AdSlot, AdvertisingPreferences} from '@/components/ui/ad-slot';
+import {SponsoredBanner} from '@/components/ui/ad-slot';
 import {PageHero} from './page-hero';
 import styles from './explanation.module.css';
 
@@ -13,7 +13,7 @@ export function InfoPage({page,guide=false,highlight,slug,tools=[],messages={},l
   const [lead = page.description, ...introParagraphs] = page.paragraphs ?? [];
   const isAbout = !guide && slug === 'about';
   return <>
-    <PageHero eyebrow={guide?t('THE FINFLO GUIDE'):t('FINFLO · CLEAR BY DESIGN')} title={t(page.title)} description={t(lead)} highlight={isAbout ? 'Finflo' : highlight} breadcrumbs={[...(guide?[{label:t('Guides'),href:'/guides'}]:[]),{label:t(page.title)}]}>
+    <PageHero showInlineAds={false} eyebrow={guide?t('THE FINFLO GUIDE'):t('FINFLO · CLEAR BY DESIGN')} title={t(page.title)} description={t(lead)} highlight={isAbout ? 'Finflo' : highlight} breadcrumbs={[...(guide?[{label:t('Guides'),href:'/guides'}]:[]),{label:t(page.title)}]}>
       {isAbout && <SocialLinks headingId="about-social-title" contextHeadingId="page-title" t={t}/>}
     </PageHero>
     <div className="container document-page page-content">
@@ -26,7 +26,6 @@ export function InfoPage({page,guide=false,highlight,slug,tools=[],messages={},l
         {guide&&<nav aria-label={t('In this guide')} className={styles.panel}><strong>{t('In this guide')}</strong><ul>{page.sections.map((section,index)=><li key={section.title}><a href={`#guide-section-${index+1}`}>{t(section.title)}</a></li>)}</ul></nav>}
         {page.sections.map((s,i)=><section key={i} id={guide?`guide-section-${i+1}`:s.id}>
           <h2>{t(s.title)}</h2>{s.paragraphs.map((p,j)=><p key={j}>{t(p)}</p>)}
-          {slug==='cookies' && s.id==='advertising' && <AdvertisingPreferences/>}
           {s.table&&<div className={styles.scroll} role="region" aria-label={t(s.table.caption)} tabIndex={0}>
             <table className={styles.table}>
               <caption>{t(s.table.caption)}</caption>
@@ -35,9 +34,10 @@ export function InfoPage({page,guide=false,highlight,slug,tools=[],messages={},l
             </table>
           </div>}
           {s.links&&<ul>{s.links.map(l=><li key={l.href}><Link href={l.href}>{t(l.label)}</Link></li>)}</ul>}
+          {i === Math.floor((page.sections.length - 1) / 2) && <SponsoredBanner/>}
         </section>)}
       </article>
-      {guide && <AdSlot placement="article"/>}
+      {!page.sections.length && <SponsoredBanner/>}
     </div>
   </>;
 }
