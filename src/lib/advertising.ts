@@ -1,4 +1,5 @@
 export const publisherOrigin = 'https://finflo.org';
+export const bannerOrigin = 'https://www.finflo.org';
 export const adChoiceCookie = '__Host-finflo-ads';
 
 // Public finflo.org placements with adult inventory disabled in Adsterra.

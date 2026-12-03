@@ -3,7 +3,7 @@
 import {useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import Link from '@/components/i18n/link';
 import {useI18n} from '@/components/i18n/provider';
-import {adChoiceCookie, banners, publisherOrigin, type BannerSize} from '@/lib/advertising';
+import {adChoiceCookie, bannerOrigin, banners, publisherOrigin, type BannerSize} from '@/lib/advertising';
 import styles from './ad-slot.module.css';
 
 type Choice = 'allow' | 'decline';
@@ -93,7 +93,7 @@ function Banner({placement}: {placement: Placement}) {
   useEffect(() => {
     if (size !== 'native') return;
     const resize = (event: MessageEvent) => {
-      if (event.source !== frame.current?.contentWindow || event.origin !== 'null' ||
+      if (event.source !== frame.current?.contentWindow || event.origin !== bannerOrigin ||
           event.data?.type !== 'finflo-native-height') return;
       const height = event.data.height;
       if (Number.isFinite(height) && height > 0) setNativeHeight(Math.min(640, Math.ceil(height)));
@@ -114,7 +114,7 @@ function Banner({placement}: {placement: Placement}) {
     {size && <iframe key={size} ref={frame} title={t('Advertisement')}
       width={size === 'native' ? '100%' : banners[size].width} height={size === 'native' ? nativeHeight : banners[size].height}
       src={`/api/advertising/${size}`} loading="lazy" referrerPolicy="strict-origin"
-      sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"/>}
+      sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"/>}
   </div>;
 }
 

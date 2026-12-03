@@ -5,6 +5,7 @@ import type { NextConfig } from "next";
 const dev = process.env.NODE_ENV === 'development';
 const analytics = process.env.NEXT_PUBLIC_INDEXABLE === 'true' &&
   /^[a-f0-9]{32}$/i.test(process.env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN?.trim() ?? '');
+const outsideAdFrames = '/:path((?!api/advertising/).*)';
 const contentSecurityPolicy = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'" + (dev ? " 'unsafe-eval'" : '') +
@@ -15,6 +16,7 @@ const contentSecurityPolicy = [
   "img-src 'self' https: data: blob:",
   "font-src 'self'",
   "connect-src 'self'" + (analytics ? ' https://cloudflareinsights.com' : '') + (dev ? ' ws: wss:' : ''),
+  "frame-src 'self' https://www.finflo.org",
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'self'",
@@ -42,7 +44,6 @@ const config: NextConfig = {
       source: '/:path*',
       headers: [
         {key: 'Content-Security-Policy', value: contentSecurityPolicy},
-        {key: 'X-Frame-Options', value: 'DENY'},
         {key: 'Cross-Origin-Opener-Policy', value: 'same-origin'},
         {key: 'Cross-Origin-Resource-Policy', value: 'same-origin'},
         {key: 'X-Content-Type-Options', value: 'nosniff'},
@@ -50,14 +51,18 @@ const config: NextConfig = {
         {key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()'},
       ],
     }, {
-      // Only the isolated ad document can load Adsterra and its creative frames.
+      source: outsideAdFrames,
+      headers: [{key: 'X-Frame-Options', value: 'DENY'}],
+    }, {
+      // The www alias serves only these frames. Its other paths redirect to the
+      // calculator site. The browser enforces the distinct origins.
       source: '/api/advertising/:size(160x300|300x250|320x50|728x90|native)',
+      has: [{type: 'host', value: 'www\\.finflo\\.org'}],
       headers: [
-        {key: 'X-Frame-Options', value: 'SAMEORIGIN'},
         {key: 'Referrer-Policy', value: 'strict-origin'},
         {key: 'Content-Security-Policy', value: [
-          "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox",
-          "default-src 'none'", "frame-ancestors 'self'", "base-uri 'none'", "form-action 'none'",
+          "sandbox allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox",
+          "default-src 'none'", "frame-ancestors https://finflo.org", "base-uri 'none'", "form-action 'none'",
           "script-src 'unsafe-inline' https://bauval.org", "style-src 'unsafe-inline' https:",
           "frame-src https:", "img-src https: data:", "connect-src https:", "font-src https: data:",
         ].join('; ')},
@@ -75,7 +80,7 @@ const config: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/:path*",
+        source: outsideAdFrames,
         has: [{ type: "host", value: "www\\.finflo\\.org" }],
         destination: "https://finflo.org/:path*",
         permanent: true,
