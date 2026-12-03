@@ -41,9 +41,11 @@ Review time-dependent datasets before their effective year changes and whenever 
 
 ## Advertising
 
-The release source retains the supplied AdSense ownership metadata and authorized `ads.txt` entry, and removes ad-serving script requests during review. Confirm this behavior on the deployed build before requesting another review. The [AdSense remediation notes](adsense-content-review.md) and [October 22 release record](adsense-release-2026-10-22.md) distinguish content changes, checks and remaining account actions. Approval remains Google's decision.
+Finflo.org uses four Adsterra placements on eligible public pages after the visitor allows advertising cookies. The masthead uses a desktop or mobile banner according to the available width. The other placements use an in-content rectangle, a native unit after the main content, and a vertical banner in the footer. Visitors can change their choice under **Cookies → Advertising settings**.
 
-Before activating ads, use the actual publisher configuration and appropriate consent controls. Google publisher ads for EEA/UK/Swiss traffic require its current certified-CMP/TCF arrangements; see [Google's requirement](https://support.google.com/adsense/answer/13554020?hl=en). Test actual network behavior, withdrawal and reserved layout space. Never send calculator inputs or results in ad/analytics payloads.
+The release source retains the supplied AdSense ownership metadata and authorized `ads.txt` entry. AdSense ad serving is disabled during review. Confirm the Google configuration on the deployed build before requesting another review. The [AdSense remediation notes](adsense-content-review.md) and [October 22 release record](adsense-release-2026-10-22.md) distinguish content changes, checks and remaining account actions. Approval remains Google's decision.
+
+Before activating Google publisher ads, use the actual publisher configuration and appropriate consent controls. Google publisher ads for EEA/UK/Swiss traffic require its current certified-CMP/TCF arrangements. [Google's requirement](https://support.google.com/adsense/answer/13554020?hl=en). Test actual network behavior, withdrawal and reserved layout space. Never send calculator inputs or results in ad/analytics payloads.
 
 ## Road-routing operation
 

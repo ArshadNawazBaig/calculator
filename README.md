@@ -89,7 +89,7 @@ Use a new Finflo Neon PostgreSQL project with the native Node.js deployment. Set
 - `tests`: numerical/reference fixtures and browser checks.
 - `docs/audit` and `docs/research`: discovery, coverage, source provenance and unresolved work.
 
-Core calculations run in the browser. On finflo.org, visitors can opt in to general-audience Adsterra banners on the homepage, calculators, guides and blog articles. Visitors can change their choice under **Cookies → Advertising preferences**. The banner runs in an isolated frame. Google AdSense ownership uses a metadata tag and `public/ads.txt`. Optional Cloudflare analytics is controlled by its public environment token. Currency-reference endpoints fetch shared public snapshots without receiving the entered amount or pair. Optional browser-assistant tools are described in the privacy page.
+Core calculations run in the browser. On finflo.org, visitors who allow advertising cookies can see general-audience Adsterra ads in four positions on public pages. Finflo inserts each publisher tag directly into its placement as the visitor approaches it. Visitors can change their choice under **Cookies → Advertising settings**. Google AdSense ownership uses a metadata tag and `public/ads.txt`. Optional Cloudflare analytics is controlled by its public environment token. Currency-reference endpoints fetch shared public snapshots without receiving the entered amount or pair. Optional browser-assistant tools are described in the privacy page.
 
 The [AdSense content remediation notes](docs/adsense-content-review.md) describe the worked guides and verification setup. Use the [October 22 release record](docs/adsense-release-2026-10-22.md) for the final checks and any steps remaining before requesting another Google review.
 

@@ -77,7 +77,7 @@ test('privacy claims match the advertising behavior on published pages',async({p
   for(const path of ['/privacy','/cookies','/credit-card-calculator','/search?q=loan','/this-calculator-does-not-exist']){
     await page.goto(path);
     await expect(page.locator('script[src*="adsbygoogle"]')).toHaveCount(0);
-    if(path==='/privacy')await expect(page.locator('main')).toContainText('Viewing these banners uses no advertising cookies and sends no request to Adsterra.');
+    if(path==='/privacy'||path==='/cookies')await expect(page.locator('main')).toContainText('Finflo loads Adsterra’s display and native ads after you allow advertising cookies.');
   }
   expect(advertising).toEqual([]);
 });

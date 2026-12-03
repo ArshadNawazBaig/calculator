@@ -1,76 +1,153 @@
-import {expect, test} from '@playwright/test';
-import {sponsoredOfferUrl, type AdPlacement} from '../../src/lib/advertising';
+import {expect, test, type BrowserContext, type Page} from '@playwright/test';
+import {adChoiceCookie, displayConsent, displayUnits, nativeKey, publisherOrigin, tagOrigin, type AdPlacement} from '../../src/lib/advertising';
 
+const calculator = publisherOrigin + '/percent-calculator';
 const placements: AdPlacement[] = ['masthead', 'content', 'after-content', 'footer'];
-const sponsor = new URL(sponsoredOfferUrl('content')).origin;
-const adHosts = new Set([new URL(sponsor).hostname, 'bauval.org']);
+const settingsPath = publisherOrigin + '/cookies#advertising';
 
-test('public page templates include four separate sponsored links in the initial HTML', async ({request}) => {
-  test.setTimeout(90_000);
-  const indexable = (await (await request.get('/robots.txt')).text()).includes('Sitemap:');
-  for (const path of ['/', '/percent-calculator', '/calculators', '/calculators/students', '/guides',
-    '/guides/understanding-mortgage-payments', '/blog', '/time', '/time/stopwatch', '/spin-wheels',
-    '/cookies', '/privacy', '/workspace', '/password-generator', '/search?q=loan', '/es/percent-calculator']) {
-    const response = await request.get(path);
-    expect(response.status(), path).toBe(200);
-    const html = await response.text();
-    expect([...html.matchAll(/data-ad-placement="([a-z-]+)"/g)].map(match => match[1]), path)
-      .toEqual(indexable ? placements : []);
-    expect(html).not.toContain('src="https://bauval.org/');
-    expect(html).not.toContain('src="/api/advertising/');
-  }
-});
-
-test('mobile visitors see four banners without JavaScript or an advertising cookie', async ({browser, baseURL, request}) => {
-  test.skip(!(await (await request.get('/robots.txt')).text()).includes('Sitemap:'), 'Sponsored links are published on the indexable build.');
-  const context = await browser.newContext({baseURL, javaScriptEnabled: false, viewport: {width: 320, height: 720}});
-  try {
-    const requests: string[] = [];
-    await context.route(url => adHosts.has(url.hostname), route => {
-      requests.push(route.request().url());
-      return route.abort();
-    });
-    const page = await context.newPage();
-    await page.goto('/percent-calculator');
-    const banners = page.locator('[data-ad-placement]');
-    await expect(banners).toHaveCount(4);
-    for (const [i, placement] of placements.entries()) {
-      const link = banners.nth(i).getByRole('link', {name: 'View sponsored offer'});
-      await expect(link).toBeVisible();
-      await expect(link).toHaveAttribute('href', sponsoredOfferUrl(placement));
-      await expect(link).toHaveAttribute('rel', /sponsored/);
-      const rect = await link.boundingBox();
-      expect(rect!.x).toBeGreaterThanOrEqual(0);
-      expect(rect!.x + rect!.width).toBeLessThanOrEqual(320);
+// Run the real publisher page at its approved HTTPS origin. Substitute only the
+// vendor response so the suite never generates real impressions or ad clicks.
+async function interceptAds(context: BrowserContext, baseURL: string) {
+  const calls: {page: string; path: string; referrer: string | null}[] = [];
+  await context.route('**/*', async route => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (url.origin === tagOrigin) {
+      const native = url.pathname.startsWith('/21/');
+      calls.push({page: request.frame().page().url(), path: url.pathname, referrer: await request.headerValue('referer')});
+      const body = `(() => {
+        const key = document.currentScript.src.split('/').pop();
+        const host = ${native ? "document.getElementById('container-' + key)" : 'document.currentScript.parentElement'};
+        const img = new Image();
+        img.alt = 'Test advertiser';
+        img.dataset.unit = ${native ? 'key' : 'atOptions.key'};
+        img.width = ${native ? '144' : 'atOptions.width'};
+        img.height = ${native ? '80' : 'atOptions.height'};
+        img.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="4" height="3"><rect width="4" height="3" fill="green"/></svg>');
+        host.append(img);
+      })();`;
+      return route.fulfill({contentType: 'application/javascript', body});
     }
-    await expect(page.getByRole('button', {name: /allow ads|decline ads/i})).toHaveCount(0);
-    expect(requests).toEqual([]);
-    expect((await context.cookies()).some(cookie => cookie.name === '__Host-finflo-ads')).toBe(false);
-  } finally {
-    await context.close();
+    if (url.origin !== publisherOrigin) return route.abort();
+    if (new URL(baseURL).origin === publisherOrigin) return route.continue();
+    // WebKit attaches cookies after interception. Forward this test context's
+    // publisher cookies when the server is reached through a localhost URL.
+    const cookies = await context.cookies(url.href);
+    const response = await route.fetch({
+      url: new URL(url.pathname + url.search, baseURL).href,
+      headers: {...await request.allHeaders(), cookie: cookies.map(c => c.name + '=' + c.value).join('; '),
+        host: url.host, 'accept-encoding': 'identity'},
+      maxRedirects: 0,
+    });
+    return route.fulfill({response});
+  });
+  return calls;
+}
+
+async function allow(context: BrowserContext) {
+  await context.addCookies([{name: adChoiceCookie, value: displayConsent, url: publisherOrigin, secure: true, sameSite: 'Lax'}]);
+}
+
+async function checkFour(page: Page, narrow: boolean) {
+  await expect(page.locator('[data-ad-placement]')).toHaveCount(4);
+  const formats = [narrow ? '320x50' : '728x90', '300x250', 'native', '160x300'] as const;
+  for (const [i, placement] of placements.entries()) {
+    const slot = page.locator(`[data-ad-placement="${placement}"]`);
+    await slot.scrollIntoViewIfNeeded();
+    const format = formats[i];
+    const unit = format === 'native' ? {key: nativeKey, width: 144} : displayUnits[format];
+    const img = slot.getByRole('img', {name: 'Test advertiser'});
+    await expect(img).toHaveAttribute('data-unit', unit.key);
+    await expect(img).toBeVisible();
+    await expect(slot.getByText('Advertisement', {exact: true})).toBeVisible();
+    const bounds = await img.boundingBox();
+    expect(bounds!.width).toBe(unit.width);
+    expect(bounds!.x).toBeGreaterThanOrEqual(0);
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+    await expect(slot.locator('script[src]')).toHaveCount(1);
+  }
+}
+
+test.beforeEach(async ({request}) => {
+  test.skip(!(await (await request.get('/robots.txt')).text()).includes('Sitemap:'), 'Ad units run on the indexable publisher build.');
+});
+
+test.afterEach(async ({context}) => {
+  await Promise.all(context.pages().map(page => page.goto('about:blank')));
+  await context.unrouteAll({behavior: 'wait'});
+});
+
+test('one choice enables four direct desktop creatives and withdrawal reaches open pages', async ({page, context, baseURL}) => {
+  const calls = await interceptAds(context, baseURL!);
+  await page.goto(calculator);
+  const notice = page.getByRole('region', {name: 'Advertising cookies', exact: true});
+  await expect(notice).toHaveCount(1);
+  await notice.getByRole('button', {name: 'Decline advertising cookies'}).click();
+  await page.reload();
+  await expect(notice).toHaveCount(0);
+  await expect(page.getByRole('link', {name: 'View sponsored offer'})).toHaveCount(0);
+  expect(calls).toEqual([]);
+
+  const settings = await context.newPage();
+  await settings.goto(settingsPath);
+  const decline = settings.getByRole('button', {name: 'Decline advertising cookies'});
+  await expect(decline).toHaveAttribute('aria-pressed', 'true');
+  await settings.getByRole('button', {name: 'Allow advertising cookies'}).click();
+  await page.bringToFront();
+  await checkFour(page, false);
+  const paths = calls.filter(call => call.page === calculator);
+  expect(paths.map(call => call.path).sort()).toEqual([
+    '/22/' + displayUnits['728x90'].key, '/22/' + displayUnits['300x250'].key,
+    '/21/' + nativeKey, '/22/' + displayUnits['160x300'].key,
+  ].sort());
+  expect(paths.every(call => call.referrer === publisherOrigin + '/')).toBe(true);
+  await Promise.all([page.waitForEvent('load'), decline.click()]);
+  await expect(page.locator('[data-ad-placement]')).toHaveCount(0);
+  await expect(decline).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('a 320px student calculator fits all four placements and reuses the choice on later pages', async ({page, context, baseURL}) => {
+  await interceptAds(context, baseURL!);
+  await allow(context);
+  await page.setViewportSize({width: 320, height: 720});
+  await page.goto(publisherOrigin + '/grade-calculator');
+  await checkFour(page, true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  for (const path of ['/', '/calculators/students', '/guides/understanding-mortgage-payments', '/blog',
+    '/time/stopwatch', '/spin-wheels', '/es/percent-calculator']) {
+    await page.goto(publisherOrigin + path);
+    await expect(page.locator('[data-ad-placement]'), path).toHaveCount(4);
   }
 });
 
-test('only a deliberate click opens the sponsored link and no calculator data accompanies it', async ({page, context, request}) => {
-  test.skip(!(await (await request.get('/robots.txt')).text()).includes('Sitemap:'), 'Sponsored links are published on the indexable build.');
-  const clicks: string[] = [];
-  // Fulfill locally so automation never sends an impression or a click to the network.
-  await context.route(url => adHosts.has(url.hostname), route => {
-    clicks.push(route.request().url());
-    return route.fulfill({contentType: 'text/html', body: '<title>Test offer</title>'});
-  });
+test('private pages, saved calculations and browser privacy signals keep the tags off', async ({page, context, baseURL}) => {
+  const calls = await interceptAds(context, baseURL!);
+  await allow(context);
+  for (const path of ['/workspace', '/password-generator', '/search?q=loan', '/es/url-encode-decode', '/percent-calculator#saved=local']) {
+    await page.goto(publisherOrigin + path);
+    await expect(page.getByRole('heading', {level: 1})).toBeVisible();
+    await expect(page.locator('[data-ad-placement]')).toHaveCount(0);
+  }
   await context.addInitScript(() => Object.defineProperty(navigator, 'globalPrivacyControl', {value: true}));
-  await page.goto('/es/percent-calculator?amount=12345#private-result');
-  const banners = page.locator('[data-ad-placement]');
-  await expect(banners).toHaveCount(4);
-  await expect(banners.first().getByRole('link')).toHaveText('Ver oferta patrocinada');
-  expect(clicks).toEqual([]);
-  const link = banners.nth(1).getByRole('link');
-  await expect(link).toHaveAttribute('referrerpolicy', 'strict-origin');
-  const popupPromise = page.waitForEvent('popup');
-  await link.click();
-  const popup = await popupPromise;
-  await expect(popup).toHaveTitle('Test offer');
-  expect(clicks).toEqual([sponsoredOfferUrl('content')]);
-  await popup.close();
+  await page.goto(settingsPath);
+  await expect(page.getByText('Your browser’s privacy settings keep advertising cookies off.')).toBeVisible();
+  expect(calls).toEqual([]);
+});
+
+test('the server requires a consented public document and an anonymous session', async ({request, baseURL}) => {
+  const url = new URL('/api/advertising/permission', baseURL).href;
+  const headers = {host: 'finflo.org', referer: calculator, cookie: adChoiceCookie + '=' + displayConsent};
+  expect((await request.get(url, {headers})).status()).toBe(204);
+  const denied: Record<string, string>[] = [{cookie: ''}, {cookie: adChoiceCookie + '=decline'}, {referer: publisherOrigin + '/es/workspace'},
+    {referer: 'https://example.com/'}, {dnt: '1'}, {'sec-gpc': '1'},
+    {cookie: headers.cookie + '; __Secure-finflo-admin.session_token=test'}];
+  for (const change of denied) {
+    const response = await request.get(url, {headers: {...headers, ...change}});
+    expect(response.status()).toBe(403);
+    expect(response.headers()['cache-control']).toContain('no-store');
+  }
+  for (const path of ['/percent-calculator', '/es/percent-calculator', '/es/workspace', '/password-generator', '/search']) {
+    const response = await request.get(new URL(path, baseURL).href, {headers: {host: 'finflo.org'}});
+    expect(response.headers()['content-security-policy'].includes(tagOrigin), path).toBe(path.endsWith('/percent-calculator'));
+  }
 });

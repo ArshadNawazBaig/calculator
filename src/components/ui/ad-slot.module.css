@@ -1,61 +1,52 @@
-.banner {
-  --ad-background: light-dark(#f0f4f8, #202a33);
-  --ad-border: light-dark(#b7c8d5, #465d6c);
-  --ad-text: light-dark(#244761, #c1d9eb);
+.slot {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+.slot:not([data-ad-placement='content']) {
+  width: min(100%, 72rem);
+  margin-inline: auto;
+}
+.space {
+  width: 100%;
+  min-height: 1px;
+}
+.creative { width: 100%; }
+.creative iframe { display: block; margin-inline: auto; border: 0; }
+.caption {
+  display: none;
+  margin-bottom: .4rem;
+  color: var(--color-muted);
+  font-size: .75rem;
+  font-weight: 600;
+}
+.slot:has(.creative :is(iframe, img, a[href])) { margin-block: 1.25rem; }
+.slot:has(.creative :is(iframe, img, a[href])) .caption { display: block; }
+
+.notice {
+  width: min(calc(100% - 2rem), 72rem);
+  margin: 1rem auto;
+  padding: 1rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: .25rem 1.25rem;
-  width: 100%;
-  min-width: 0;
-  margin-block: 1.5rem;
-  padding: .4rem clamp(.75rem, 2vw, 1.5rem);
-  border: 1px solid var(--ad-border);
-  border-inline-start-width: 4px;
-  border-radius: 6px;
-  background: var(--ad-background);
-  color: var(--ad-text);
+  gap: .75rem 1.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-card);
+  color: var(--color-ink);
 }
+.notice > div:first-child { flex: 1 1 32rem; }
+.notice p { margin: .25rem 0 0; font-size: .875rem; line-height: 1.45; }
+.notice a { color: var(--color-article-link); text-decoration: underline; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.actions button[aria-pressed='true'] { border-color: var(--color-ink); font-weight: 700; }
 
-.banner:not([data-ad-placement='content']) {
-  width: min(calc(100% - 2rem), 72rem);
-  margin-inline: auto;
+@media (max-width: 399px) {
+  .slot[data-ad-placement='content'] {
+    width: 100vw;
+    margin-inline: calc((100% - 100vw) / 2);
+  }
 }
-
-.banner[data-ad-placement='content'] {
-  --ad-background: light-dark(#edf4ef, #1e2c25);
-  --ad-border: light-dark(#b5cbbb, #496252);
-  --ad-text: light-dark(#285137, #c3e1cd);
-}
-
-.banner[data-ad-placement='after-content'] {
-  --ad-background: light-dark(#f3f0f8, #2b2633);
-  --ad-border: light-dark(#c9bed8, #62516f);
-  --ad-text: light-dark(#4e3c68, #decef1);
-}
-
-.banner[data-ad-placement='footer'] {
-  --ad-background: light-dark(#f6f2e9, #302b21);
-  --ad-border: light-dark(#d1c2a5, #6d6145);
-  --ad-text: light-dark(#574626, #e8d9b4);
-}
-
-.label { font-size: .75rem; font-weight: 600; }
-.offer {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: .45rem;
-  color: inherit;
-  font-size: .9375rem;
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: .18em;
-}
-.offer svg { flex: none; }
-.offer:hover { text-decoration-thickness: 2px; }
-
-/* Route-level error views can replace a page inside the regular site layout. */
-:global(body:has(main [data-system-page])) .banner { display: none; }
-@media print { .banner { display: none; } }
+@media print { .slot, .notice { display: none; } }

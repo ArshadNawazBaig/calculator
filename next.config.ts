@@ -5,21 +5,26 @@ import type { NextConfig } from "next";
 const dev = process.env.NODE_ENV === 'development';
 const analytics = process.env.NEXT_PUBLIC_INDEXABLE === 'true' &&
   /^[a-f0-9]{32}$/i.test(process.env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN?.trim() ?? '');
-const contentSecurityPolicy = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'" + (dev ? " 'unsafe-eval'" : '') +
-    (analytics ? ' https://static.cloudflareinsights.com' : ''),
-  "script-src-attr 'none'",
-  "style-src 'self' 'unsafe-inline'",
-  // Authors can publish HTTPS images from other hosts in blog posts.
-  "img-src 'self' https: data: blob:",
-  "font-src 'self'",
-  "connect-src 'self'" + (analytics ? ' https://cloudflareinsights.com' : '') + (dev ? ' ws: wss:' : ''),
-  "object-src 'none'",
-  "base-uri 'none'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-].join('; ');
+const adTagOrigin = 'https://bauval.org';
+function contentSecurityPolicy(withAds = false) {
+  return [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline'" + (dev ? " 'unsafe-eval'" : '') +
+      (analytics ? ' https://static.cloudflareinsights.com' : '') + (withAds ? ' ' + adTagOrigin : ''),
+    "script-src-attr 'none'",
+    "style-src 'self' 'unsafe-inline'",
+    // Authors can publish HTTPS images from other hosts in blog posts.
+    "img-src 'self' https: data: blob:",
+    "font-src 'self'",
+    "connect-src 'self'" + (analytics ? ' https://cloudflareinsights.com' : '') + (dev ? ' ws: wss:' : '') +
+      (withAds ? ' ' + adTagOrigin : ''),
+    withAds ? "frame-src 'self' https:" : "frame-src 'self'",
+    "object-src 'none'",
+    "base-uri 'none'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join('; ');
+}
 
 const config: NextConfig = {
   poweredByHeader: false,
@@ -41,7 +46,7 @@ const config: NextConfig = {
     return [{
       source: '/:path*',
       headers: [
-        {key: 'Content-Security-Policy', value: contentSecurityPolicy},
+        {key: 'Content-Security-Policy', value: contentSecurityPolicy()},
         {key: 'X-Frame-Options', value: 'DENY'},
         {key: 'Cross-Origin-Opener-Policy', value: 'same-origin'},
         {key: 'Cross-Origin-Resource-Policy', value: 'same-origin'},
@@ -50,6 +55,18 @@ const config: NextConfig = {
         {key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin'},
         {key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()'},
       ],
+    }, {
+      // Only the approved publisher host can execute the display tag. The
+      // first-party permission endpoint checks consent and the admin session.
+      source: '/:path((?!(?:(?:es|fr|de|pt|ar|hi|tl)/)?(?:admin|api|workspace|search|password-generator|base64-encode-decode|url-encode-decode|offline|network-error|maintenance)(?:/|$)).*)',
+      has: [{type: 'host', value: 'finflo\\.org'}],
+      missing: [
+        {type: 'cookie', key: '__Secure-finflo-admin.session_token'},
+        {type: 'cookie', key: 'finflo-admin.session_token'},
+        {type: 'header', key: 'sec-gpc', value: '1'},
+        {type: 'header', key: 'dnt', value: '1'},
+      ],
+      headers: [{key: 'Content-Security-Policy', value: contentSecurityPolicy(true)}],
     }, {
       // Public illustrations and social cards can be displayed on other sites.
       source: '/:image((?:(?:avatars|home-images|illustrations)/.*|[^/]+)\\.(?:png|jpe?g|gif|webp|avif|svg|ico))',
