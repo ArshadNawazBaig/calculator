@@ -1,3 +1,4 @@
+import {SponsoredBanner} from '@/components/ui/ad-slot';
 import Link from '@/components/document-link';
 import {definitionMap, toolMap} from '@/lib/calculators/registry';
 import {isFieldActive} from '@/lib/calculators/field-visibility';
@@ -13,6 +14,7 @@ export function ToolChooser({slugs, messages = {}, locale = 'en'}: {slugs: strin
   if (!tools.length) return null;
   return <section className={styles.panel} data-tool-chooser>
     <h2>{text.comparison}</h2>
+    <SponsoredBanner placement="mid-content"/>
     <div className={styles.scroll} role="region" aria-label={text.comparison} tabIndex={0}><table className={styles.table}>
       <thead><tr><th scope="col">{text.choose}</th><th scope="col">{text.inputStep}</th><th scope="col">{text.methodStep}</th></tr></thead>
       <tbody>{tools.map(({definition,tool}) => {const mode = definition.modes[0], values = defaults(mode); return <tr key={tool.slug}>

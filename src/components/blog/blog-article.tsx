@@ -23,7 +23,7 @@ export function BlogArticle({post,relatedPosts=[]}: {post:BlogPost;relatedPosts?
   return <>
     <div className={styles.articlePage}>
       <PageHero eyebrow={`FINFLO BLOG · ${post.category.toUpperCase()}`} title={post.title} description={post.excerpt} breadcrumbs={[{label:'Blog',href:'/blog'},{label:post.title}]}/>
-      <div className={`container document-page page-content ${styles.articleBody}`}>
+      <div className={`container document-page page-content ${styles.articleBody}`} data-reading-columns>
         <article className={styles.article} aria-labelledby="page-title">
           <BlogByline authorName={post.authorName}>
             {post.publishedAt && <>
@@ -32,13 +32,15 @@ export function BlogArticle({post,relatedPosts=[]}: {post:BlogPost;relatedPosts?
             </>}
           </BlogByline>
           {image && <Image {...blogImageProps(image)} alt={post.coverImageAlt} className={styles.cover}/>}
-          <BlogMarkdown content={post.content} articleTitle={post.title}/>
           <SponsoredBanner/>
+          <BlogMarkdown content={post.content} articleTitle={post.title}/>
+          <SponsoredBanner placement="in-body"/>
           <footer className={styles.articleFooter}><p>Read our <Link href="/editorial-policy">editorial policy</Link> and <Link href="/disclaimer">limitations on professional advice</Link>. If you find an error, <Link href="/contact">send a correction</Link>.</p><p><Link href="/blog">Browse articles</Link> · <Link href="/guides">Explore calculation guides</Link> · <Link href="/calculators">Find a calculator</Link></p></footer>
         </article>
         <ArticleCalculatorSidebar heading={calculators.heading}>
           {calculators.tools.map(tool => <CalculatorCard key={tool.slug} tool={calculatorCardData(tool)} size="compact"/>)}
         </ArticleCalculatorSidebar>
+        <SponsoredBanner placement="mid-content"/>
         <RelatedPosts category={post.category} posts={relatedPosts}/>
       </div>
     </div>

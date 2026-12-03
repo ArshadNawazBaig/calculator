@@ -240,6 +240,7 @@ export default async function Page({
             {!illustratedReference && (
               <CalculatorGuidance slug={slug} contents />
             )}
+            <SponsoredBanner placement="in-body"/>
             <MathSearchContent slug={slug} />
             <RelatedGuides slug={slug} />
             {def.modes
@@ -301,6 +302,7 @@ export default async function Page({
                 </p>
               </section>
             )}
+            <SponsoredBanner placement="mid-content"/>
             <CalculatorQuestions slug={slug} />
             <ToolkitArticleData definition={def} />
             <p className="editorial-note">
@@ -326,7 +328,6 @@ export default async function Page({
                 />
               ))}
             </div>
-            <SponsoredBanner placement="in-body"/>
             <MethodologyNote />
           </aside>
         </div>

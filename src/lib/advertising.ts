@@ -1,29 +1,30 @@
 import {splitLocale} from './i18n/config';
 
-export type AdPlacement = 'below-hero' | 'content' | 'in-body' | 'after-content';
 export const publisherOrigin = 'https://finflo.org';
 export const adChoiceCookie = '__Host-finflo-ads';
 // Honor an existing explicit Adsterra choice until its original expiry.
 export const displayConsent = 'allow';
 export const tagOrigin = 'https://bauval.org';
 
-// General-audience units issued for finflo.org in the publisher dashboard.
-export const displayUnits = {
-  '160x300': {key: 'e0d9f80b7f7471495550947992ea0a95', width: 160, height: 300},
-  '300x250': {key: '07b3f9b7bdd7973413bddbbe3773e24b', width: 300, height: 250},
-  '320x50': {key: 'a5987b82a0c14ed0683bf6787c767307', width: 320, height: 50},
-  '728x90': {key: 'a5ff0b1466e6015b33be1a16a3ba63db', width: 728, height: 90},
+// Each position uses its own pair of publisher-issued horizontal banner codes.
+export const bannerKeys = {
+  'below-hero': {'728x90': 'a5ff0b1466e6015b33be1a16a3ba63db', '320x50': 'a5987b82a0c14ed0683bf6787c767307'},
+  'content': {'728x90': 'c2933b8a77876458a84d9bd89a11bf59', '320x50': '90d8a6234ab07441a9674ab68f557eed'},
+  'in-body': {'728x90': 'c57d5205168f9a730b69f1796f2f256c', '320x50': '16d7f574d85b392d36736d8fde585f1a'},
+  'mid-content': {'728x90': '7da5958fa9d6a8a2107c2821e6a4e023', '320x50': 'a4f9dc2833f6cf4b623b03c13fce6695'},
+  'after-content': {'728x90': '49ce8bddb13a5b26208de9b7c49bb6af', '320x50': '379a130c95c6d4e7d82f8a64188eaae2'},
 } as const;
-export const nativeKey = '3dfa5bfa72169d95585b015a2ac98379';
-export type AdFormat = keyof typeof displayUnits | 'native';
+export type AdPlacement = keyof typeof bannerKeys;
+export const bannerSizes = {
+  '728x90': {width: 728, height: 90},
+  '320x50': {width: 320, height: 50},
+} as const;
+export type AdFormat = keyof typeof bannerSizes;
 
-export function adFormat(placement: AdPlacement, width: number): AdFormat | null {
-  switch (placement) {
-    case 'below-hero': return width >= 728 ? '728x90' : width >= 320 ? '320x50' : null;
-    case 'content': return width >= 300 ? '300x250' : null;
-    case 'in-body': return width >= 160 ? '160x300' : null;
-    case 'after-content': return width >= 160 ? 'native' : null;
-  }
+export function adFormat(width: number): AdFormat | null {
+  if (width >= bannerSizes['728x90'].width) return '728x90';
+  if (width >= bannerSizes['320x50'].width) return '320x50';
+  return null;
 }
 
 const privatePaths = new Set(['/workspace', '/search', '/password-generator', '/base64-encode-decode',

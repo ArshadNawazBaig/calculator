@@ -29,7 +29,8 @@ export async function FaqPage({locale = 'en'}: {locale?: Locale}) {
             <p>{item.answer}</p>
             {item.link && <p><Link href={localizedPath(item.link.href, locale)}>{item.link.label}</Link></p>}
           </AccordionItem>)}</Accordion>
-          {index === Math.floor((copy.groups.length - 1) / 2) && <SponsoredBanner placement="in-body"/>}
+          {index === Math.floor((copy.groups.length - 1) / 3) && <SponsoredBanner placement="in-body"/>}
+          {index === Math.floor(2 * (copy.groups.length - 1) / 3) && <SponsoredBanner placement="mid-content"/>}
         </section>)}
         <section aria-labelledby="faq-contact-title">
           <h2 id="faq-contact-title">{copy.contactTitle}</h2>

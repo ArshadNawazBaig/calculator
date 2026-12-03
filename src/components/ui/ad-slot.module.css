@@ -1,18 +1,17 @@
 .slot {
-  width: 100%;
+  width: min(100%, 72rem);
   min-width: 0;
+  margin-inline: auto;
+  grid-column: 1 / -1;
   text-align: center;
 }
-.slot:not([data-ad-placement='content']) {
-  width: min(100%, 72rem);
-  margin-inline: auto;
-}
-.slot[data-ad-placement='in-body'] { grid-column: 1 / -1; }
 .space {
+  display: flex;
+  justify-content: center;
   width: 100%;
   min-height: 1px;
 }
-.creative { width: 100%; }
+.creative { flex: none; }
 .creative iframe { display: block; margin-inline: auto; border: 0; }
 .caption {
   display: none;
@@ -148,10 +147,16 @@
   .notice h2 { font-size: 1.375rem; }
 }
 
-@media (max-width: 399px) {
-  .slot[data-ad-placement='content'] {
-    width: min(300px, 100vw);
-    margin-inline: calc((100% - min(300px, 100vw)) / 2);
+/* Give the banner an entire reading row when the article and sidebar cannot share it. */
+@media screen and (min-width: 728px) and (max-width: 1151px) {
+  :global(.tool-reading):has(.slot), [data-reading-columns]:has(.slot) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+  [data-reading-columns]:has(.slot) > aside {
+    grid-area: auto;
+    position: static;
+    min-height: 0;
   }
 }
 @media print { .slot, .dock, .overlay { display: none; } }

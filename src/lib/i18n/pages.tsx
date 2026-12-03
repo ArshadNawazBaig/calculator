@@ -154,7 +154,7 @@ export function localizedPage(locale: Locale) {
         <SponsoredBanner/>
         <TranslationMessages messages={cardMessages(messages,catalog)}>{categories.map(c => <section className="category-directory" key={c.id} id={c.id}><div className="section-heading"><h2>{t(c.name)}</h2><Link className="text-link" href={`/calculators/${c.id}`}>{t(c.label)}</Link></div><ToolDirectory tools={catalog.filter(tool => tool.category === c.id)}/></section>)}</TranslationMessages>
         <SponsoredBanner placement="in-body"/>
-        <WheelCollection messages={messages}/><TimeCollection messages={messages}/><DirectoryGuidance path={path} messages={messages} locale={locale}/>
+        <WheelCollection messages={messages}/>{path === '/sitemap' && <SponsoredBanner placement="mid-content"/>}<TimeCollection messages={messages}/><DirectoryGuidance path={path} messages={messages} locale={locale}/>
       </div>
     </>;
     if ('category' in route && route.category) {
@@ -181,8 +181,9 @@ export function localizedPage(locale: Locale) {
             <CalculatorVisual slug={tool.slug} title={t(route.title)} locale={locale}/>
             <CalculatorExample slug={tool.slug} locale={locale} messages={messages}/>
           </>}
+          {tool.slug === 'real-estate-calculator' && <SponsoredBanner placement="in-body"/>}
           {tool.slug === 'real-estate-calculator' && <DirectoryGuidance path="/calculators/finance/mortgage-and-real-estate" messages={messages} locale={locale}/>}
-          <div className="tool-reading">{def&&<CalculatorArticle definition={def} initial={initial} currency={currency} messages={messages} locale={locale} title={t(route.title)}/>}<aside className="related-tools"><h2>{t('Related calculators')}</h2><SponsoredBanner placement="in-body"/><div className="related-card-grid">{relatedTools(tool).map(item => <CalculatorCard key={item.slug} tool={calculatorCardData(item)} size="compact"/>)}</div>{def&&<MethodologyNote messages={messages}/>}</aside></div>
+          <div className="tool-reading">{def&&<CalculatorArticle definition={def} initial={initial} currency={currency} messages={messages} locale={locale} title={t(route.title)}/>}<aside className="related-tools"><h2>{t('Related calculators')}</h2><div className="related-card-grid">{relatedTools(tool).map(item => <CalculatorCard key={item.slug} tool={calculatorCardData(item)} size="compact"/>)}</div>{def&&<MethodologyNote messages={messages}/>}</aside></div>
           {def&&<CalculatorGuideArticleData slug={tool.slug} title={t(getCalculatorSeoTitle(tool.slug) || route.title)} description={t(route.description)} locale={locale}/>}
           {def&&<JsonLd data={{'@context':'https://schema.org','@type':'WebApplication','@id':site.url+localizedPath(path,locale)+'#calculator',name:t(route.title),url:site.url+localizedPath(path,locale),description:t(route.description),inLanguage:locale,creator:organizationData(),applicationCategory:'UtilitiesApplication',operatingSystem:'Any',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}}/>}
           {def&&<JsonLd data={breadcrumbData([{name:t('Home'),path:'/'},{name:t(category.name),path:`/calculators/${tool.category}`},{name:t(route.title),path}],locale)}/>}

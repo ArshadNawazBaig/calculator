@@ -33,6 +33,7 @@ export default function Home() {
     <HowItWorks/>
     <PercentageDemo/>
     <CalculationConfidence/>
+    <SponsoredBanner placement="mid-content"/>
     <WorkspaceIntroduction/>
     <LearningGuides/>
     <HomeFaq/>

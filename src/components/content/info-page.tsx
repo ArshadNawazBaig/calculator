@@ -36,7 +36,8 @@ export function InfoPage({page,guide=false,highlight,slug,tools=[],messages={},l
             </table>
           </div>}
           {s.links&&<ul>{s.links.map(l=><li key={l.href}><Link href={l.href}>{t(l.label)}</Link></li>)}</ul>}
-          {i === Math.floor((page.sections.length - 1) / 2) && <SponsoredBanner placement="in-body"/>}
+          {i === Math.floor((page.sections.length - 1) / 3) && <SponsoredBanner placement="in-body"/>}
+          {i === Math.floor(2 * (page.sections.length - 1) / 3) && <SponsoredBanner placement="mid-content"/>}
         </section>)}
       </article>
     </div>

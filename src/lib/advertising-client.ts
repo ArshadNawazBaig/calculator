@@ -1,6 +1,6 @@
 'use client';
 
-import {adChoiceCookie, displayConsent, displayUnits, nativeKey, publicAdPath, publisherOrigin, tagOrigin, type AdFormat} from './advertising';
+import {adChoiceCookie, bannerKeys, bannerSizes, displayConsent, publicAdPath, publisherOrigin, tagOrigin, type AdFormat, type AdPlacement} from './advertising';
 import {parseWorkspace, workspaceKey} from './workspace/model';
 
 export type AdChoice = 'allow' | 'decline' | 'undecided' | 'blocked' | 'unavailable';
@@ -93,22 +93,12 @@ async function permitted() {
   return permission;
 }
 
-function appendTag(host: HTMLElement, format: AdFormat) {
+function appendTag(host: HTMLElement, placement: AdPlacement, format: AdFormat) {
   if (!host.isConnected || getAdChoice() !== 'allow' || !eligibleDocument()) return Promise.resolve();
   const tag = document.createElement('script');
   tag.setAttribute('data-cfasync', 'false');
-  if (format === 'native') {
-    const widget = document.createElement('div');
-    widget.id = 'container-' + nativeKey;
-    tag.async = true;
-    tag.fetchPriority = 'high';
-    tag.src = tagOrigin + '/21/' + nativeKey;
-    host.append(widget);
-    loadedProvider = true;
-    host.prepend(tag);
-    return Promise.resolve();
-  }
-  const {key, width, height} = displayUnits[format];
+  const key = bannerKeys[placement][format];
+  const {width, height} = bannerSizes[format];
   const options = document.createElement('script');
   options.textContent = 'atOptions = ' + JSON.stringify({key, format: 'iframe', height, width, params: {}}) + ';';
   tag.async = false;
@@ -120,14 +110,10 @@ function appendTag(host: HTMLElement, format: AdFormat) {
   });
 }
 
-export async function loadAd(host: HTMLElement, format: AdFormat) {
+export async function loadAd(host: HTMLElement, placement: AdPlacement, format: AdFormat) {
   if (!await permitted() || !host.isConnected) return;
-  if (format === 'native') {
-    await appendTag(host, format);
-    return;
-  }
   // Each dashboard display tag reads the same global atOptions. Let it execute
   // before installing the next unit's options, including on slow connections.
-  displayQueue = displayQueue.then(() => appendTag(host, format)).catch(() => {});
+  displayQueue = displayQueue.then(() => appendTag(host, placement, format)).catch(() => {});
   await displayQueue;
 }

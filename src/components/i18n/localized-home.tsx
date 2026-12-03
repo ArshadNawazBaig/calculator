@@ -55,6 +55,7 @@ export function LocalizedHome({messages}: {messages: Dictionary}) {
         {icon: SlidersHorizontal, title: t('Your everyday toolkit'), text: t('Change a rate, a date, or an amount to explore different scenarios.')},
         {icon: UserRoundCheck, title: t('No account needed'), text: t('Most calculations run in your browser. Sharing a tool link does not include your inputs.')},
       ]}/>
+    <SponsoredBanner placement="mid-content"/>
     <WorkspaceIntroduction messages={messages}/>
     <LearningGuides messages={messages}/>
     <section className={`container ${styles.section} ${styles.faq}`} aria-labelledby="faq-title"><div className={styles.faqIntro}><h2 id="faq-title">{t('Good to know.')}</h2><p><Link href="/faq">{t('Browse all FAQs')}</Link></p></div><Accordion>{questions.map(([question, answer]) => <AccordionItem key={question} title={t(question)}><p>{t(answer)}</p></AccordionItem>)}</Accordion></section>

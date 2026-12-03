@@ -7,7 +7,7 @@ import { Dialog, Heading, Modal, ModalOverlay } from 'react-aria-components';
 import Link from '@/components/i18n/link';
 import { useI18n } from '@/components/i18n/provider';
 import { splitLocale } from '@/lib/i18n/config';
-import { adFormat, publicAdPath, type AdPlacement } from '@/lib/advertising';
+import { adFormat, bannerSizes, publicAdPath, type AdPlacement } from '@/lib/advertising';
 import {
   getAdChoice,
   getPlacementChoice,
@@ -189,7 +189,12 @@ function Creative({ placement }: { placement: AdPlacement }) {
     let current: ReturnType<typeof adFormat> = null;
     function update() {
       if (!element || !near) return;
-      const next = adFormat(placement, element.clientWidth);
+      // A centered banner can use the page gutters when its reading column is narrower.
+      const bounds = element.getBoundingClientRect();
+      const center = bounds.left + bounds.width / 2;
+      const viewport = document.documentElement.clientWidth;
+      const availableWidth = Math.round(2 * Math.min(center, viewport - center));
+      const next = bounds.width > 0 ? adFormat(availableWidth) : null;
       if (next === current) return;
       current = next;
       element.replaceChildren();
@@ -197,8 +202,9 @@ function Creative({ placement }: { placement: AdPlacement }) {
       const host = document.createElement('div');
       host.className = styles.creative;
       host.dataset.adFormat = next;
+      host.style.width = bannerSizes[next].width + 'px';
       element.append(host);
-      void loadAd(host, next);
+      void loadAd(host, placement, next);
     }
     const intersection = new IntersectionObserver(
       (entries) => {
@@ -212,6 +218,7 @@ function Creative({ placement }: { placement: AdPlacement }) {
     const resize = new ResizeObserver(update);
     intersection.observe(element);
     resize.observe(element);
+    resize.observe(document.documentElement);
     return () => {
       intersection.disconnect();
       resize.disconnect();

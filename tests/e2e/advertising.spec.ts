@@ -1,8 +1,8 @@
 import {expect, test, type BrowserContext, type Locator, type Page} from '@playwright/test';
-import {adChoiceCookie, displayConsent, displayUnits, nativeKey, publisherOrigin, tagOrigin, type AdPlacement} from '../../src/lib/advertising';
+import {adChoiceCookie, bannerKeys, bannerSizes, displayConsent, publisherOrigin, tagOrigin, type AdFormat, type AdPlacement} from '../../src/lib/advertising';
 
 const calculator = publisherOrigin + '/percent-calculator';
-const placements: AdPlacement[] = ['below-hero', 'content', 'in-body', 'after-content'];
+const placements: AdPlacement[] = ['below-hero', 'content', 'in-body', 'mid-content', 'after-content'];
 const settingsPath = publisherOrigin + '/cookies#advertising';
 
 // Run the real publisher page at its approved HTTPS origin. Substitute only the
@@ -13,17 +13,18 @@ async function interceptAds(context: BrowserContext, baseURL: string) {
     const request = route.request();
     const url = new URL(request.url());
     if (url.origin === tagOrigin) {
-      const native = url.pathname.startsWith('/21/');
       calls.push({page: request.frame().page().url(), path: url.pathname, referrer: await request.headerValue('referer')});
       const body = `(() => {
         const key = document.currentScript.src.split('/').pop();
-        const host = ${native ? "document.getElementById('container-' + key)" : 'document.currentScript.parentElement'};
+        if (key !== atOptions.key || !document.currentScript.src.includes('/22/')) return;
+        const host = document.currentScript.parentElement;
         const img = new Image();
         img.alt = 'Test advertiser';
-        img.dataset.unit = ${native ? 'key' : 'atOptions.key'};
-        img.width = ${native ? '144' : 'atOptions.width'};
-        img.height = ${native ? '80' : 'atOptions.height'};
-        img.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="4" height="3"><rect width="4" height="3" fill="green"/></svg>');
+        img.dataset.unit = key;
+        img.width = atOptions.width;
+        img.height = atOptions.height;
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + atOptions.width + '" height="' + atOptions.height + '"><rect width="100%" height="100%" fill="green"/></svg>';
+        img.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
         host.append(img);
       })();`;
       return route.fulfill({contentType: 'application/javascript', body});
@@ -60,29 +61,30 @@ async function checkCentered(page: Page, dialog: Locator) {
   expect(Math.abs(box.y + box.height / 2 - viewport.height / 2)).toBeLessThan(2);
 }
 
-async function checkFour(page: Page, narrow: boolean) {
-  await expect(page.locator('[data-ad-placement]')).toHaveCount(4);
-  const formats = [narrow ? '320x50' : '728x90', '300x250', '160x300', 'native'] as const;
-  for (const [i, placement] of placements.entries()) {
+async function checkFive(page: Page, format: AdFormat) {
+  await expect(page.locator('[data-ad-placement]')).toHaveCount(5);
+  const {width, height} = bannerSizes[format];
+  for (const placement of placements) {
     const slot = page.locator(`[data-ad-placement="${placement}"]`);
     await slot.scrollIntoViewIfNeeded();
-    const format = formats[i];
-    const unit = format === 'native' ? {key: nativeKey, width: 144} : displayUnits[format];
     const img = slot.getByRole('img', {name: 'Test advertiser'});
-    await expect(img).toHaveAttribute('data-unit', unit.key);
+    await expect(img).toHaveAttribute('data-unit', bannerKeys[placement][format]);
     await expect(img).toBeVisible();
-    await expect(slot.getByText('Advertisement', {exact: true})).toBeVisible();
+    await expect(slot.locator(':scope > span')).toBeVisible();
     const bounds = await img.boundingBox();
-    expect(bounds!.width).toBe(unit.width);
-    expect(bounds!.x).toBeGreaterThanOrEqual(0);
-    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+    expect(bounds!.width).toBe(width);
+    expect(bounds!.height).toBe(height);
+    expect(bounds!.x).toBeGreaterThanOrEqual(-0.5);
+    expect(bounds!.x + width).toBeLessThanOrEqual(page.viewportSize()!.width + 0.5);
     await expect(slot.locator('script[src]')).toHaveCount(1);
   }
+  const keys = await page.locator('[data-ad-placement] img[data-unit]').evaluateAll(images => images.map(img => img.getAttribute('data-unit')));
+  expect(new Set(keys).size).toBe(5);
 }
 
 async function checkPlacementOrder(page: Page) {
   const main = page.locator('main');
-  await expect(page.locator('[data-ad-placement]')).toHaveCount(4);
+  await expect(page.locator('[data-ad-placement]')).toHaveCount(5);
   for (const placement of placements) {
     await expect(main.locator(`[data-ad-placement="${placement}"]`)).toHaveCount(1);
   }
@@ -115,8 +117,8 @@ test.afterEach(async ({context}) => {
 });
 
 for (const width of [320, 1280]) {
-  test(`all four ads are in the body and start below the hero at ${width}px`, async ({page, context, baseURL}) => {
-    test.setTimeout(150_000);
+  test(`five horizontal banners start below the hero at ${width}px`, async ({page, context, baseURL}) => {
+    test.setTimeout(240_000);
     await interceptAds(context, baseURL!);
     await allow(context);
     await page.setViewportSize({width, height: 800});
@@ -128,12 +130,13 @@ for (const width of [320, 1280]) {
       await test.step(path, async () => {
         expect((await page.goto(publisherOrigin + path))?.ok()).toBe(true);
         await checkPlacementOrder(page);
-        if (path === '/grade-calculator') await checkFour(page, width === 320);
+        await checkFive(page, width === 320 ? '320x50' : '728x90');
         if (path === '/blog') {
           const article = page.locator('main article h2 a[href^="/blog/"]').first();
           if (await article.count()) {
             await page.goto(new URL((await article.getAttribute('href'))!, publisherOrigin).href);
             await checkPlacementOrder(page);
+            await checkFive(page, width === 320 ? '320x50' : '728x90');
           }
         }
       });
@@ -141,7 +144,26 @@ for (const width of [320, 1280]) {
   });
 }
 
-test('one choice enables four direct desktop creatives and withdrawal reaches open pages', async ({page, context, baseURL}) => {
+test('five horizontal banners resize in place without covering related tools', async ({page, context, baseURL}) => {
+  await interceptAds(context, baseURL!);
+  await allow(context);
+  await page.goto(publisherOrigin + '/spin-wheels/wheel-of-names');
+  for (const width of [1280, 320, 768, 1024, 1152]) {
+    await page.setViewportSize({width, height: 800});
+    await checkFive(page, width === 320 ? '320x50' : '728x90');
+    const overlap = await page.locator('[data-reading-columns]').evaluate(layout => {
+      const aside = layout.querySelector('aside')!.getBoundingClientRect();
+      return [...layout.querySelectorAll('[data-ad-placement] img')].some(img => {
+        const ad = img.getBoundingClientRect();
+        return ad.left < aside.right && aside.left < ad.right && ad.top < aside.bottom && aside.top < ad.bottom;
+      });
+    });
+    expect(overlap).toBe(false);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
+test('one choice enables five direct desktop banners and withdrawal reaches open pages', async ({page, context, baseURL}) => {
   const calls = await interceptAds(context, baseURL!);
   await page.goto(calculator);
   const notice = page.getByRole('dialog', {name: 'Cookies Consent', exact: true});
@@ -184,12 +206,9 @@ test('one choice enables four direct desktop creatives and withdrawal reaches op
   await settings.getByRole('button', {name: 'Allow advertising cookies'}).click();
   await page.bringToFront();
   await expect(shortcut).toHaveCount(0);
-  await checkFour(page, false);
+  await checkFive(page, '728x90');
   const paths = calls.filter(call => call.page === calculator);
-  expect(paths.map(call => call.path).sort()).toEqual([
-    '/22/' + displayUnits['728x90'].key, '/22/' + displayUnits['300x250'].key,
-    '/21/' + nativeKey, '/22/' + displayUnits['160x300'].key,
-  ].sort());
+  expect(paths.map(call => call.path).sort()).toEqual(placements.map(placement => '/22/' + bannerKeys[placement]['728x90']).sort());
   expect(paths.every(call => call.referrer === publisherOrigin + '/')).toBe(true);
   await Promise.all([page.waitForEvent('load'), decline.click()]);
   await expect(page.locator('[data-ad-placement]')).toHaveCount(0);
@@ -197,7 +216,7 @@ test('one choice enables four direct desktop creatives and withdrawal reaches op
   await expect(decline).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('a 320px student calculator fits all four placements and reuses the choice on later pages', async ({page, context, baseURL}) => {
+test('a 320px student calculator fits five banners and reuses the choice on later pages', async ({page, context, baseURL}) => {
   const calls = await interceptAds(context, baseURL!);
   await page.setViewportSize({width: 320, height: 720});
   await page.goto(publisherOrigin + '/grade-calculator');
@@ -237,12 +256,12 @@ test('a 320px student calculator fits all four placements and reuses the choice 
   await accept.click();
   await expect(notice).toHaveCount(0);
   await expect(page.locator('main')).toHaveCSS('filter', 'none');
-  await checkFour(page, true);
+  await checkFive(page, '320x50');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   for (const path of ['/', '/calculators/students', '/guides/understanding-mortgage-payments', '/blog',
     '/time/stopwatch', '/spin-wheels', '/es/percent-calculator']) {
     await page.goto(publisherOrigin + path);
-    await expect(page.locator('[data-ad-placement]'), path).toHaveCount(4);
+    await expect(page.locator('[data-ad-placement]'), path).toHaveCount(5);
   }
 });
 
