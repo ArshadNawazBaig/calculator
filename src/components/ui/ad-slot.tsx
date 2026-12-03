@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import {usePathname, useSelectedLayoutSegments} from 'next/navigation';
-import {Cookie, SlidersHorizontal} from 'lucide-react';
+import {Cookie, Settings, SlidersHorizontal} from 'lucide-react';
 import {Dialog, Heading, Modal, ModalOverlay} from 'react-aria-components';
 import Link from '@/components/i18n/link';
 import {useI18n} from '@/components/i18n/provider';
@@ -69,11 +69,14 @@ function CookiePopup({declined}: {declined: boolean}) {
           <Cookie size={26} className={styles.cookieIcon} aria-hidden="true"/>
           <Heading slot="title">{t('Cookies Consent')}</Heading>
           <p id="advertising-popup-copy">{t('This website use cookies to ensure you get the best experience on our website.')}</p>
-          <div className={styles.actions}>
+          <div className={styles.consentActions}>
             <button type="button" className="button button-primary" onClick={() => setFailed(!saveAdChoice('allow'))}>{t('I understand')}</button>
-            <button type="button" className="button button-secondary" onClick={cancel}>{t('cancel')}</button>
+            <button type="button" className={`button button-secondary ${styles.compactAction}`} onClick={cancel}>{t('cancel')}</button>
+            <Link href="/cookies#advertising" className={`button button-secondary ${styles.compactAction}`}
+              aria-label={t('Settings')} title={t('Settings')}>
+              <Settings size={18} aria-hidden="true"/>
+            </Link>
           </div>
-          <Link href="/cookies#advertising">{t('Settings')}</Link>
           {failed && <p role="status">{t('Your browser could not save this choice.')}</p>}
         </Dialog>
       </Modal>
