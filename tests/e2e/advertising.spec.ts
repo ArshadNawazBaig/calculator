@@ -93,6 +93,7 @@ test('one choice enables four direct desktop creatives and withdrawal reaches op
   await checkCentered(page, notice);
   await expect(page.getByTestId('cookie-consent-backdrop')).toHaveCSS('backdrop-filter', /blur\(7px\)/);
   await expect(notice.getByText('This website use cookies to ensure you get the best experience on our website.', {exact: true})).toBeVisible();
+  await expect(notice).not.toContainText('Adsterra');
   await expect(notice.getByRole('button', {name: 'I understand', exact: true})).toHaveClass(/button-primary/);
   const focusInside = () => notice.evaluate(dialog => dialog.contains(document.activeElement));
   await expect.poll(focusInside).toBe(true);
@@ -146,9 +147,18 @@ test('a 320px student calculator fits all four placements and reuses the choice 
   await page.goto(publisherOrigin + '/grade-calculator');
   const notice = page.getByRole('dialog', {name: 'Cookies Consent'});
   await checkCentered(page, notice);
-  await expect(notice.getByRole('button', {name: 'cancel', exact: true})).toBeInViewport({ratio: 1});
+  const cancel = notice.getByRole('button', {name: 'cancel', exact: true});
+  const settingsLink = notice.getByRole('link', {name: 'Settings', exact: true});
+  await expect(cancel).toBeInViewport({ratio: 1});
+  await expect(settingsLink).toBeInViewport({ratio: 1});
+  const cancelBox = (await cancel.boundingBox())!;
+  expect((await settingsLink.boundingBox())!.y).toBeGreaterThanOrEqual(cancelBox.y + cancelBox.height);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-  await page.reload();
+  await settingsLink.click();
+  await expect(page).toHaveURL(settingsPath);
+  await expect(page.getByRole('button', {name: 'Allow advertising cookies'})).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByRole('button', {name: 'Decline advertising cookies'})).toHaveAttribute('aria-pressed', 'false');
+  await page.goBack();
   await checkCentered(page, notice);
   expect(calls).toEqual([]);
   await notice.getByRole('button', {name: 'I understand', exact: true}).click();
@@ -174,6 +184,7 @@ test('a declined choice can be changed from the floating shortcut on a translate
   await shortcut.click();
   const notice = page.getByRole('dialog', {name: 'الموافقة على ملفات تعريف الارتباط'});
   await checkCentered(page, notice);
+  await expect(notice.getByRole('link', {name: 'الإعدادات', exact: true})).toHaveAttribute('href', '/ar/cookies#advertising');
   expect(calls).toEqual([]);
   await notice.getByRole('button', {name: 'فهمت', exact: true}).click();
   await expect(notice).toHaveCount(0);

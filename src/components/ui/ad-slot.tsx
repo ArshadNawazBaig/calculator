@@ -65,16 +65,15 @@ function CookiePopup({declined}: {declined: boolean}) {
     {open && <ModalOverlay isOpen onOpenChange={next => {if (!next) cancel();}}
       className={`${styles.overlay} no-print`} data-testid="cookie-consent-backdrop">
       <Modal className={styles.modal}>
-        <Dialog className={styles.notice} aria-describedby="advertising-popup-copy advertising-popup-purpose">
+        <Dialog className={styles.notice} aria-describedby="advertising-popup-copy">
           <Cookie size={26} className={styles.cookieIcon} aria-hidden="true"/>
           <Heading slot="title">{t('Cookies Consent')}</Heading>
           <p id="advertising-popup-copy">{t('This website use cookies to ensure you get the best experience on our website.')}</p>
-          <p className={styles.purpose} id="advertising-popup-purpose">{t('“I understand” allows Adsterra and its partners to use cookies to select and measure ads.')}{' '}
-            <Link href="/cookies#advertising">{t('Advertising settings')}</Link></p>
           <div className={styles.actions}>
             <button type="button" className="button button-primary" onClick={() => setFailed(!saveAdChoice('allow'))}>{t('I understand')}</button>
             <button type="button" className="button button-secondary" onClick={cancel}>{t('cancel')}</button>
           </div>
+          <Link href="/cookies#advertising">{t('Settings')}</Link>
           {failed && <p role="status">{t('Your browser could not save this choice.')}</p>}
         </Dialog>
       </Modal>

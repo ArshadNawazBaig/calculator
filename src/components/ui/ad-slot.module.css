@@ -77,8 +77,15 @@
   line-height: 1.2;
 }
 .notice p { margin: 0; color: var(--color-text-secondary); line-height: 1.5; }
-.notice .purpose { font-size: .875rem; }
-.notice a { color: var(--color-article-link); text-decoration: underline; text-underline-offset: .15em; }
+.notice a {
+  justify-self: center;
+  padding: .125rem .375rem;
+  font-size: .875rem;
+  line-height: 1.5;
+  color: var(--color-article-link);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
 .notice .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block-start: .375rem; }
 .notice .actions button { min-height: 44px; padding: .5rem; }
 .shortcut {
