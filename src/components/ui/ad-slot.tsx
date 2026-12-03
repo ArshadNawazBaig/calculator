@@ -3,6 +3,7 @@
 import {useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import {usePathname, useSelectedLayoutSegments} from 'next/navigation';
 import {Cookie, SlidersHorizontal} from 'lucide-react';
+import {Dialog, Heading, Modal, ModalOverlay} from 'react-aria-components';
 import Link from '@/components/i18n/link';
 import {useI18n} from '@/components/i18n/provider';
 import {splitLocale} from '@/lib/i18n/config';
@@ -14,73 +15,71 @@ function useAdChoice(getSnapshot = getAdChoice) {
   return useSyncExternalStore(subscribeAdChoice, getSnapshot, serverAdChoice);
 }
 
-type CookieDecision = 'allow' | 'decline';
-
-function ChoiceButtons({compact = false, onDeclined}: {compact?: boolean; onDeclined?: () => void}) {
+export function AdvertisingPreferences() {
   const {t} = useI18n();
   const choice = useAdChoice();
   const [failed, setFailed] = useState(false);
-  function choose(decision: CookieDecision) {
-    const saved = saveAdChoice(decision);
-    setFailed(!saved);
-    if (saved && decision === 'decline') onDeclined?.();
-  }
+  if (choice === 'unavailable') return null;
+  if (choice === 'blocked') return <p>{t('Your browser’s privacy settings keep advertising cookies off.')}</p>;
   return <>
     <div className={styles.actions}>
       <button type="button" className="button button-secondary"
-        aria-pressed={choice === 'allow'} onClick={() => choose('allow')}>{compact ? t('Allow') : t('Allow advertising cookies')}</button>
+        aria-pressed={choice === 'allow'} onClick={() => setFailed(!saveAdChoice('allow'))}>{t('Allow advertising cookies')}</button>
       <button type="button" className="button button-secondary"
-        aria-pressed={choice === 'decline'} onClick={() => choose('decline')}>{compact ? t('Decline') : t('Decline advertising cookies')}</button>
+        aria-pressed={choice === 'decline'} onClick={() => setFailed(!saveAdChoice('decline'))}>{t('Decline advertising cookies')}</button>
     </div>
     {failed && <p role="status">{t('Your browser could not save this choice.')}</p>}
   </>;
 }
 
-export function AdvertisingPreferences() {
-  const {t} = useI18n();
-  const choice = useAdChoice();
-  if (choice === 'unavailable') return null;
-  if (choice === 'blocked') return <p>{t('Your browser’s privacy settings keep advertising cookies off.')}</p>;
-  return <ChoiceButtons/>;
-}
-
 function CookiePopup({declined}: {declined: boolean}) {
   const {t} = useI18n();
-  const [editing, setEditing] = useState(false);
-  const title = useRef<HTMLHeadingElement>(null);
+  const [view, setView] = useState<'automatic' | 'editing' | 'dismissed'>('automatic');
+  const [failed, setFailed] = useState(false);
   const shortcut = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef(false);
-  const expanded = !declined || editing;
+  const open = view === 'editing' || (view === 'automatic' && !declined);
 
   useEffect(() => {
-    if (editing) title.current?.focus({preventScroll: true});
-    if (!expanded && returnFocus.current) {
+    if (!open && returnFocus.current) {
       shortcut.current?.focus({preventScroll: true});
       returnFocus.current = false;
     }
-  }, [expanded, editing]);
+  }, [open]);
 
-  function collapse() {
+  function cancel() {
     returnFocus.current = true;
-    setEditing(false);
+    // Cancel also closes the dialog on browsers that cannot persist the refusal.
+    const saved = declined || saveAdChoice('decline');
+    setView(saved ? 'automatic' : 'dismissed');
+    setFailed(false);
   }
 
-  return <div className={`${styles.dock} no-print`}>
-    {expanded ? <section className={styles.notice} role="dialog" aria-labelledby="advertising-popup-title"
-      aria-describedby="advertising-popup-copy" onKeyDown={event => {
-        if (declined && event.key === 'Escape') collapse();
-      }}>
-      <h2 id="advertising-popup-title" ref={title} tabIndex={-1}>
-        <Cookie size={21} aria-hidden="true"/>{t('Advertising cookies')}
-      </h2>
-      <p id="advertising-popup-copy">{t('Adsterra and its partners use cookies and device information to select and measure ads. You can use Finflo with either choice.')}{' '}
-        <Link href="/cookies#advertising">{t('Advertising settings')}</Link></p>
-      <ChoiceButtons compact onDeclined={collapse}/>
-    </section> : <button type="button" className={styles.shortcut} ref={shortcut} aria-haspopup="dialog"
-      onClick={() => setEditing(true)}>
-      <SlidersHorizontal size={16} aria-hidden="true"/>{t('Advertising settings')}
-    </button>}
-  </div>;
+  return <>
+    {(declined || !open) && <div className={`${styles.dock} no-print`}>
+      <button type="button" className={styles.shortcut} ref={shortcut} aria-haspopup="dialog"
+        onClick={() => setView('editing')}>
+        <SlidersHorizontal size={16} aria-hidden="true"/>{t('Advertising settings')}
+      </button>
+    </div>}
+    {open && <ModalOverlay isOpen onOpenChange={next => {if (!next) cancel();}}
+      className={`${styles.overlay} no-print`} data-testid="cookie-consent-backdrop">
+      <Modal className={styles.modal}>
+        <Dialog className={styles.notice} aria-describedby="advertising-popup-copy advertising-popup-purpose">
+          <Cookie size={26} className={styles.cookieIcon} aria-hidden="true"/>
+          <Heading slot="title">{t('Cookies Consent')}</Heading>
+          <p id="advertising-popup-copy">{t('This website use cookies to ensure you get the best experience on our website.')}</p>
+          <p className={styles.purpose} id="advertising-popup-purpose">{t('“I understand” allows Adsterra and its partners to use cookies to select and measure ads.')}{' '}
+            <Link href="/cookies#advertising">{t('Advertising settings')}</Link></p>
+          <div className={styles.actions}>
+            <button type="button" className="button button-primary" onClick={() => setFailed(!saveAdChoice('allow'))}>{t('I understand')}</button>
+            <button type="button" className="button button-secondary" onClick={cancel}>{t('cancel')}</button>
+          </div>
+          {failed && <p role="status">{t('Your browser could not save this choice.')}</p>}
+        </Dialog>
+      </Modal>
+    </ModalOverlay>}
+  </>;
 }
 
 export function AdvertisingNotice() {
