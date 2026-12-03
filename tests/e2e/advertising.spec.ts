@@ -50,12 +50,12 @@ test('loads one consented banner that fits, and withdraws it across tabs', async
   await settings.getByRole('button', {name: 'Allow ads'}).click();
   await page.bringToFront();
   const frame = placement.locator('iframe');
-  await frame.scrollIntoViewIfNeeded();
+  await placement.scrollIntoViewIfNeeded();
   await expect(frame.contentFrame().locator('body')).toContainText('Banner 728x90');
   await expect(frame).toHaveAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
 
   await page.setViewportSize({width: 360, height: 780});
-  await frame.scrollIntoViewIfNeeded();
+  await placement.scrollIntoViewIfNeeded();
   await expect(frame.contentFrame().locator('body')).toContainText('Banner 320x50');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   expect(calls).toHaveLength(2);
@@ -68,13 +68,14 @@ test('fits the approved native, rectangle and vertical banners to article space'
   const calls = await interceptBanners(context, baseURL!);
   await context.addCookies([{name: '__Host-finflo-ads', value: 'allow', url: origin, secure: true, sameSite: 'Lax'}]);
   await page.goto(origin + '/guides/understanding-mortgage-payments');
-  const frame = page.locator('iframe[title="Advertisement"]');
-  await frame.scrollIntoViewIfNeeded();
+  const placement = page.getByRole('complementary', {name: 'Advertisement', exact: true});
+  const frame = placement.locator('iframe');
+  await placement.scrollIntoViewIfNeeded();
   await expect(frame.contentFrame().locator('body')).toContainText('Native banner');
   await expect(frame).toHaveAttribute('height', '225');
   for (const [width, label] of [[390, 'Banner 300x250'], [280, 'Banner 160x300']] as const) {
     await page.setViewportSize({width, height: 800});
-    await frame.scrollIntoViewIfNeeded();
+    await placement.scrollIntoViewIfNeeded();
     await expect(frame.contentFrame().locator('body')).toContainText(label);
   }
   expect(calls).toHaveLength(3);
