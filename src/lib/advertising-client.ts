@@ -1,12 +1,12 @@
 'use client';
 
-import {adChoiceCookie, bannerKeys, bannerSizes, displayConsent, publicAdPath, publisherOrigin, tagOrigin, type AdFormat, type AdPlacement} from './advertising';
+import {adChoiceCookie, bannerSizes, displayConsent, publicAdPath, publisherOrigin, tagOrigin, type AdFormat, type AdPlacement, type BannerInventory} from './advertising';
 import {parseWorkspace, workspaceKey} from './workspace/model';
 
 export type AdChoice = 'allow' | 'decline' | 'undecided' | 'blocked' | 'unavailable';
 const choiceEvent = 'finflo-ad-choice';
 export const serverAdChoice = (): AdChoice => 'unavailable';
-let permission: Promise<boolean> | undefined;
+let permission: {pathname: string; inventory: Promise<BannerInventory | undefined>} | undefined;
 let displayQueue = Promise.resolve();
 let loadedProvider = false;
 const listeners = new Set<() => void>();
@@ -86,18 +86,22 @@ export function saveAdChoice(choice: 'allow' | 'decline'): boolean {
   return true;
 }
 
-async function permitted() {
-  if (getAdChoice() !== 'allow' || !eligibleDocument()) return false;
-  permission ??= fetch('/api/advertising/permission', {cache: 'no-store', credentials: 'same-origin'})
-    .then(r => r.status === 204).catch(() => false);
-  return permission;
+function permittedInventory(pathname: string) {
+  if (permission?.pathname !== pathname) {
+    const inventory = fetch('/api/advertising/permission?placements=1', {
+      cache: 'no-store', credentials: 'same-origin', referrerPolicy: 'same-origin', headers: {'X-Finflo-Ad-Page': pathname},
+    })
+      .then(response => response.status === 200 ? response.json() as Promise<BannerInventory> : undefined)
+      .catch(() => undefined);
+    permission = {pathname, inventory};
+  }
+  return permission.inventory;
 }
 
-function appendTag(host: HTMLElement, placement: AdPlacement, format: AdFormat) {
-  if (!host.isConnected || getAdChoice() !== 'allow' || !eligibleDocument()) return Promise.resolve();
+function appendTag(host: HTMLElement, key: string, format: AdFormat, pathname: string) {
+  if (!host.isConnected || location.pathname !== pathname || getAdChoice() !== 'allow' || !eligibleDocument()) return Promise.resolve();
   const tag = document.createElement('script');
   tag.setAttribute('data-cfasync', 'false');
-  const key = bannerKeys[placement][format];
   const {width, height} = bannerSizes[format];
   const options = document.createElement('script');
   options.textContent = 'atOptions = ' + JSON.stringify({key, format: 'iframe', height, width, params: {}}) + ';';
@@ -111,9 +115,13 @@ function appendTag(host: HTMLElement, placement: AdPlacement, format: AdFormat) 
 }
 
 export async function loadAd(host: HTMLElement, placement: AdPlacement, format: AdFormat) {
-  if (!await permitted() || !host.isConnected) return;
+  if (!host.isConnected || getAdChoice() !== 'allow' || !eligibleDocument()) return;
+  const pathname = location.pathname;
+  const inventory = await permittedInventory(pathname);
+  const key = inventory?.[placement]?.[format];
+  if (!key) return;
   // Each dashboard display tag reads the same global atOptions. Let it execute
   // before installing the next unit's options, including on slow connections.
-  displayQueue = displayQueue.then(() => appendTag(host, placement, format)).catch(() => {});
+  displayQueue = displayQueue.then(() => appendTag(host, key, format, pathname)).catch(() => {});
   await displayQueue;
 }

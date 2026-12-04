@@ -1,5 +1,7 @@
 import {expect, test, type BrowserContext, type Locator, type Page} from '@playwright/test';
-import {adChoiceCookie, bannerKeys, bannerSizes, displayConsent, publisherOrigin, tagOrigin, type AdFormat, type AdPlacement} from '../../src/lib/advertising';
+import {adChoiceCookie, bannerSizes, displayConsent, publisherOrigin, tagOrigin, type AdFormat, type AdPlacement, type BannerInventory} from '../../src/lib/advertising';
+import {pageBannerInventory} from '../../src/lib/advertising-inventory';
+import {studentTools} from '../../src/lib/student-tools';
 
 const calculator = publisherOrigin + '/percent-calculator';
 const placements: AdPlacement[] = ['below-hero', 'content', 'in-body', 'mid-content', 'after-content'];
@@ -61,14 +63,23 @@ async function checkCentered(page: Page, dialog: Locator) {
   expect(Math.abs(box.y + box.height / 2 - viewport.height / 2)).toBeLessThan(2);
 }
 
-async function checkFive(page: Page, format: AdFormat) {
+const publicBanners = pageBannerInventory(false);
+const generalAudienceBanners = pageBannerInventory(true);
+
+async function checkBanners(page: Page, format: AdFormat, inventory: BannerInventory = publicBanners) {
   await expect(page.locator('[data-ad-placement]')).toHaveCount(5);
   const {width, height} = bannerSizes[format];
   for (const placement of placements) {
     const slot = page.locator(`[data-ad-placement="${placement}"]`);
     await slot.scrollIntoViewIfNeeded();
     const img = slot.getByRole('img', {name: 'Test advertiser'});
-    await expect(img).toHaveAttribute('data-unit', bannerKeys[placement][format]);
+    const key = inventory[placement]?.[format];
+    if (!key) {
+      await expect(slot.locator('script[src], iframe, img')).toHaveCount(0);
+      await expect(slot.locator(':scope > span')).toBeHidden();
+      continue;
+    }
+    await expect(img).toHaveAttribute('data-unit', key);
     await expect(img).toBeVisible();
     await expect(slot.locator(':scope > span')).toBeVisible();
     const bounds = await img.boundingBox();
@@ -79,7 +90,7 @@ async function checkFive(page: Page, format: AdFormat) {
     await expect(slot.locator('script[src]')).toHaveCount(1);
   }
   const keys = await page.locator('[data-ad-placement] img[data-unit]').evaluateAll(images => images.map(img => img.getAttribute('data-unit')));
-  expect(new Set(keys).size).toBe(5);
+  expect(new Set(keys).size).toBe(placements.filter(placement => inventory[placement]?.[format]).length);
 }
 
 async function checkPlacementOrder(page: Page) {
@@ -117,7 +128,7 @@ test.afterEach(async ({context}) => {
 });
 
 for (const width of [320, 1280]) {
-  test(`five horizontal banners start below the hero at ${width}px`, async ({page, context, baseURL}) => {
+  test(`five horizontal placements start below the hero at ${width}px`, async ({page, context, baseURL}) => {
     test.setTimeout(240_000);
     await interceptAds(context, baseURL!);
     await allow(context);
@@ -130,13 +141,14 @@ for (const width of [320, 1280]) {
       await test.step(path, async () => {
         expect((await page.goto(publisherOrigin + path))?.ok()).toBe(true);
         await checkPlacementOrder(page);
-        await checkFive(page, width === 320 ? '320x50' : '728x90');
+        const student = ['/grade-calculator', '/calculators', '/es/calculators', '/calculators/students'].includes(path);
+        await checkBanners(page, width === 320 ? '320x50' : '728x90', student ? generalAudienceBanners : publicBanners);
         if (path === '/blog') {
           const article = page.locator('main article h2 a[href^="/blog/"]').first();
           if (await article.count()) {
             await page.goto(new URL((await article.getAttribute('href'))!, publisherOrigin).href);
             await checkPlacementOrder(page);
-            await checkFive(page, width === 320 ? '320x50' : '728x90');
+            await checkBanners(page, width === 320 ? '320x50' : '728x90');
           }
         }
       });
@@ -150,7 +162,7 @@ test('five horizontal banners resize in place without covering related tools', a
   await page.goto(publisherOrigin + '/spin-wheels/wheel-of-names');
   for (const width of [1280, 320, 768, 1024, 1152]) {
     await page.setViewportSize({width, height: 800});
-    await checkFive(page, width === 320 ? '320x50' : '728x90');
+    await checkBanners(page, width === 320 ? '320x50' : '728x90');
     const overlap = await page.locator('[data-reading-columns]').evaluate(layout => {
       const aside = layout.querySelector('aside')!.getBoundingClientRect();
       return [...layout.querySelectorAll('[data-ad-placement] img')].some(img => {
@@ -163,11 +175,31 @@ test('five horizontal banners resize in place without covering related tools', a
   }
 });
 
+test('student directories and calculator deep links request only approved general-audience units', async ({page, context, baseURL}) => {
+  test.setTimeout(120_000);
+  const calls = await interceptAds(context, baseURL!);
+  await allow(context);
+  await page.goto(publisherOrigin + '/mortgage-calculator');
+  await checkBanners(page, '728x90');
+  const paths = ['/calculators#student-calculators', '/es/calculators/students',
+    ...studentTools.map(tool => '/ar/' + tool.slug), '/student-loan-calculator', '/guides/weighted-grades-and-final-exam-targets'];
+  for (const [index, path] of paths.entries()) {
+    const width = index % 2 ? 320 : 1280;
+    const format = width === 320 ? '320x50' : '728x90';
+    await page.setViewportSize({width, height: 800});
+    const url = publisherOrigin + path;
+    await page.goto(url);
+    await checkBanners(page, format, generalAudienceBanners);
+    const requested = calls.filter(call => call.page === url).map(call => call.path);
+    expect([...new Set(requested)].sort(), path).toEqual(Object.values(generalAudienceBanners).map(pair => '/22/' + pair[format]).sort());
+  }
+});
+
 test('one choice enables five direct desktop banners and withdrawal reaches open pages', async ({page, context, baseURL}) => {
   const calls = await interceptAds(context, baseURL!);
   await page.goto(calculator);
   const notice = page.getByRole('dialog', {name: 'Cookies Consent', exact: true});
-  const shortcut = page.getByRole('button', {name: 'Advertising settings', exact: true});
+  const shortcut = page.getByRole('button', {name: 'Cookies settings', exact: true});
   await checkCentered(page, notice);
   await expect(page.getByTestId('cookie-consent-backdrop')).toHaveCSS('backdrop-filter', /blur\(7px\)/);
   await expect(notice.getByText('This website use cookies to ensure you get the best experience on our website.', {exact: true})).toBeVisible();
@@ -206,9 +238,9 @@ test('one choice enables five direct desktop banners and withdrawal reaches open
   await settings.getByRole('button', {name: 'Allow advertising cookies'}).click();
   await page.bringToFront();
   await expect(shortcut).toHaveCount(0);
-  await checkFive(page, '728x90');
+  await checkBanners(page, '728x90');
   const paths = calls.filter(call => call.page === calculator);
-  expect(paths.map(call => call.path).sort()).toEqual(placements.map(placement => '/22/' + bannerKeys[placement]['728x90']).sort());
+  expect(paths.map(call => call.path).sort()).toEqual(placements.map(placement => '/22/' + publicBanners[placement]!['728x90']).sort());
   expect(paths.every(call => call.referrer === publisherOrigin + '/')).toBe(true);
   await Promise.all([page.waitForEvent('load'), decline.click()]);
   await expect(page.locator('[data-ad-placement]')).toHaveCount(0);
@@ -216,7 +248,7 @@ test('one choice enables five direct desktop banners and withdrawal reaches open
   await expect(decline).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('a 320px student calculator fits five banners and reuses the choice on later pages', async ({page, context, baseURL}) => {
+test('a 320px student calculator uses approved banners and reuses the choice on later pages', async ({page, context, baseURL}) => {
   const calls = await interceptAds(context, baseURL!);
   await page.setViewportSize({width: 320, height: 720});
   await page.goto(publisherOrigin + '/grade-calculator');
@@ -256,7 +288,7 @@ test('a 320px student calculator fits five banners and reuses the choice on late
   await accept.click();
   await expect(notice).toHaveCount(0);
   await expect(page.locator('main')).toHaveCSS('filter', 'none');
-  await checkFive(page, '320x50');
+  await checkBanners(page, '320x50', generalAudienceBanners);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   for (const path of ['/', '/calculators/students', '/guides/understanding-mortgage-payments', '/blog',
     '/time/stopwatch', '/spin-wheels', '/es/percent-calculator']) {
@@ -269,9 +301,9 @@ test('a declined choice can be changed from the floating shortcut on a translate
   const calls = await interceptAds(context, baseURL!);
   await context.addCookies([{name: adChoiceCookie, value: 'decline', url: publisherOrigin, secure: true, sameSite: 'Lax'}]);
   await page.goto(publisherOrigin + '/workspace');
-  await expect(page.getByRole('button', {name: 'Advertising settings'})).toHaveCount(0);
+  await expect(page.getByRole('button', {name: 'Cookies settings'})).toHaveCount(0);
   await page.goto(publisherOrigin + '/ar/percent-calculator');
-  const shortcut = page.getByRole('button', {name: 'إعدادات الإعلانات'});
+  const shortcut = page.getByRole('button', {name: 'إعدادات ملفات تعريف الارتباط'});
   await expect(shortcut).toBeInViewport({ratio: 1});
   expect((await shortcut.boundingBox())!.x).toBeLessThan(45);
   await shortcut.click();
@@ -297,7 +329,7 @@ test('cancel releases the page when the browser cannot save a choice', async ({p
   await notice.getByRole('button', {name: 'cancel', exact: true}).click();
   await expect(notice).toHaveCount(0);
   await page.locator('#of-percent').fill('20');
-  await page.getByRole('button', {name: 'Advertising settings'}).click();
+  await page.getByRole('button', {name: 'Cookies settings'}).click();
   await expect(notice).toBeVisible();
   await expect(notice.getByRole('status')).toHaveCount(0);
   expect(calls).toEqual([]);
@@ -307,8 +339,8 @@ test('back to top stays reachable beside cookie settings and keeps the current l
   const calls = await interceptAds(context, baseURL!);
   await context.addCookies([{name: adChoiceCookie, value: 'decline', url: publisherOrigin, secure: true, sameSite: 'Lax'}]);
   for (const [width, path, label, settingsLabel] of [
-    [1280, '/percent-calculator', 'Back to top', 'Advertising settings'],
-    [320, '/ar/percent-calculator', 'العودة إلى أعلى الصفحة', 'إعدادات الإعلانات'],
+    [1280, '/percent-calculator', 'Back to top', 'Cookies settings'],
+    [320, '/ar/percent-calculator', 'العودة إلى أعلى الصفحة', 'إعدادات ملفات تعريف الارتباط'],
   ] as const) {
     await page.setViewportSize({width, height: 720});
     await page.emulateMedia({reducedMotion: width === 320 ? 'reduce' : 'no-preference'});

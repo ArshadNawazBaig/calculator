@@ -41,7 +41,11 @@ Review time-dependent datasets before their effective year changes and whenever 
 
 ## Advertising
 
-Finflo.org uses five horizontal Adsterra banners inside the main content of eligible public pages after the visitor allows advertising cookies. The first sits directly below the hero. Three appear among the page sections, and the last closes the main content above the footer. Each position has its own 728×90 and 320×50 codes. The page loads the largest banner that fits the available width. Visitors can change their choice under **Cookies → Advertising settings**.
+Finflo.org has five horizontal Adsterra placements inside the main content of eligible public pages. The ad loader checks the visitor’s saved advertising-cookie choice before requesting banner codes. The first placement sits directly below the hero. Three appear among the page sections, and the last closes the main content above the footer. Each position uses the largest approved banner that fits, either 728×90 or 320×50. Visitors can manage advertising cookies on the **Cookies** page.
+
+The permission endpoint selects banner codes for the current page. The student directory, its section in the main calculator directory, the grade and GPA tools, the student loan calculator, and the final-exam guide use only units verified with **Adult ads** disabled in every published language. Other eligible pages prefer an adult-enabled unit when one is registered for that placement and size. All ten current codes have **Adult ads** disabled, so both groups use the same five general-audience banners.
+
+The FinFlo publisher unit IDs, public banner keys and Adsterra settings are recorded in `src/lib/advertising-inventory.ts`. A student placement stays empty if its size has no verified general-audience unit.
 
 The release source retains the supplied AdSense ownership metadata and authorized `ads.txt` entry. AdSense ad serving is disabled during review. Confirm the Google configuration on the deployed build before requesting another review. The [AdSense remediation notes](adsense-content-review.md) and [October 22 release record](adsense-release-2026-10-22.md) distinguish content changes, checks and remaining account actions. Approval remains Google's decision.
 
