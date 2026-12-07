@@ -1,27 +1,33 @@
 import {verifiedOffset, verifiedRuleEnd} from './rule-overrides';
 
 type ClockFormatter = Pick<Intl.DateTimeFormat, 'format' | 'formatToParts'>;
+// Each Intl formatter also owns native ICU memory. Keep recently used formats
+// across requests as visitors and crawlers move through the world clocks.
+const maxCachedFormatters = 128;
 const formatters = new Map<string, ClockFormatter>();
 export function timeFormatter(locale: string, zone: string, options: Intl.DateTimeFormatOptions) {
   const key = JSON.stringify([locale, zone, options]);
   let formatter = formatters.get(key);
-  if (!formatter) {
+  if (formatter) {
+    formatters.delete(key);
+  } else {
     const native = new Intl.DateTimeFormat(locale, {calendar: 'gregory', timeZone: zone, ...options});
-    const utc = new Intl.DateTimeFormat(locale, {calendar: 'gregory', ...options, timeZone: 'UTC'});
+    let utc: Intl.DateTimeFormat | undefined;
     const parts = (value?: number | Date) => {
       const epoch = value === undefined ? Date.now() : Number(value), offset = verifiedOffset(epoch, zone);
       if (offset === null) return native.formatToParts(epoch);
       // UTC formatting of a shifted instant retains localized dates and clock fields.
       // Use an explicit offset instead of an outdated runtime's regional/DST name.
+      utc ??= new Intl.DateTimeFormat(locale, {calendar: 'gregory', ...options, timeZone: 'UTC'});
       return utc.formatToParts(epoch + offset * 60000).map(part => part.type === 'timeZoneName' ? {...part, value: offsetLabel(offset)} : part);
     };
     formatter = {format: value => {
       const epoch = value === undefined ? Date.now() : Number(value);
       return verifiedOffset(epoch, zone) === null ? native.format(epoch) : parts(epoch).map(part => part.value).join('');
     }, formatToParts: parts};
-    if (formatters.size > 2000) formatters.clear();
-    formatters.set(key, formatter);
+    if (formatters.size === maxCachedFormatters) formatters.delete(formatters.keys().next().value!);
   }
+  formatters.set(key, formatter);
   return formatter;
 }
 export function supportsZone(zone: string) {

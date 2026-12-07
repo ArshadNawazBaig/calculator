@@ -35,6 +35,12 @@ const config: NextConfig = {
   experimental: {
     globalNotFound: true,
     agentUpgrade: "security",
+    // Railway can serve prerendered pages from the build. A writable ISR copy
+    // duplicates those files in the container's filesystem cache as traffic arrives.
+    ...(process.env.RAILWAY_SERVICE_ID && {
+      isrFlushToDisk: false,
+      preloadEntriesOnStart: false,
+    }),
     cssChunking: {type: "graph", requestCost: 12000},
     turbopackChunking: {minChunkSize: 30000, maxChunkCountPerGroup: 8},
   },

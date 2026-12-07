@@ -3,12 +3,15 @@ import {translationSource} from './i18n-source.mjs';
 import {translationIssues} from './i18n-validation.mjs';
 
 const source = await translationSource();
+const timePages = {};
 let failed = false;
 const requireDrafts = process.argv.includes('--all-locales');
 console.log(`Published languages: ${source.publishedLocales.join(', ')}. ${requireDrafts ? 'All supported dictionaries are required.' : 'Unpublished dictionaries are draft diagnostics; use --all-locales for strict draft checks.'}`);
 for (const locale of ['es', 'fr', 'de', 'pt', 'ar', 'hi', 'tl']) {
   const ui = JSON.parse(await readFile(`src/data/locales/${locale}.json`, 'utf8'));
   const content = JSON.parse(await readFile(`src/data/locales/content/${locale}.json`, 'utf8'));
+  const messages = {...content, ...ui};
+  timePages[locale] = Object.fromEntries(source.timePage.filter(key => Object.hasOwn(messages, key)).map(key => [key, messages[key]]));
   const issues = translationIssues(source, ui, content, locale);
   const {missing, missingShared, malformed, changedNumbers, damagedFormulas, unreadable, unexpectedScripts, changedIdentifiers} = issues;
   const required = requireDrafts || source.publishedLocales.includes(locale);
@@ -19,7 +22,7 @@ for (const locale of ['es', 'fr', 'de', 'pt', 'ar', 'hi', 'tl']) {
     console.error(JSON.stringify({locale, required, ...detail, ...(!process.argv.includes('--verbose') ? {note: 'At most five examples per issue. Use --verbose for every affected message.'} : {})}, null, 2));
   }
 }
-const manifests = [['page-keys', source.pages], ['runtime-keys', source.runtime], ['translated-pages', source.paths], ['wheel-runtime-keys', source.wheelRuntime], ['home-runtime-keys', source.homeRuntime], ['time-runtime-keys', source.timeRuntime]];
+const manifests = [['page-keys', source.pages], ['runtime-keys', source.runtime], ['translated-pages', source.paths], ['wheel-runtime-keys', source.wheelRuntime], ['home-runtime-keys', source.homeRuntime], ['time-runtime-keys', source.timeRuntime], ['time-pages', timePages]];
 if (!failed && process.argv.includes('--write-manifests')) {
   for (const [file, data] of manifests) {
     await writeFile(`src/data/locales/${file}.json`, JSON.stringify(data, null, 2) + '\n');

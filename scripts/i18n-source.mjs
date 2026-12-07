@@ -229,12 +229,16 @@ export async function translationSource() {
     const {timeTools, timeCategory} = await server.ssrLoadModule('/src/lib/time/tools.ts');
     const {timeGuides} = await server.ssrLoadModule('/src/lib/time/content.ts');
     const timeRuntime = new Set();
+    const timePageKeys = collect(timeGuides);
+    collect(timeTools, timePageKeys);
     collect(timeGuides, keys); collect(timeCategory, keys);
     for (const tool of timeTools) {collect(tool, keys); descriptions[tool.slug] = tool.description;}
     for (const file of ['src/lib/time/tools.ts', 'src/lib/time/catalog.ts', 'src/components/time/time-page.tsx', 'src/components/time/time-collection.tsx', 'src/components/time/world-clock.tsx', 'src/components/time/zone-directory.tsx', 'src/components/time/timer-tool.tsx']) {
       // Explicit t() calls avoid translating code, selectors, or geographic identifiers.
       const source = ts.createSourceFile(file, await readFile(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
       function visit(node) {
+        // Related link titles also reach t() through data on the time page.
+        if (file.endsWith('/time-page.tsx') && ts.isStringLiteralLike(node)) add(timePageKeys, node.text);
         if (ts.isCallExpression(node) && node.expression.getText(source) === 't') {
           function accept(part) {
             if (ts.isStringLiteral(part)) {add(keys, part.text); if (/world-clock|zone-directory|timer-tool/.test(file)) add(timeRuntime, part.text);}
@@ -253,7 +257,8 @@ export async function translationSource() {
     for (const color of ['Red','Orange','Yellow','Green','Blue','Purple','Pink','Teal','White','Black']) add(keys, color);
     const paths = [...timePaths, '/', '/calculators', '/calculators/students', '/guides', '/sitemap','/faq', '/spin-wheels', ...spinWheels.map(wheel => `/spin-wheels/${wheel.slug}`), ...categories.map(c => `/calculators/${c.id}`), ...new Set(catalog.map(tool => `/calculators/${tool.category}/${categorySlug(tool.subcategory)}`)), ...Object.keys(info).map(slug => `/${slug}`), ...Object.keys(translatedGuides).map(slug => `/guides/${slug}`), ...catalog.filter(tool => isIndexableTool(tool.slug)).map(tool => `/${tool.slug}`)];
     const {publishedLocales} = await server.ssrLoadModule('/src/lib/i18n/config.ts');
-    return {publishedLocales, sharedKeys: [...sharedKeys].sort(), timeRuntime: [...timeRuntime].sort(), keys: [...keys].sort(), formulas: [...formulas].sort(), pages, runtime, pageCategories, paths, descriptions, wheelRuntime: [...wheelRuntime].sort(), homeRuntime: [...homeRuntime].sort()};
+    const timePage = [...new Set([...timePageKeys, ...timeRuntime])].sort();
+    return {publishedLocales, sharedKeys: [...sharedKeys].sort(), timeRuntime: [...timeRuntime].sort(), timePage, keys: [...keys].sort(), formulas: [...formulas].sort(), pages, runtime, pageCategories, paths, descriptions, wheelRuntime: [...wheelRuntime].sort(), homeRuntime: [...homeRuntime].sort()};
   } finally { await server.close(); }
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

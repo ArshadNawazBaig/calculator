@@ -2,6 +2,7 @@ vi.mock('@/lib/server/blog',()=>({getPublishedPostSitemapEntries:async()=>[]}));
 import {describe, expect, it, vi, afterEach} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {getContentDictionary, calculatorMessages} from '@/lib/i18n/content';
+import {localizedMetadata, localizedPage} from '@/lib/i18n/pages';
 import {translator, locales, isTranslatedPage, publishedLocales, localizedPath, splitLocale} from '@/lib/i18n/config';
 import {CalculatorArticle} from '@/components/i18n/calculator-article';
 import {blocked, definitionMap, isIndexableTool} from '@/lib/calculators/registry';
@@ -20,6 +21,16 @@ const originalIndexing = site.indexable;
 afterEach(() => {site.indexable = originalIndexing; vi.restoreAllMocks();});
 
 describe('complete localized content', () => {
+  it('renders a regional clock and its metadata without loading calculator translations', async () => {
+    const fullDictionary = vi.spyOn(await import('@/lib/i18n/content'), 'getContentDictionary');
+    const props = {params: Promise.resolve({path: ['time', 'asia-karachi']})};
+    const metadata = await localizedMetadata('es')(props);
+    const page = await localizedPage('es')(props);
+    expect(metadata.title).toEqual({absolute: 'Hora actual en Karachi'});
+    expect(page.props.messages['About the {place} clock']).toBe('Acerca del reloj {place}');
+    expect(fullDictionary).not.toHaveBeenCalled();
+  });
+
   it('translates interpolated messages while retaining values and contact addresses', () => {
     const t = translator({
       '{value0} must be at least {value1}.': '{value0} debe ser al menos {value1}.',

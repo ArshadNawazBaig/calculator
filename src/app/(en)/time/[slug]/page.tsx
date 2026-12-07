@@ -1,7 +1,6 @@
 import {TimePage} from '@/components/time/time-page';
 import {prerenderTimePaths, timeRoute} from '@/lib/time/catalog';
 import {pageMetadata} from '@/lib/metadata';
-export const revalidate = 86400;
 export function generateStaticParams() {return [...prerenderTimePaths].filter(path => path !== '/time').map(path => ({slug: path.slice('/time/'.length)}));}
 export async function generateMetadata({params}: {params: Promise<{slug: string}>}) {
   const path = `/time/${(await params).slug}`, route = timeRoute(path);
