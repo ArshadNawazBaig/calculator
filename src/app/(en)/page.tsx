@@ -1,5 +1,4 @@
 import {PercentageDemo} from '@/components/home/percentage-demo';
-import {SponsoredBanner} from '@/components/ui/ad-slot';
 import {TimeCollection} from '@/components/time/time-collection';
 import {HomeExplorer} from "@/components/home/home-explorer";
 import {homeFeaturedTools} from '@/lib/home-featured';
@@ -22,18 +21,15 @@ export default function Home() {
     <JsonLd data={{"@context":"https://schema.org",...organizationData()}}/>
     <HomeExplorer tools={homeFeaturedTools}/>
     <BrowseCategories/>
-    <div className="container"><SponsoredBanner/></div>
     <WheelCollection homepage/>
     <TimeCollection homepage/>
     <PlanningPathways/>
     <FinanceToolkit/>
     <HealthToolkit/>
-    <SponsoredBanner placement="in-body"/>
     <EverydayToolkit/>
     <HowItWorks/>
     <PercentageDemo/>
     <CalculationConfidence/>
-    <SponsoredBanner placement="mid-content"/>
     <WorkspaceIntroduction/>
     <LearningGuides/>
     <HomeFaq/>

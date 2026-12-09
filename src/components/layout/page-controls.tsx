@@ -3,7 +3,6 @@
 import {useSyncExternalStore} from 'react';
 import {ArrowUp} from 'lucide-react';
 import {useI18n} from '@/components/i18n/provider';
-import {AdvertisingNotice} from '@/components/ui/ad-slot';
 import {Button} from '@/components/ui/button';
 import styles from './page-controls.module.css';
 
@@ -31,7 +30,6 @@ export function PageControls() {
   const showArrow = useSyncExternalStore(subscribeToViewport, pastHalfScreen, () => false);
   const label = t('Back to top');
   return <div className={`${styles.controls} no-print`}>
-    <AdvertisingNotice/>
     {showArrow && <Button type="button" className={styles.backToTop} aria-label={label} title={label} onClick={scrollToTop}>
       <ArrowUp size={21} aria-hidden="true"/>
     </Button>}

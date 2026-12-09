@@ -54,7 +54,7 @@ The worked examples in `src/data/calculator-examples/` supply both the accessibl
 
 The volume calculator cover and share image use the geometry theme. Its tank, planter, and pipe illustrations use the same tile layout from `scripts/illustrations/sources/calculator-artwork.tsx`. Edit their measurements and drawings in `scripts/illustrations/sources/volume-examples.tsx` and export them with `npm run illustrations:generate`.
 
-The browser suite uses Chromium for site checks and also runs the advertising checks in WebKit. Install both with `npx playwright install chromium webkit`. Tests include independently derived fixtures, numerical boundaries, composed ledgers, versioned tax rules, invalid inputs, UI interactions, offline use and accessibility checks. Default catalog execution is a smoke check, not independent proof of every mode.
+The browser suite uses Chromium for site checks and also tests the back-to-top control in WebKit. Install both with `npx playwright install chromium webkit`. Tests include independently derived fixtures, numerical boundaries, composed ledgers, versioned tax rules, invalid inputs, UI interactions, offline use and accessibility checks. Default catalog execution is a smoke check, not independent proof of every mode.
 
 Pass `caret: 'initial'` to Playwright page and locator screenshots: the default caret hiding temporarily changes input styles and can race with hydration. Before client-controlled interactions, wait for the control's actual hydrated readiness, such as an initially disabled slider becoming enabled. Check `console.error` messages for hydration diagnostics as well as `pageerror`; attribute mismatches may not throw an exception.
 
@@ -89,7 +89,7 @@ Use a new Finflo Neon PostgreSQL project with the native Node.js deployment. Set
 - `tests`: numerical/reference fixtures and browser checks.
 - `docs/audit` and `docs/research`: discovery, coverage, source provenance and unresolved work.
 
-Core calculations run in the browser. On finflo.org, visitors who allow advertising cookies can see general-audience Adsterra ads in four positions on public pages. Finflo inserts each publisher tag directly into its placement as the visitor approaches it. Visitors can change their choice under **Cookies → Advertising settings**. Google AdSense ownership uses a metadata tag and `public/ads.txt`. Optional Cloudflare analytics is controlled by its public environment token. Currency-reference endpoints fetch shared public snapshots without receiving the entered amount or pair. Optional browser-assistant tools are described in the privacy page.
+Core calculations run in the browser. Finflo is ad-free. The Google AdSense ownership metadata and `public/ads.txt` are in place for future use. Optional Cloudflare analytics is controlled by its public environment token. Currency-reference endpoints fetch shared public snapshots without receiving the entered amount or pair. Optional browser-assistant tools are described in the privacy page.
 
 The [AdSense content remediation notes](docs/adsense-content-review.md) describe the worked guides and verification setup. Use the [October 22 release record](docs/adsense-release-2026-10-22.md) for the final checks and any steps remaining before requesting another Google review.
 

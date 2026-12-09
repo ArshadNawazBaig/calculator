@@ -1,5 +1,4 @@
 import {PercentageDemo} from '@/components/home/percentage-demo';
-import {SponsoredBanner} from '@/components/ui/ad-slot';
 import {TimeCollection} from '@/components/time/time-collection';
 import {timeTools} from '@/lib/time/tools';
 import Link from '@/components/i18n/link';
@@ -38,13 +37,11 @@ export function LocalizedHome({messages}: {messages: Dictionary}) {
         <Link className={styles.categoryAll} href={category.href}>{t(category.id==='time'?'Explore time tools':category.id==='spin-wheels'?'Explore spin wheels':'All calculators')}<ChevronRight size={15}/></Link>
       </article>)}</div>
     </section>
-    <div className="container"><SponsoredBanner/></div>
     <WheelCollection messages={messages} homepage/>
     <TimeCollection messages={messages} homepage/>
     <PlanningPathways messages={messages}/>
     <FinanceToolkit messages={messages}/>
     <HealthToolkit messages={messages}/>
-    <SponsoredBanner placement="in-body"/>
     <EverydayToolkit messages={messages}/>
     <HowItWorks messages={messages}/>
     <PercentageDemo/>
@@ -55,7 +52,6 @@ export function LocalizedHome({messages}: {messages: Dictionary}) {
         {icon: SlidersHorizontal, title: t('Your everyday toolkit'), text: t('Change a rate, a date, or an amount to explore different scenarios.')},
         {icon: UserRoundCheck, title: t('No account needed'), text: t('Most calculations run in your browser. Sharing a tool link does not include your inputs.')},
       ]}/>
-    <SponsoredBanner placement="mid-content"/>
     <WorkspaceIntroduction messages={messages}/>
     <LearningGuides messages={messages}/>
     <section className={`container ${styles.section} ${styles.faq}`} aria-labelledby="faq-title"><div className={styles.faqIntro}><h2 id="faq-title">{t('Good to know.')}</h2><p><Link href="/faq">{t('Browse all FAQs')}</Link></p></div><Accordion>{questions.map(([question, answer]) => <AccordionItem key={question} title={t(question)}><p>{t(answer)}</p></AccordionItem>)}</Accordion></section>

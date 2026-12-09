@@ -1,5 +1,4 @@
 'use client';
-import {SponsoredBanner} from '@/components/ui/ad-slot';
 import {useEffect, useMemo, useState, type ReactNode} from 'react';
 import {ArrowUpRight, Globe2, MapPin, Star, X} from 'lucide-react';
 import Link from '@/components/i18n/link';
@@ -93,7 +92,6 @@ export function WorldClock({initialZone, initialSnapshot, countries, breadcrumbs
       {navigation}
       </div>
     </section>
-    <SponsoredBanner placement="below-hero"/>
     <div className="container">
     <section className={styles.section} aria-labelledby="saved-clocks-title">
       <div className={styles.heading}><div><span className="eyebrow">{t('YOUR WORLD, AT A GLANCE')}</span><h2 id="saved-clocks-title">{t('Your world clocks')}</h2></div><Link href="/time/time-zones" className="text-link">{t('Add a city')}<ArrowUpRight size={16} aria-hidden="true"/></Link></div>

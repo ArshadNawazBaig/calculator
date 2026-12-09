@@ -1,4 +1,3 @@
-import {SponsoredBanner} from '@/components/ui/ad-slot';
 import {MathSearchAnswer, MathSearchContent} from '@/components/content/math-search-content';
 import {mathSearchContent} from '@/data/math-search-content';
 import {ToolkitSummary, ToolkitArticleData} from '@/components/content/toolkit-summary';
@@ -35,7 +34,6 @@ export function CalculatorArticle({definition, initial, currency, messages, loca
     </CalculatorInsight>}
     {definition.slug==='overweight-calculator'&&<AdultBmiScreening messages={messages} locale={locale}/>}
     {!illustratedReference&&<CalculatorGuidance slug={definition.slug} messages={messages} locale={locale} contents/>}
-    <SponsoredBanner placement="in-body"/>
     <MathSearchContent slug={definition.slug} messages={messages} locale={locale}/>
     <RelatedGuides slug={definition.slug} messages={messages} locale={locale}/>
     {definition.modes.filter(mode=>!referenceModes.has(mode.id)).map(mode=><section key={mode.id} id={`method-${mode.id}`}>
@@ -50,7 +48,6 @@ export function CalculatorArticle({definition, initial, currency, messages, loca
       <ul>{definition.sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{t(source.title)}<span className="sr-only"> {t('(opens in a new tab)')}</span></a></li>)}</ul>
       <p>{t('References explain the underlying methods; they do not imply endorsement or individual professional review of Finflo.')}</p>
     </section>}
-    <SponsoredBanner placement="mid-content"/>
     <CalculatorQuestions slug={definition.slug} messages={messages} locale={locale}/>
     <ToolkitArticleData definition={definition} messages={messages} locale={locale}/>
     <p className="editorial-note"><Link href="/methodology">{t('Our methodology')}</Link> · <Link href="/editorial-policy">{t('Editorial policy')}</Link> · <Link href="/disclaimer">{t('Disclaimer')}</Link></p>

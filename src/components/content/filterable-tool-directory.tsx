@@ -3,7 +3,6 @@ import {useI18n} from "@/components/i18n/provider";
 import {useId,useMemo,useState} from 'react';
 import type {CatalogEntry} from '@/lib/calculators/types';
 import {categoryLabels,type CategoryId} from '@/lib/site';
-import {SponsoredBanner} from '@/components/ui/ad-slot';
 import {CategorySearch} from './category-search';
 import {ToolDirectory} from './tool-directory';
 
@@ -26,7 +25,6 @@ export function FilterableToolDirectory({tools,category,grouped=true}:{tools:Cat
   },[query,tools,messages]);
 
   return <>
-    <SponsoredBanner/>
     <section aria-labelledby={`${resultsId}-title`} className="mb-8 flex flex-col gap-4 border-b border-line pb-6 md:flex-row md:items-center md:justify-between print:hidden">
       <div>
         <h2 id={`${resultsId}-title`} className="text-base font-semibold tracking-tight">{t("Search {category} calculators",{category:t(categoryLabels[category]).toLowerCase()})}</h2>
@@ -42,6 +40,5 @@ export function FilterableToolDirectory({tools,category,grouped=true}:{tools:Cat
         <p className="mt-2 text-sm text-muted">{t("Try another name or clear the search field.")}</p>
       </div>}
     </div>
-    <SponsoredBanner placement="in-body"/>
   </>;
 }

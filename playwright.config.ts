@@ -8,7 +8,7 @@ export default defineConfig({
   use: {baseURL: process.env.TEST_URL || 'http://127.0.0.1:3000', trace: 'retain-on-failure'},
   projects: [
     {name: 'chromium', use: {...devices['Desktop Chrome']}},
-    {name: 'advertising-webkit', testMatch: 'advertising.spec.ts', use: {...devices['Desktop Safari']}},
+    {name: 'page-controls-webkit', testMatch: 'page-controls.spec.ts', use: {...devices['Desktop Safari']}},
   ],
   reporter: [['list'], ['json', {outputFile: 'test-results/browser-results.json'}]],
 });

@@ -1,6 +1,4 @@
-import {SponsoredCardGrid} from '@/components/content/sponsored-card-grid';
 import {InfoPage} from '@/components/content/info-page';
-import {SponsoredBanner} from '@/components/ui/ad-slot';
 import {FaqPage} from '@/components/content/faq-page';
 import {getFaqContent} from '@/lib/faq';
 import homeSeo from '@/data/locales/home-seo.json';
@@ -158,10 +156,8 @@ export function localizedPage(locale: Locale) {
         {path==='/sitemap'&&<SitemapIndex locale={locale} messages={messages}/>}
         <CategoryNavigation currentPath={path} locale={locale} messages={messages}/>
         {path==='/calculators'&&<StudentTools locale={locale} messages={messages}/>}
-        <SponsoredBanner/>
         <TranslationMessages messages={cardMessages(messages,catalog)}>{categories.map(c => <section className="category-directory" key={c.id} id={c.id}><div className="section-heading"><h2>{t(c.name)}</h2><Link className="text-link" href={`/calculators/${c.id}`}>{t(c.label)}</Link></div><ToolDirectory tools={catalog.filter(tool => tool.category === c.id)}/></section>)}</TranslationMessages>
-        <SponsoredBanner placement="in-body"/>
-        <WheelCollection messages={messages}/>{path === '/sitemap' && <SponsoredBanner placement="mid-content"/>}<TimeCollection messages={messages}/><DirectoryGuidance path={path} messages={messages} locale={locale}/>
+        <WheelCollection messages={messages}/><TimeCollection messages={messages}/><DirectoryGuidance path={path} messages={messages} locale={locale}/>
       </div>
     </>;
     if ('category' in route && route.category) {
@@ -183,12 +179,10 @@ export function localizedPage(locale: Locale) {
           {def&&isStudentCalculator(tool.slug)&&<StudentTools compact locale={locale} messages={messages}/>}
           {def&&<CalculatorNavigation messages={messages}/>}
           {def ? <TranslationMessages messages={calculatorMessages(messages,tool.slug,tool.category)}><CalculatorForm key={`${locale}-${tool.slug}`} definition={def} title={t(`tool.${tool.slug}`)} category={tool.category} initial={compactDefaultExample(def.modes[0], initial)} currency={currency} privateInput={sensitiveTools.has(tool.slug)}/></TranslationMessages> : blocked[tool.slug] ? <div className="availability-panel"><h2>{t('Not available yet')}</h2><p>{t(blocked[tool.slug])}</p></div> : <ToolDirectory tools={relatedTools(tool)} grouped={false}/>}
-          <SponsoredBanner/>
           {!def&&tool.slug==='real-estate-calculator'&&<>
             <CalculatorVisual slug={tool.slug} title={t(route.title)} locale={locale}/>
             <CalculatorExample slug={tool.slug} locale={locale} messages={messages}/>
           </>}
-          {tool.slug === 'real-estate-calculator' && <SponsoredBanner placement="in-body"/>}
           {tool.slug === 'real-estate-calculator' && <DirectoryGuidance path="/calculators/finance/mortgage-and-real-estate" messages={messages} locale={locale}/>}
           <div className="tool-reading">{def&&<CalculatorArticle definition={def} initial={initial} currency={currency} messages={messages} locale={locale} title={t(route.title)}/>}<aside className="related-tools"><h2>{t('Related calculators')}</h2><div className="related-card-grid">{relatedTools(tool).map(item => <CalculatorCard key={item.slug} tool={calculatorCardData(item)} size="compact"/>)}</div>{def&&<MethodologyNote messages={messages}/>}</aside></div>
           {def&&<CalculatorGuideArticleData slug={tool.slug} title={t(getCalculatorSeoTitle(tool.slug) || route.title)} description={t(route.description)} locale={locale}/>}
@@ -206,7 +200,7 @@ export function localizedPage(locale: Locale) {
       });
       return <><InfoPage page={route.info} guide={guide} slug={slug} tools={tools} messages={messages} locale={locale}/>{guide&&<><JsonLd data={guideData(t(route.title),t(route.description),path,locale)}/><JsonLd data={breadcrumbData([{name:t('Home'),path:'/'},{name:t('Guides'),path:'/guides'},{name:t(route.title),path}],locale)}/></>}</>;
     }
-    if (path === '/guides') return <><PageHero eyebrow="FINFLO" title={t('Guides')} description={t('Practical guides to the formulas, assumptions, and limits behind your calculations.')}/><div className="container directory-page page-content"><SponsoredCardGrid className="guide-grid">{Object.entries(guides).filter(([slug])=>isTranslatedPage(`/guides/${slug}`)).map(([slug,guide]) => <article className="guide-card" key={slug}><h2><Link href={`/guides/${slug}`}>{t(guide.title)}</Link></h2><p>{t(guide.description)}</p></article>)}</SponsoredCardGrid><SponsoredBanner/><ToolChooser slugs={['mortgage-calculator','compound-interest-calculator','bmi-calculator']} locale={locale} messages={messages}/></div></>;
+    if (path === '/guides') return <><PageHero eyebrow="FINFLO" title={t('Guides')} description={t('Practical guides to the formulas, assumptions, and limits behind your calculations.')}/><div className="container directory-page page-content"><div className="guide-grid">{Object.entries(guides).filter(([slug])=>isTranslatedPage(`/guides/${slug}`)).map(([slug,guide]) => <article className="guide-card" key={slug}><h2><Link href={`/guides/${slug}`}>{t(guide.title)}</Link></h2><p>{t(guide.description)}</p></article>)}</div><ToolChooser slugs={['mortgage-calculator','compound-interest-calculator','bmi-calculator']} locale={locale} messages={messages}/></div></>;
     return <PageHero eyebrow="FINFLO" title={t(route.title)} description={t(route.description)}><Link className="button button-primary" href="/">{t('Go home')}</Link></PageHero>;
   };
 }

@@ -71,13 +71,21 @@ test('public navigation and sitemap only advertise published language versions',
   }
 });
 
-test('privacy claims match the advertising behavior on published pages',async({page})=>{
-  const advertising:string[]=[];
-  page.on('request',request=>{if(/googlesyndication|doubleclick|adtrafficquality|araplhn\.org|bauval\.org|\/api\/advertising\//.test(request.url()))advertising.push(request.url());});
-  for(const path of ['/privacy','/cookies','/credit-card-calculator','/search?q=loan','/this-calculator-does-not-exist']){
+test('privacy and cookie notices match the ad-free pages', async ({page, baseURL}) => {
+  const origin = new URL(baseURL!).origin;
+  const externalLoads: string[] = [];
+  page.on('request', request => {
+    if (!['script', 'document'].includes(request.resourceType())) return;
+    const url = new URL(request.url());
+    if (url.origin !== origin && url.href !== 'https://static.cloudflareinsights.com/beacon.min.js') {
+      externalLoads.push(url.href);
+    }
+  });
+  for (const path of ['/privacy', '/cookies', '/credit-card-calculator', '/search?q=loan', '/this-calculator-does-not-exist']) {
     await page.goto(path);
-    await expect(page.locator('script[src*="adsbygoogle"]')).toHaveCount(0);
-    if(path==='/privacy'||path==='/cookies')await expect(page.locator('main')).toContainText('Finflo loads Adsterra banner ads after you allow advertising cookies.');
+    if (path === '/privacy' || path === '/cookies') {
+      await expect(page.locator('main')).toContainText('Finflo is ad-free and uses no advertising cookies.');
+    }
   }
-  expect(advertising).toEqual([]);
+  expect(externalLoads).toEqual([]);
 });

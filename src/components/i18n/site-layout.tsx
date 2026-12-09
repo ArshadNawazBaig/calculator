@@ -1,4 +1,3 @@
-import {SiteSponsoredBanner} from '@/components/ui/ad-slot';
 import {themeInitScript} from '@/lib/theme';
 import type {ReactNode} from 'react';
 import {Header} from '@/components/layout/header';
@@ -20,7 +19,7 @@ export function localizedLayout(locale: Locale, scriptFont = '') {
       {/* Extensions such as Grammarly add body attributes before hydration. Descendant mismatches still warn. */}
       <body suppressHydrationWarning><script id="finflo-theme-init" dangerouslySetInnerHTML={{__html:themeInitScript}}/><LanguageProvider locale={locale} messages={sharedMessages(messages)}>
         <a className="skip-link" href="#main">{t('Skip to content')}</a>
-        <Header/><NetworkStatus/><main id="main">{children}<SiteSponsoredBanner placement="after-content"/></main><Footer/>
+        <Header/><NetworkStatus/><main id="main">{children}</main><Footer/>
         {analyticsToken&&<WebAnalytics token={analyticsToken} host={new URL(site.url).hostname}/>}
       </LanguageProvider></body>
     </html>;

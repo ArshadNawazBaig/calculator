@@ -4,7 +4,6 @@ import {GuideIllustration} from './guide-illustration';
 import Link from '@/components/i18n/link';
 import type {InfoPage as Content} from '@/data/information';
 import {SocialLinks} from '@/components/ui/social-links';
-import {AdvertisingPreferences, SponsoredBanner} from '@/components/ui/ad-slot';
 import {PageHero} from './page-hero';
 import styles from './explanation.module.css';
 
@@ -24,10 +23,8 @@ export function InfoPage({page,guide=false,highlight,slug,tools=[],messages={},l
         {guide&&slug&&<GuideIllustration slug={slug} locale={locale} messages={messages}/>}
         {!guide&&slug&&<InformationInsight slug={slug} locale={locale}/>}
         {guide&&<nav aria-label={t('In this guide')} className={styles.panel}><strong>{t('In this guide')}</strong><ul>{page.sections.map((section,index)=><li key={section.title}><a href={`#guide-section-${index+1}`}>{t(section.title)}</a></li>)}</ul></nav>}
-        <SponsoredBanner/>
         {page.sections.map((s,i)=><section key={i} id={guide?`guide-section-${i+1}`:s.id}>
           <h2>{t(s.title)}</h2>{s.paragraphs.map((p,j)=><p key={j}>{t(p)}</p>)}
-          {slug === 'cookies' && s.id === 'advertising' && <AdvertisingPreferences/>}
           {s.table&&<div className={styles.scroll} role="region" aria-label={t(s.table.caption)} tabIndex={0}>
             <table className={styles.table}>
               <caption>{t(s.table.caption)}</caption>
@@ -36,8 +33,6 @@ export function InfoPage({page,guide=false,highlight,slug,tools=[],messages={},l
             </table>
           </div>}
           {s.links&&<ul>{s.links.map(l=><li key={l.href}><Link href={l.href}>{t(l.label)}</Link></li>)}</ul>}
-          {i === Math.floor((page.sections.length - 1) / 3) && <SponsoredBanner placement="in-body"/>}
-          {i === Math.floor(2 * (page.sections.length - 1) / 3) && <SponsoredBanner placement="mid-content"/>}
         </section>)}
       </article>
     </div>

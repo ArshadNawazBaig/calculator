@@ -1,5 +1,4 @@
 import { mathSearchContent } from '@/data/math-search-content';
-import { SponsoredBanner } from '@/components/ui/ad-slot';
 import {
   CalculatorGuideByline,
   CalculatorGuideArticleData,
@@ -147,12 +146,10 @@ export default async function Page({
               grouped={false}
             />
           )}
-          <SponsoredBanner/>
           {slug === 'real-estate-calculator' && (
             <>
               <CalculatorVisual slug={slug} title={tool.title} />
               <CalculatorExample slug={slug} />
-              <SponsoredBanner placement="in-body"/>
               <DirectoryGuidance path="/calculators/finance/mortgage-and-real-estate" />
             </>
           )}
@@ -213,7 +210,6 @@ export default async function Page({
           currency={currency}
           privateInput={sensitiveTools.has(slug)}
         />
-        <SponsoredBanner/>
         <div className="tool-reading">
           <article className="document-body">
             <MathSearchAnswer slug={slug} />
@@ -240,7 +236,6 @@ export default async function Page({
             {!illustratedReference && (
               <CalculatorGuidance slug={slug} contents />
             )}
-            <SponsoredBanner placement="in-body"/>
             <MathSearchContent slug={slug} />
             <RelatedGuides slug={slug} />
             {def.modes
@@ -302,7 +297,6 @@ export default async function Page({
                 </p>
               </section>
             )}
-            <SponsoredBanner placement="mid-content"/>
             <CalculatorQuestions slug={slug} />
             <ToolkitArticleData definition={def} />
             <p className="editorial-note">

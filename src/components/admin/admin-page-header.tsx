@@ -8,5 +8,5 @@ export function AdminPageHeader({title, description, eyebrow = 'Finflo publishin
   eyebrow?: string;
   children?: ReactNode;
 }) {
-  return <div className={styles.pageHeader}><PageHero showInlineAds={false} eyebrow={eyebrow} title={title} description={description} showBreadcrumbs={false}>{children}</PageHero></div>;
+  return <div className={styles.pageHeader}><PageHero eyebrow={eyebrow} title={title} description={description} showBreadcrumbs={false}>{children}</PageHero></div>;
 }
