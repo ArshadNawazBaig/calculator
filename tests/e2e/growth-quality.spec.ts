@@ -1,19 +1,30 @@
 import {readFile} from 'node:fs/promises';
-import {publishedLocales} from '../../src/lib/i18n/config';
+import {localizedPath, publishedLocales} from '../../src/lib/i18n/config';
 import {test,expect} from '@playwright/test';
-import review from '../../docs/research/editorial/copy-review-2026-10-11.json';
 import information from '../../src/data/information-content.json';
 
-test('shows the About introduction, social profiles and operator in every published language',async({page})=>{
-  const entry=review.entries.find(row=>row.source.startsWith('Finflo is operated by Erush'))!;
+test('shows the About introduction, academic team, social profiles and operator in every published language',async({page})=>{
+  const {about} = information;
+  const operator = about.sections.find(section => section.id === 'erush')!;
   for(const locale of publishedLocales) {
-    await page.goto(`${locale==='en'?'':`/${locale}`}/about`);
+    await page.goto(localizedPath('/about', locale));
     const main = page.getByRole('main');
     const translations: Record<string, string> = locale === 'en' ? {} :
       JSON.parse(await readFile(`src/data/locales/content/${locale}.json`, 'utf8'));
-    for (const paragraph of information.about.paragraphs) {
-      await expect(main.getByText(locale === 'en' ? paragraph : translations[paragraph], {exact: true})).toBeVisible();
+    const t = (source: string) => locale === 'en' ? source : translations[source];
+    for (const paragraph of about.paragraphs) {
+      await expect(main.getByText(t(paragraph), {exact: true})).toBeVisible();
     }
+    const team = main.getByRole('region', {name: t(about.team.title), exact: true});
+    await expect(team.getByText(t(about.team.description), {exact: true})).toBeVisible();
+    await expect(team.getByRole('listitem')).toHaveCount(5);
+    for (const member of about.team.members) {
+      const profile = team.getByRole('listitem').filter({has: page.getByRole('heading', {name: t(member.heading), exact: true})});
+      await expect(profile.getByText(t(member.title), {exact: true})).toBeVisible();
+      await expect(profile.getByText(t(member.description), {exact: true})).toBeVisible();
+      await expect(profile.getByRole('link', {name: `${t('KIU faculty profile')} (${t(member.heading)})`})).toHaveAttribute('href', member.href);
+    }
+    await expect(main.getByRole('link', {name: t('See the planter example')})).toHaveAttribute('href', localizedPath('/volume-calculator#tapered-planter', locale));
     const footer = page.getByRole('contentinfo');
     const socialTitle = await footer.locator('#footer-social-title').innerText();
     const pageTitle = await main.getByRole('heading', {level: 1}).innerText();
@@ -25,7 +36,7 @@ test('shows the About introduction, social profiles and operator in every publis
       await expect(link).toHaveAttribute('href', (await footerLink.getAttribute('href'))!);
       await expect(link.locator('svg[aria-hidden="true"] use')).toHaveAttribute('href', new RegExp('#' + platform.toLowerCase() + '$'));
     }
-    await expect(main.locator('#erush')).toContainText(locale==='en'?entry.source:entry.translations[locale]);
+    await expect(main.locator('#erush')).toContainText(t(operator.paragraphs[0]));
   }
 });
 

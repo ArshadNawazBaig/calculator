@@ -1,37 +1,62 @@
 {
   "about": {
     "title": "About Finflo",
-    "description": "About Finflo — practical calculators with visible methods, clear assumptions, and results you can understand.",
+    "description": "Meet the five researchers who supervise the development of Finflo’s free calculators. Learn how we choose formulas, check results, and handle corrections.",
     "paragraphs": [
-      "Finflo is an independent project that makes free online calculators for finance, health, math, and everyday tasks. Whether you’re estimating a mortgage payment or measuring a garden bed, you can enter your own numbers and see how the answer changes. Most of our tools run in your browser without an account.",
-      "We build the calculators and write the guides that go with them. Each guide explains the formula, the units you need, and the assumptions behind the result. We check sample calculations against published references and examples we work out independently.",
-      "Some questions have more than one useful answer. Our Ideal Weight Calculator shows how different historical formulas can produce different estimates for the same height. We also make tools for fun, including a Love Calculator that turns two names into a playful match score."
+      "Finflo is an independent team building free calculators for money, health, math, and everyday projects. You can work out how much soil will fill a planter or see what an extra payment does to a loan. Most tools run in your browser without an account."
     ],
+    "team": {
+      "title": "Our team",
+      "description": "These five researchers supervise the development of every Finflo calculator. Each holds a PhD and teaches in the Department of Mathematics at Karakoram International University (KIU) in Gilgit, Pakistan.",
+      "members": [
+        {
+          "id": "zahid-hussain",
+          "heading": "Dr. Zahid Hussain",
+          "title": "Assistant Professor",
+          "description": "Dr. Hussain studies fuzzy sets, which allow something to belong to a group by degrees. He uses them to recognize patterns and compare options across several criteria. He earned his PhD at Chung Yuan Christian University in Taiwan.",
+          "href": "https://www.kiu.edu.pk/teachers/71-dr-zahid-hussain"
+        },
+        {
+          "id": "asad-ullah",
+          "heading": "Dr. Asad Ullah",
+          "title": "Associate Professor",
+          "description": "Dr. Ullah uses graph theory to study networks. By representing atoms and their bonds as a graph, he investigates how a molecule’s structure relates to its properties. He earned his PhD at the University of Science and Technology Beijing.",
+          "href": "https://www.kiu.edu.pk/teachers/65-dr-asad-ullah"
+        },
+        {
+          "id": "fazal-haq",
+          "heading": "Dr. Fazal Haq",
+          "title": "Lecturer",
+          "description": "Dr. Haq models how fluids flow and carry heat. His work examines liquids containing tiny particles and how they behave near curved surfaces. He earned his PhD at KIU.",
+          "href": "https://www.kiu.edu.pk/teachers/66-dr-fazal-haq"
+        },
+        {
+          "id": "safdar-hussain",
+          "heading": "Dr. Safdar Hussain",
+          "title": "Lecturer",
+          "description": "Dr. Hussain compares ways to approximate solutions to differential equations. His published work includes the Cahn–Hilliard equation, which describes how a mixture can separate into distinct regions over time.",
+          "href": "https://www.kiu.edu.pk/teachers/69-dr-safdar-hussain"
+        },
+        {
+          "id": "wajid-ali",
+          "heading": "Dr. Wajid Ali",
+          "title": "Lecturer",
+          "description": "Dr. Ali teaches probability and statistics. His research explores how to group similar observations when the groups overlap. He also coauthored a study of school efficiency in Gilgit-Baltistan.",
+          "href": "https://www.kiu.edu.pk/teachers/505-dr-wajid-ali"
+        }
+      ]
+    },
     "sections": [
       {
-        "title": "Our approach",
+        "id": "methods",
+        "title": "How we check our work",
         "paragraphs": [
-          "We distinguish estimates from exact calculations and explain when a result depends on a region, a particular year, or an outside data source. Our road mileage calculator, for instance, uses external map services to find driving distances.",
-          "Finflo is an independent project. It is not affiliated with Calculator.net, government agencies, or the organizations cited as references."
-        ]
-      },
-      {
-        "title": "Editorial responsibility",
-        "paragraphs": [
-          "Finflo is responsible for the site and its explanations. We do not claim that every page has been reviewed by a licensed professional. The methodology page describes the calculation and verification process."
+          "We compare calculator results with published references and examples we work through independently. We also test cases that are easy to overlook, such as a loan with zero interest or a measurement entered in a different unit. When an estimate depends on a particular year or region, the guide explains which one we used."
         ],
         "links": [
           {
             "label": "How our calculations work",
             "href": "/methodology"
-          },
-          {
-            "label": "Editorial policy",
-            "href": "/editorial-policy"
-          },
-          {
-            "label": "Contact Finflo",
-            "href": "/contact"
           }
         ]
       },
@@ -39,13 +64,29 @@
         "id": "erush",
         "title": "Site operator",
         "paragraphs": [
-          "Erush is Finflo’s CFO and writes calculator guides for the site. The loan guides explain repayment schedules and use worked examples to show how extra payments change borrowing costs.",
-          "Finflo is operated by Erush in the United States. For questions or corrections, use the contact details below."
+          "Erush is Finflo’s CFO and runs the site from the United States. In our loan guides, Erush uses repayment schedules to show how an extra payment changes the balance and the total interest."
+        ],
+        "links": [
+          {
+            "label": "Loan Calculator",
+            "href": "/loan-calculator"
+          }
+        ]
+      },
+      {
+        "id": "corrections",
+        "title": "Questions and corrections",
+        "paragraphs": [
+          "If a result looks wrong, send us the calculator link, the values and units you entered, and the answer you expected. An example with made-up numbers is enough to help us check what happened."
         ],
         "links": [
           {
             "label": "Contact Finflo",
             "href": "/contact"
+          },
+          {
+            "label": "Editorial policy",
+            "href": "/editorial-policy"
           }
         ]
       }
