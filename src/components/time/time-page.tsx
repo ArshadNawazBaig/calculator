@@ -22,6 +22,18 @@ import {TimerTool} from './timer-tool';
 import styles from './time.module.css';
 import tabStyles from '@/components/ui/segmented-tabs.module.css';
 
+const countryCodes = [...new Set(zones.map(zone => zone.country).filter(code => code))];
+const countriesByLocale = new Map<Locale, Record<string, string>>();
+function clockCountries(locale: Locale) {
+  let countries = countriesByLocale.get(locale);
+  if (!countries) {
+    const names = new Intl.DisplayNames([locale === 'tl' ? 'fil' : locale], {type: 'region'});
+    countries = Object.fromEntries(countryCodes.map(code => [code, names.of(code) || code]));
+    countriesByLocale.set(locale, countries);
+  }
+  return countries;
+}
+
 async function requestClockSnapshot(zoneId: string, locale: Locale) {
   // Generate fresh data for this request instead of freezing a clock at build time.
   await connection();
@@ -37,8 +49,7 @@ export async function TimePage({path = '/time', locale = 'en', messages = {}}: {
   const mode = path === '/time/timer' ? 'timer' : path === '/time/stopwatch' ? 'stopwatch' : path === '/time/time-zones' ? 'directory' : 'clock';
   const initialSnapshot = mode === 'clock' ? await requestClockSnapshot(zone?.id || 'UTC', locale) : null;
   const guide = timeGuides[mode];
-  const countryNames = new Intl.DisplayNames([locale === 'tl' ? 'fil' : locale], {type: 'region'});
-  const countries = Object.fromEntries(zones.filter(zone => zone.country).map(zone => [zone.country, countryNames.of(zone.country) || zone.country]));
+  const countries = clockCountries(locale);
   const breadcrumbs = path === '/time' ? [{label: t('Time & clocks')}] : [{label: t('Time & clocks'), href: '/time'}, {label: title}];
   const navigation = <nav className={`${tabStyles.tabs} ${styles.toolNav}`} aria-label={t('Time tools')}>{timeTools.map(tool => <Link className={tabStyles.item} key={tool.slug} href={tool.href} aria-current={(tool.href === path || tool.href === '/time' && zone) ? 'page' : undefined}>{t(tool.title)}</Link>)}</nav>;
   const comparison = initialSnapshot && <ClockComparison zoneId={initialSnapshot.zoneId} at={initialSnapshot.at} locale={locale}/>;

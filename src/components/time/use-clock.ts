@@ -9,7 +9,7 @@ export function useClock() {
     const controller = new AbortController();
     const tick = () => {if (active) setState({now: anchor.epoch + performance.now() - anchor.monotonic, source, uncertainty});};
     const sync = async () => {
-      if (syncing) return;
+      if (syncing || document.visibilityState === 'hidden') return;
       syncing = true;
       let best: {epoch: number; monotonic: number; latency: number} | null = null;
       for (let sample = 0; sample < 3 && active; sample++) {

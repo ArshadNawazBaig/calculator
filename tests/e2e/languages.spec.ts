@@ -1,4 +1,5 @@
 import {isPublishedLocale,publishedLocales,languages,splitLocale,localizedPath} from '../../src/lib/i18n/config';
+import spanish from '../../src/data/locales/es.json';
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
@@ -31,7 +32,7 @@ test('language menu lists published languages and keeps the current calculator',
   await page.getByRole('link',{name:'Español',exact:true}).click();
   await expect(page).toHaveURL(/\/es\/mortgage-calculator$/);
   await expect(page.locator('html')).toHaveAttribute('lang','es');
-  await expect(page.getByRole('heading',{level:1})).toHaveText('Hipoteca');
+  await expect(page.getByRole('heading',{level:1})).toHaveText(spanish['tool.mortgage-calculator']);
   await expect(page.getByRole('button',{name:'Calcular',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Idioma: Español'}).click();
   await page.getByRole('link',{name:'English',exact:true}).click();

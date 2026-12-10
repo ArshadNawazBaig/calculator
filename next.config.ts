@@ -24,6 +24,8 @@ const contentSecurityPolicy = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // The Railway CDN serves repeat reads. Keep a small origin cache for misses and ISR.
+  ...(process.env.RAILWAY_SERVICE_ID && {cacheMaxMemorySize: 8 * 1024 * 1024}),
   turbopack: { resolveAlias: { buffer: { browser: "buffer/" } } },
   reactStrictMode: true,
   // There are separate root layouts for English and each translated site.
@@ -60,7 +62,10 @@ const config: NextConfig = {
     }, {
       // Public illustrations and social cards can be displayed on other sites.
       source: '/:image((?:(?:avatars|home-images|illustrations)/.*|[^/]+)\\.(?:png|jpe?g|gif|webp|avif|svg|ico))',
-      headers: [{key: 'Cross-Origin-Resource-Policy', value: 'cross-origin'}],
+      headers: [
+        {key: 'Cross-Origin-Resource-Policy', value: 'cross-origin'},
+        {key: 'Cache-Control', value: 'public, max-age=3600, s-maxage=86400'},
+      ],
     }, {
       source: '/:path*',
       has: [{type: 'host', value: 'finflo\\.org'}],

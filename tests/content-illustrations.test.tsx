@@ -137,7 +137,7 @@ describe('generated content illustrations', () => {
       const expected = full(original);
       expect(expected, `${locale}: ${original}`).not.toBe(original);
       expect(expected).not.toMatch(/\{\w+\}/);
-      const messages = calculatorMessages(dictionary, item.slug, 'math');
+      const messages = calculatorMessages(dictionary, {slug: item.slug, category: 'math'});
       expectImage(renderToStaticMarkup(<GeometryDiagram {...item} mode={item.mode.id} messages={messages}/>), expected);
     }
     for (const item of materialCases) {
@@ -147,7 +147,7 @@ describe('generated content illustrations', () => {
       const expected = full(measurement.description);
       expect(expected, `${locale}: ${measurement.description}`).not.toBe(measurement.description);
       expect(expected).not.toMatch(/\{\w+\}/);
-      const messages = calculatorMessages(dictionary, item.slug, 'everyday');
+      const messages = calculatorMessages(dictionary, {slug: item.slug, category: 'everyday'});
       expectImage(renderToStaticMarkup(<MaterialMeasurementDiagram {...item} messages={messages}/>), expected);
     }
   }, 20_000);

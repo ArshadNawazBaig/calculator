@@ -7,7 +7,12 @@ export default defineRailway(() => {
   const finflo = service("finflo", {
     source: github("ArshadNawazBaig/calculator", { branch: "main", checkSuites: false }),
     build: "npm run build",
-    start: "npm run start",
+    start: "sh scripts/start-railway.sh",
+    deploy: {
+      sleepApplication: true,
+      limitOverride: { containers: { memoryBytes: 416 * 1024 * 1024 } },
+    },
+    cdn: { enabled: true, purgeOnDeploy: "all" },
     healthcheck: "/api/health",
     healthcheckTimeout: 120,
     replicas: { "iad": 1 },

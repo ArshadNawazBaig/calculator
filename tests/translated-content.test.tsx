@@ -2,6 +2,8 @@ vi.mock('@/lib/server/blog',()=>({getPublishedPostSitemapEntries:async()=>[]}));
 import {describe, expect, it, vi, afterEach} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {getContentDictionary, calculatorMessages} from '@/lib/i18n/content';
+import {messageBundle} from '@/lib/i18n/message-bundles';
+import {sharedMessages, getDictionary} from '@/lib/i18n/dictionaries';
 import {localizedMetadata, localizedPage} from '@/lib/i18n/pages';
 import {translator, locales, isTranslatedPage, publishedLocales, localizedPath, splitLocale} from '@/lib/i18n/config';
 import {CalculatorArticle} from '@/components/i18n/calculator-article';
@@ -21,6 +23,16 @@ const originalIndexing = site.indexable;
 afterEach(() => {site.indexable = originalIndexing; vi.restoreAllMocks();});
 
 describe('complete localized content', () => {
+  it('ships the matching shared and calculator dictionaries for each language', async () => {
+    for (const locale of locales.filter(locale => locale !== 'en')) {
+      expect(await messageBundle(locale, 'shared')).toEqual(sharedMessages(await getDictionary(locale)));
+      const dictionary = await getContentDictionary(locale);
+      for (const category of ['finance', 'health', 'math', 'everyday'] as const) {
+        expect(await messageBundle(locale, category)).toEqual(calculatorMessages(dictionary, {category}));
+      }
+    }
+  });
+
   it('renders a regional clock and its metadata without loading calculator translations', async () => {
     const fullDictionary = vi.spyOn(await import('@/lib/i18n/content'), 'getContentDictionary');
     const props = {params: Promise.resolve({path: ['time', 'asia-karachi']})};
@@ -51,7 +63,7 @@ describe('complete localized content', () => {
   it('ships the relevant calculator labels and engine messages to each form', async () => {
     for (const locale of locales.filter(locale => locale !== 'en')) {
       const messages = await getContentDictionary(locale);
-      const mortgage = calculatorMessages(messages, 'mortgage-calculator', 'finance');
+      const mortgage = calculatorMessages(messages, {slug: 'mortgage-calculator', category: 'finance'});
       const t = translator(mortgage);
       const definition = definitionMap.get('mortgage-calculator')!;
       for (const mode of definition.modes) for (const field of mode.fields) {
@@ -59,7 +71,7 @@ describe('complete localized content', () => {
       }
       expect(t('Loan amount must be at least 1000.')).not.toBe('Loan amount must be at least 1000.');
       expect(mortgage[vehiclePolicy.states[0].notes[0]]).toBeTruthy();
-      const files = translator(calculatorMessages(messages, 'base64-encode-decode', 'everyday'));
+      const files = translator(calculatorMessages(messages, {slug: 'base64-encode-decode', category: 'everyday'}));
       expect(files('The input file must contain ASCII Base64 text.')).not.toBe('The input file must contain ASCII Base64 text.');
       expect(Object.keys(mortgage).length).toBeLessThan(Object.keys(messages).length / 2);
     }

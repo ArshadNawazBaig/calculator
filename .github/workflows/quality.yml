@@ -29,6 +29,22 @@ jobs:
       - run: npm ci
       - run: npm run typecheck && npm run lint && npm test && npm run i18n:check
       - run: npm run build
+        env:
+          RAILWAY_SERVICE_ID: release-check
+      - name: Exercise the production server with 384 MiB of RAM
+        run: |
+          unit=finflo-memory-check
+          trap 'sudo systemctl stop "$unit" || true' EXIT
+          sudo systemd-run --unit="$unit" --uid="$(id -un)" --working-directory="$PWD" \
+            -p MemoryMax=384M -p MemorySwapMax=0 --setenv="PATH=$PATH" \
+            --setenv=PORT=3417 --setenv=RAILWAY_SERVICE_ID=release-check \
+            --setenv=NEXT_PUBLIC_SITE_URL=https://finflo.org --setenv=NEXT_PUBLIC_INDEXABLE=true \
+            /bin/sh scripts/start-railway.sh
+          if ! node scripts/check-railway-runtime.mjs; then
+            sudo journalctl -u "$unit" --no-pager -n 30
+            exit 1
+          fi
+          systemctl show "$unit" --property=MemoryPeak,MemoryMax,Result,NRestarts
   reference-links:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest

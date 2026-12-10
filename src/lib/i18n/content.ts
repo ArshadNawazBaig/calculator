@@ -24,8 +24,8 @@ export const getContentDictionary = cache(async (locale: Locale): Promise<Dictio
   return {...technical,...ui};
 });
 
-export function calculatorMessages(messages: Dictionary, slug: string, category: CategoryId): Dictionary {
-  const keys = [...runtimeKeys[category],...((pageKeys as Record<string,string[]>)[slug]||[])];
+export function calculatorMessages(messages: Dictionary, {slug, category}: {slug?: string; category?: CategoryId}): Dictionary {
+  const keys = [...(category ? runtimeKeys[category] : []), ...(slug ? (pageKeys as Record<string,string[]>)[slug] || [] : [])];
   return Object.fromEntries(keys.filter(key=>Object.hasOwn(messages,key)).map(key=>[key,messages[key]]));
 }
 
