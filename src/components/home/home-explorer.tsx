@@ -6,7 +6,7 @@ import { SearchHero } from '@/components/content/search-hero';
 import Link from '@/components/i18n/link';
 import { categorySlug } from '@/lib/catalog-paths';
 import type { HomeFeaturedTool } from '@/lib/home-featured';
-import { categoryHref, type ToolCategoryId } from '@/lib/site';
+import { categoryHref, site, type ToolCategoryId } from '@/lib/site';
 import { homeFilters, spotlights, type HomeCategory } from '@/lib/home-content';
 import { FeaturedToolGrid, SpotlightPanel } from './featured-tools';
 import { SectionHeading } from './section-heading';
@@ -68,7 +68,7 @@ export function HomeExplorer({
     <>
       <SearchHero
         id="home-title"
-        eyebrow={t('A little clarity goes a long way')}
+        eyebrow={site.websiteName}
         title={t('Find your answer.')}
         highlight={t('answer.')}
         description={t(
