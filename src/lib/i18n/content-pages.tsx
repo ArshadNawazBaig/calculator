@@ -1,7 +1,6 @@
 import {InfoPage} from '@/components/content/info-page';
 import {FaqPage} from '@/components/content/faq-page';
 import {getFaqContent} from '@/lib/faq';
-import homeSeo from '@/data/locales/home-seo.json';
 import {ToolChooser} from '@/components/content/tool-chooser';
 import {SitemapIndex} from '@/components/content/sitemap-index';
 import {isStudentCalculator, studentDirectory} from '@/lib/student-tools';
@@ -53,7 +52,7 @@ import {categorySlug} from '@/lib/catalog-paths';
 import {categories, site} from '@/lib/site';
 import {information} from '@/data/information';
 import {guides, guideCalculators} from '@/data/guides';
-import {pageMetadata} from '@/lib/metadata';
+import {homepageTitle, pageMetadata} from '@/lib/metadata';
 import {isTranslatedPage, localizedPath, translator, type Locale} from './config';
 
 function routeInfo(path: string) {
@@ -99,7 +98,7 @@ export async function contentMetadata(locale: Locale, path: string) {
   }
   const t = translator(await getContentDictionary(locale));
   const searchTitle = 'tool' in route && route.tool ? getCalculatorSeoTitle(route.tool.slug) || route.title : path === '/methodology' ? 'Our methodology' : route.title;
-  const title=path==='/'?homeSeo[locale]:'category' in route&&route.subcategory?`${t(route.subcategory)} · ${t(route.category.name)}`:t(searchTitle);
+  const title=path==='/'?homepageTitle(locale):'category' in route&&route.subcategory?`${t(route.subcategory)} · ${t(route.category.name)}`:t(searchTitle);
   const visualTitle='tool' in route&&route.tool?t(route.title):undefined;
   return pageMetadata(title, t(route.description), path, isTranslatedPage(path), locale, visualTitle);
 }

@@ -60,7 +60,9 @@ test('translated cards keep their descriptions across calculator, guide, and sea
 
 test('English homepage and guide expose consistent identity and authorship', async ({page}) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Free Finance, Health, Math & Everyday Calculators');
+  const homeTitle = 'Finflo Calculator | Free Finance, Health, Math & Everyday Calculators';
+  await expect(page).toHaveTitle(homeTitle);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', homeTitle);
   const schemas=await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(schemas.map(value=>JSON.parse(value)['@type'])).toEqual(['WebSite','Organization']);
   expect(JSON.parse(schemas[0])).toMatchObject({
@@ -85,6 +87,8 @@ test('English homepage and guide expose consistent identity and authorship', asy
   await page.goto('/methodology');
   await expect(page).toHaveTitle('Our methodology');
   if(!isPublishedLocale('es'))return;
+  await page.goto('/es');
+  await expect(page).toHaveTitle('Finflo Calculator | Calculadoras online gratis de finanzas, salud y matemáticas');
   await page.goto('/es/compound-interest-calculator');
   await expect(page).toHaveTitle('Calculadora de interés compuesto con depósitos mensuales');
 });

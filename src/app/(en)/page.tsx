@@ -10,11 +10,11 @@ import {HomeCta} from "@/components/home/home-cta";
 import {WheelCollection} from "@/components/spin-wheels/wheel-collection";
 import {PlanningPathways,FinanceToolkit,HealthToolkit,EverydayToolkit,HowItWorks,WorkspaceIntroduction} from "@/components/home/home-details";
 import {site} from "@/lib/site";
-import {pageMetadata} from "@/lib/metadata";
+import {homepageTitle, pageMetadata} from "@/lib/metadata";
 import {JsonLd} from "@/components/content/json-ld";
 import {organizationData, websiteData} from "@/lib/structured-data";
 
-export const metadata=pageMetadata("Free Finance, Health, Math & Everyday Calculators",site.description,"/");
+export const metadata=pageMetadata(homepageTitle('en'),site.description,"/");
 export default function Home() {
   return <>
     <JsonLd data={websiteData()}/>
