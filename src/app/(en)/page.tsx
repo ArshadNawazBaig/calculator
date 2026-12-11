@@ -12,6 +12,7 @@ import {PlanningPathways,FinanceToolkit,HealthToolkit,EverydayToolkit,HowItWorks
 import {site} from "@/lib/site";
 import {homepageTitle, pageMetadata} from "@/lib/metadata";
 import {JsonLd} from "@/components/content/json-ld";
+import {PublisherListings} from '@/components/content/publisher-listings';
 import {organizationData, websiteData} from "@/lib/structured-data";
 
 export const metadata=pageMetadata(homepageTitle('en'),site.description,"/");
@@ -19,7 +20,7 @@ export default function Home() {
   return <>
     <JsonLd data={websiteData()}/>
     <JsonLd data={{"@context":"https://schema.org",...organizationData()}}/>
-    <HomeExplorer tools={homeFeaturedTools}/>
+    <HomeExplorer tools={homeFeaturedTools}><PublisherListings/></HomeExplorer>
     <BrowseCategories/>
     <WheelCollection homepage/>
     <TimeCollection homepage/>

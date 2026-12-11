@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useI18n } from '@/components/i18n/provider';
 import { useHydrated } from '@/lib/use-hydrated';
 import { SearchHero } from '@/components/content/search-hero';
@@ -47,8 +47,10 @@ function FeaturedFilters({
 
 export function HomeExplorer({
   tools,
+  children,
 }: {
   tools: Record<ToolCategoryId, HomeFeaturedTool[]>;
+  children: ReactNode;
 }) {
   const { t } = useI18n();
   const [category, setCategory] = useState<HomeCategory>('all');
@@ -77,6 +79,7 @@ export function HomeExplorer({
         category={category === 'all' ? undefined : category}
         onClearCategory={() => setCategory('all')}
       />
+      <div className="container">{children}</div>
       {/* <nav
         className={`container ${styles.jumpLinks}`}
         aria-label={t('On this page')}

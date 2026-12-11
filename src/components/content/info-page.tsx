@@ -1,6 +1,7 @@
 import {translator, type Dictionary, type Locale} from '@/lib/i18n/config';
 import {InformationInsight} from './information-insight';
 import {AboutTeam} from './about-team';
+import {PublisherListings} from './publisher-listings';
 import {GuideIllustration} from './guide-illustration';
 import Link from '@/components/i18n/link';
 import type {InfoPage as Content} from '@/data/information';
@@ -18,6 +19,7 @@ export function InfoPage({page,guide=false,highlight,slug,tools=[],messages={},l
     </PageHero>
     <div className="container document-page page-content">
       {page.team && <AboutTeam team={page.team} t={t}/>}
+      {isAbout && <PublisherListings messages={messages}/>}
       <article className="document-body">
         {introParagraphs.map(paragraph => <p key={paragraph}>{t(paragraph)}</p>)}
         {guide&&<p className="editorial-note"><Link href="/about">{t('Prepared by Finflo.')}</Link> <Link href="/methodology">{t('Our methodology')}</Link> · <Link href="/editorial-policy">{t('Editorial policy')}</Link></p>}
