@@ -79,7 +79,6 @@ export function HomeExplorer({
         category={category === 'all' ? undefined : category}
         onClearCategory={() => setCategory('all')}
       />
-      <div className="container">{children}</div>
       {/* <nav
         className={`container ${styles.jumpLinks}`}
         aria-label={t('On this page')}
@@ -160,6 +159,7 @@ export function HomeExplorer({
           />
         </div>
       </section>
+      <div className="container">{children}</div>
     </>
   );
 }
