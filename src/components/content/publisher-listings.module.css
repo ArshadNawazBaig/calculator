@@ -6,34 +6,78 @@
   background: radial-gradient(ellipse at 80% 0%, var(--color-brand-soft) 0%, transparent 60%), var(--color-background);
 }
 
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block-end: 18px;
+  text-align: left;
+}
+
+.header:dir(rtl) { flex-direction: row-reverse; }
+
 .heading {
-  margin: 0 0 18px;
+  color: var(--color-ink);
+  font-size: clamp(28px, 2.6vw, 34px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.description {
+  margin-block-start: 8px;
   color: var(--color-text-secondary);
-  font-size: 16px;
-  font-weight: 650;
-  line-height: 1.4;
-  text-align: center;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.control {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 50%;
+  color: var(--color-ink);
+  background: var(--color-soft);
+}
+
+.control:hover,
+.control:focus-visible {
+  border-color: var(--color-focus);
+}
+
+.control:disabled { visibility: hidden; }
+
+.viewport {
+  --logo-gap: 12px;
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  padding-block: 4px;
 }
 
 .list {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
+  flex: none;
+  gap: var(--logo-gap);
   margin: 0;
   padding: 0;
+  padding-inline-end: var(--logo-gap);
   list-style: none;
 }
 
 .list li {
-  flex: 0 1 calc((100% - 48px) / 7);
-  min-inline-size: 0;
+  flex: none;
+  inline-size: clamp(132px, 16vw, 200px);
 }
 
 .link {
   display: grid;
   place-items: center;
-  block-size: 64px;
+  block-size: clamp(52px, 6vw, 64px);
   padding-inline: clamp(10px, 1.3vw, 20px);
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
@@ -61,15 +105,15 @@
   object-fit: contain;
 }
 
-@media (max-width: 960px) {
-  .list li { flex-basis: calc((100% - 24px) / 4); }
-  .link { block-size: 56px; }
-}
-
-@media (max-width: 600px) {
-  .list li { flex-basis: calc((100% - 16px) / 3); }
-  .link { block-size: 48px; padding-inline: 6px; }
-  .logoFrame { block-size: 26px; }
+@media print, (prefers-reduced-motion: reduce) {
+  .control, .list[aria-hidden] { display: none; }
+  .viewport { display: block; overflow: visible; }
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 100px), 1fr));
+    padding: 0;
+  }
+  .list li { inline-size: auto; }
 }
 
 @media print {
