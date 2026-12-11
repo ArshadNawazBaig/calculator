@@ -6,30 +6,30 @@ for (const path of ['/', '/ar/about']) {
     await page.goto(`${path}#publisher-listings-title`);
     const section = page.locator('section[aria-labelledby="publisher-listings-title"]');
     const viewport = section.locator('#publisher-logos');
-    const control = section.getByRole('button');
     const links = section.getByRole('link');
     const offset = () => viewport.evaluate(el => Math.abs(el.scrollLeft));
 
     await expect(links).toHaveCount(7);
+    await expect(section.locator('button')).toHaveCount(0);
+    await expect(viewport).toHaveCSS('scrollbar-width', 'none');
     await viewport.scrollIntoViewIfNeeded();
     await expect.poll(offset).toBeGreaterThan(5);
-    await control.click();
-    const pausedLabel = await control.getAttribute('aria-label');
-    const pausedOffset = await offset();
+    await viewport.hover();
+    const hoveredOffset = await offset();
     await page.waitForTimeout(150);
-    expect(await offset()).toBe(pausedOffset);
+    expect(await offset()).toBe(hoveredOffset);
 
     // Start just before the end of the first copy so the loop crosses the seam.
     await viewport.evaluate(el => {
       const direction = getComputedStyle(el).direction === 'rtl' ? -1 : 1;
       el.scrollLeft = direction * (el.scrollWidth / 2 - 4);
     });
-    await control.click();
-    await expect(control).not.toHaveAttribute('aria-label', pausedLabel!);
+    await page.mouse.move(0, 0);
     await expect.poll(offset).toBeLessThan(100);
-    await page.keyboard.press('Tab');
-    await expect(links.first()).toBeFocused();
-    await expect(control).toHaveAttribute('aria-label', pausedLabel!);
+    await links.first().focus();
+    const focusedOffset = await offset();
+    await page.waitForTimeout(150);
+    expect(await offset()).toBe(focusedOffset);
     for (const link of (await links.all()).slice(1)) {
       await page.keyboard.press('Tab');
       await expect(link).toBeFocused();
@@ -37,6 +37,9 @@ for (const path of ['/', '/ar/about']) {
     }
     await page.keyboard.press('Tab');
     await expect(section.locator(':focus')).toHaveCount(0);
+    await viewport.scrollIntoViewIfNeeded();
+    const releasedOffset = await offset();
+    await expect.poll(offset).not.toBe(releasedOffset);
   });
 }
 
@@ -50,8 +53,7 @@ test('a reduced-motion preference shows every listing in a static mobile layout'
   const viewport = section.locator('#publisher-logos');
   expect(await viewport.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   await page.emulateMedia({reducedMotion: 'no-preference'});
-  await expect(section.getByRole('button', {name: 'Pause logo scrolling'})).toBeVisible();
+  await expect(viewport.locator('ul')).toHaveCount(2);
   await page.emulateMedia({reducedMotion: 'reduce'});
-  await expect(section.getByRole('button')).toHaveCount(0);
   await expect(viewport.locator('ul')).toHaveCount(1);
 });

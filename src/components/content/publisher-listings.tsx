@@ -23,16 +23,11 @@ export function PublisherListings({messages = {}}: {messages?: Dictionary}) {
   const t = translator(messages);
   return (
     <section className={styles.section} data-theme-surface="dark" aria-labelledby="publisher-listings-title">
-      <PublisherCarousel
-        listings={listings}
-        pauseLabel={t('Pause logo scrolling')}
-        resumeLabel={t('Resume logo scrolling')}
-      >
-        <div>
-          <h2 className={styles.heading} id="publisher-listings-title">{t('Finflo is listed on')}</h2>
-          <p className={styles.description}>{t('Select a logo to see the listing for Finflo or one of our tools.')}</p>
-        </div>
-      </PublisherCarousel>
+      <div className={styles.header}>
+        <h2 className={styles.heading} id="publisher-listings-title">{t('Finflo is listed on')}</h2>
+        <p className={styles.description}>{t('Select a logo to see the listing for Finflo or one of our tools.')}</p>
+      </div>
+      <PublisherCarousel listings={listings}/>
     </section>
   );
 }

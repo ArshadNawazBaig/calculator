@@ -1,8 +1,7 @@
 'use client';
 
 import Image, {type StaticImageData} from 'next/image';
-import {Pause, Play} from 'lucide-react';
-import {useEffect, useRef, useState, useSyncExternalStore, type ReactNode} from 'react';
+import {useEffect, useRef, useState, useSyncExternalStore, type TouchEvent} from 'react';
 import styles from './publisher-listings.module.css';
 
 const motionQuery = '(prefers-reduced-motion: no-preference)';
@@ -18,20 +17,33 @@ function subscribeToMotion(onChange: () => void) {
 
 type Listing = {name: string; href: string; logo: StaticImageData; darkBackground?: boolean};
 
-export function PublisherCarousel({listings, pauseLabel, resumeLabel, children}: {
-  listings: Listing[];
-  pauseLabel: string;
-  resumeLabel: string;
-  children: ReactNode;
-}) {
+export function PublisherCarousel({listings}: {listings: Listing[]}) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const animate = useSyncExternalStore(subscribeToMotion, motionAllowed, staticOnServer);
-  const [paused, setPaused] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [touch, setTouch] = useState<'idle' | 'dragging' | 'settling'>('idle');
 
   useEffect(() => {
     const viewport = viewportRef.current;
-    if (!viewport || !animate || paused || hovered) return;
+    if (!viewport || touch !== 'settling') return;
+    // Let native swipe momentum finish before autoplay takes over.
+    let timer: number;
+    const resumeWhenStill = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setTouch('idle'), 150);
+    };
+    resumeWhenStill();
+    viewport.addEventListener('scroll', resumeWhenStill);
+    return () => {
+      viewport.removeEventListener('scroll', resumeWhenStill);
+      window.clearTimeout(timer);
+    };
+  }, [touch]);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport || !animate || focused || hovered || touch !== 'idle') return;
     const direction = getComputedStyle(viewport).direction === 'rtl' ? -1 : 1;
     let frame = 0;
     let lastTime = 0;
@@ -57,30 +69,25 @@ export function PublisherCarousel({listings, pauseLabel, resumeLabel, children}:
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [animate, paused, hovered]);
+  }, [animate, focused, hovered, touch]);
 
-  const label = paused ? resumeLabel : pauseLabel;
-  const ControlIcon = paused ? Play : Pause;
-  return <>
-    <div className={styles.header}>
-      {children}
-      <button
-        className={styles.control}
-        type="button"
-        aria-label={label}
-        title={label}
-        aria-controls="publisher-logos"
-        disabled={!animate}
-        onClick={() => setPaused(value => !value)}
-      >
-        <ControlIcon size={18} aria-hidden="true"/>
-      </button>
-    </div>
-    <div className={styles.viewport} id="publisher-logos" ref={viewportRef}
+  function finishTouch(event: TouchEvent<HTMLDivElement>) {
+    if (event.targetTouches.length === 0) setTouch('settling');
+  }
+
+  return (
+    <div
+      className={styles.viewport}
+      id="publisher-logos"
+      ref={viewportRef}
       onPointerEnter={event => setHovered(event.pointerType === 'mouse')}
       onPointerLeave={() => setHovered(false)}
-      onPointerDown={event => {if (event.pointerType === 'touch') setPaused(true);}}
-      onFocus={() => setPaused(true)}>
+      onTouchStart={() => setTouch('dragging')}
+      onTouchEnd={finishTouch}
+      onTouchCancel={finishTouch}
+      onFocus={() => setFocused(true)}
+      onBlur={event => setFocused(event.currentTarget.contains(event.relatedTarget))}
+    >
       {(animate ? [false, true] : [false]).map(repeated => (
         <ul className={styles.list} role="list" key={String(repeated)} aria-hidden={repeated || undefined}>
           {listings.map(({name, href, logo, darkBackground}) => (
@@ -96,5 +103,5 @@ export function PublisherCarousel({listings, pauseLabel, resumeLabel, children}:
         </ul>
       ))}
     </div>
-  </>;
+  );
 }
