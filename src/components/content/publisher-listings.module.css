@@ -1,6 +1,9 @@
 .section {
-  padding-block: clamp(24px, 3vw, 38px);
-  border-block-end: 1px solid var(--color-line);
+  margin-block-end: clamp(32px, 4vw, 48px);
+  padding: clamp(24px, 3vw, 38px) clamp(12px, 2.5vw, 32px);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 80% 0%, var(--color-brand-soft) 0%, transparent 60%), var(--color-background);
 }
 
 .heading {
@@ -65,6 +68,10 @@
 
 @media (max-width: 600px) {
   .list li { flex-basis: calc((100% - 16px) / 3); }
-  .link { block-size: 48px; }
+  .link { block-size: 48px; padding-inline: 6px; }
   .logoFrame { block-size: 26px; }
+}
+
+@media print {
+  .section { background: var(--color-background); break-inside: avoid; }
 }

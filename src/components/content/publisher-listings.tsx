@@ -22,7 +22,7 @@ const listings = [
 export function PublisherListings({messages = {}}: {messages?: Dictionary}) {
   const t = translator(messages);
   return (
-    <section className={styles.section} aria-labelledby="publisher-listings-title">
+    <section className={styles.section} data-theme-surface="dark" aria-labelledby="publisher-listings-title">
       <h2 className={styles.heading} id="publisher-listings-title">{t('Finflo is listed on')}</h2>
       <ul className={styles.list} role="list">
         {listings.map(({name, logo, href, darkBackground}) => (
