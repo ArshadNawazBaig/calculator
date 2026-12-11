@@ -30,6 +30,7 @@ import { CalculatorGuidance } from '@/components/content/calculator-guidance';
 import { PageHero } from '@/components/content/page-hero';
 import { calculatorCardData } from '@/lib/calculator-cards';
 import { CalculatorQuestions } from '@/components/content/calculator-questions';
+import { StudyAnswer, CalculatorStudies } from '@/components/content/calculator-studies';
 import Link from '@/components/document-link';
 import { notFound } from 'next/navigation';
 import {
@@ -203,6 +204,7 @@ export async function ToolPage({slug, loanExample}: {slug: string; loanExample?:
             {healthSuiteSlugs.has(slug) && <HealthSuite current={slug}/>}
             <MathSearchAnswer slug={slug} />
             <ToolkitSummary slug={slug} />
+            <StudyAnswer definition={def} />
             <section id="how-it-works" tabIndex={-1}>
               <h2>How it works</h2>
               <MethodNavigation modes={def.modes} />
@@ -259,6 +261,7 @@ export async function ToolPage({slug, loanExample}: {slug: string; loanExample?:
                 )}
               </WorkedExample>
             )}
+            <CalculatorStudies definition={def} title={tool.title} />
             {def.notes && (
               <section id="limitations">
                 <h2>What to keep in mind</h2>

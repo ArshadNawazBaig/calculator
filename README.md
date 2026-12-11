@@ -39,6 +39,10 @@ node scripts/export-coverage.mjs
 
 Generated audit reports, screenshots, implementation snapshots, and search-map CSV exports are kept locally and ignored by Git. Historical evidence links point to the last committed copies. Put working notes in `docs/local/`. Run `npm run audit:content` before `node scripts/audit-calculator-browser.mjs`, and `npm run audit:value` before `npm run audit:value:rendered`, to regenerate their input reports on a fresh checkout.
 
+Run `AUDIT_URL=http://127.0.0.1:3000 npm run audit:guides` against a running local build with Playwright Chromium installed. The check reads the public article HTML for every calculator and state mortgage page. The 2,500-word editorial minimum includes headings, explanations, worked tables and FAQ answers. It excludes navigation, forms, source lists and page controls. The local report in `docs/validation/calculator-guides.json` distinguishes passages shared by several lessons from duplicate paragraphs within one article. It checks internal repetition only.
+
+Maintain the example inputs, reader questions and shared lessons in `src/data/calculator-studies/`. Review the state comparisons alongside the county figures when refreshing the Census snapshot. The tests in `tests/calculator-studies.test.ts` check the amounts cited in each local comparison against its county data.
+
 `npm run check:repo` rejects tracked files that match repository ignore rules, including files added with `git add -f`. It runs before the local verification suite and in pull-request/main-branch CI. Keep future commits focused on required project files, as documented in [AGENTS.md](AGENTS.md); retain historical artifacts locally or in Git history.
 
 Next.js generates `next-env.d.ts`; it is also ignored. The typecheck command runs `next typegen` first so it works on a fresh checkout before a build or development server has run.

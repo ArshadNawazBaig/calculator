@@ -5,6 +5,8 @@ import {CalculatorForm} from '@/components/calculators/calculator';
 import {CalculatorNavigation} from '@/components/calculators/calculator-navigation';
 import {ResultDataTable} from '@/components/calculators/result-table';
 import {CalculatorGuideByline} from '@/components/content/math-search-content';
+import {GuideSections} from '@/components/content/calculator-guidance';
+import {stateBuyerGuide} from '@/lib/state-buyer-guide';
 import {PageHero} from '@/components/content/page-hero';
 import {JsonLd} from '@/components/content/json-ld';
 import {RelatedCalculatorAside} from '@/components/content/related-calculator-aside';
@@ -14,7 +16,7 @@ import {stateMortgageDefinition} from '@/lib/calculators/state-mortgage-definiti
 import {calculate} from '@/lib/calculators/engine';
 import {defaults} from '@/lib/calculators/types';
 import {mortgagePayment} from '@/lib/calculators/mortgage';
-import {breadcrumbData, calculatorApplicationData} from '@/lib/structured-data';
+import {breadcrumbData, calculatorApplicationData, guideData} from '@/lib/structured-data';
 import {pageMetadata} from '@/lib/metadata';
 import {acsPeriod, benchmarkPercent, money, mortgageRateYear, mortgageStates, salePeriod, stateMortgagePath, stateSlug, taxLabel, type CountyBenchmark} from '@/lib/mortgage-states';
 
@@ -49,6 +51,8 @@ export default async function Page({params}: Props) {
   const higherRate = mortgagePayment(loan, state.interestRate + 1, 360);
   const path = stateMortgagePath(state);
   const title = state.name + ' Mortgage Calculator';
+  const {summary, chapters} = stateBuyerGuide(state, counties);
+  const article = guideData(title, summary, path);
   return <>
     <PageHero title={title} highlight="Calculator" eyebrow="Finance · FREE ONLINE TOOL" description={definition.description}
       breadcrumbs={[{label: 'Finance', href: '/calculators/finance'}, {label: 'Mortgages by state', href: '/mortgage'}, {label: state.name}]}>
@@ -61,6 +65,8 @@ export default async function Page({params}: Props) {
       <div className="tool-reading">
         <article className="document-body">
           <section id="how-it-works" tabIndex={-1}>
+            <h2>What is the monthly payment on a {money(state.medianSalePrice)} home in {state.name}?</h2>
+            <p>{summary}</p>
             <h2>Where the {state.name} starting figures come from</h2>
             <p>The example price of {money(state.medianSalePrice)} is the {salePeriod} median sale price for single-family homes and condos, rounded to the nearest $1,000.
               The {state.interestRate.toFixed(1)}% interest rate is the {mortgageRateYear} FHFA average for conventional purchase loans in {state.name}, across loan terms. Enter your purchase price and current lender quote to personalize the payment.</p>
@@ -88,6 +94,7 @@ export default async function Page({params}: Props) {
               At {(state.interestRate + 1).toFixed(1)}%, that rises to {money(higherRate)}, a difference of {money(higherRate - monthlyPI)} a month before property tax, insurance and dues.</p>
             <p>Below 20% down, monthly PMI equals the original loan amount multiplied by the annual PMI rate and divided by 12. At 20% down or more, this conventional loan estimate starts with zero PMI. Your Loan Estimate shows the actual premium.</p>
           </section>
+          <GuideSections sections={chapters} contents title={state.name + ' homebuyer guide'}/>
           <section id="sources">
             <h2>Sources for {state.name}</h2>
             <ul>{definition.sources.map(source => <li key={source.url}><a href={source.url}>{source.title}</a></li>)}</ul>
@@ -97,6 +104,8 @@ export default async function Page({params}: Props) {
       </div>
     </div>
     <JsonLd data={calculatorApplicationData(title, path, definition)}/>
+    <JsonLd data={{...article, about: {'@id': article.url + '#calculator'}, citation: definition.sources.map(source => source.url),
+      articleSection: chapters.map(chapter => chapter.title)}}/>
     <JsonLd data={breadcrumbData([{name: 'Home', path: '/'}, {name: 'Finance', path: '/calculators/finance'}, {name: 'Mortgages by state', path: '/mortgage'}, {name: state.name, path}])}/>
   </>;
 }

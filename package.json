@@ -22,6 +22,7 @@
     "audit:seo": "node scripts/audit-seo.mjs",
     "audit:search": "node scripts/analyze-search-console.mjs",
     "audit:content": "node scripts/audit-content.mjs",
+    "audit:guides": "node scripts/audit-calculator-guides.mjs",
     "audit:performance": "node scripts/lab-performance.mjs",
     "audit:sources": "node scripts/audit-sources.mjs",
     "audit:field": "node scripts/audit-field-performance.mjs",

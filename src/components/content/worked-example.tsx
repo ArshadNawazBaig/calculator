@@ -49,7 +49,7 @@ export function WorkedExample({mode, result, currency, children}: {
       </div>;
     })}</dl>
     <div className={explanationStyles.step}><span aria-hidden="true">2</span>{copy.methodStep}</div>
-    <p className={explanationStyles.formula} dir="auto">{mode.formula}</p>
+    <p>Use the <a href={'#method-' + mode.id}>{mode.title} formula and assumptions</a> to check how the example produces {result.metrics[0].label.toLowerCase()}.</p>
     <div className={explanationStyles.step}><span aria-hidden="true">3</span>{copy.outputStep}</div>
     <h3>Example result</h3>
     <div className="example-answer">{result.metrics.map(metric => <p key={metric.label}>
