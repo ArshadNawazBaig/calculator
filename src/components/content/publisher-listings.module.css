@@ -54,7 +54,7 @@
 .link {
   display: grid;
   place-items: center;
-  block-size: clamp(52px, 6vw, 64px);
+  block-size: clamp(48px, 5.25vw, 56px);
   padding-inline: clamp(10px, 1.3vw, 20px);
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
@@ -73,9 +73,8 @@
 .logoFrame {
   position: relative;
   display: block;
-  inline-size: 100%;
-  max-inline-size: 136px;
-  block-size: 32px;
+  inline-size: min(88%, 120px);
+  block-size: 28px;
 }
 
 .logo {
