@@ -1,5 +1,7 @@
 import {NotebookPen, Goal, BriefcaseConveyorBelt, FileText, BadgeCent, ChartNoAxesCombined, ChartCandlestick, LifeBuoy, Repeat, UsersRound, ChartNoAxesGantt, Store, Sun, BatteryCharging, CircleHelp, Disc3, Globe2, ListChecks, Palette, PartyPopper} from 'lucide-react';
 import {
+  FileCheckCorner, Houses, FileSliders, TicketPercent, ChartNoAxesColumnDecreasing,
+  PaintRoller, Wallpaper, Fence, Logs, WavesLadder,
   Accessibility, Activity, Anvil, Apple, Armchair, ArrowLeftRight,
   Atom, Award, Baby, BadgeAlert, BadgeCheck, BadgeDollarSign,
   BadgeMinus, BadgePercent, BadgePoundSterling, Banknote, BanknoteArrowDown, BanknoteArrowUp,
@@ -39,6 +41,16 @@ import {
 
 /** One distinct symbol for every catalog entry, shared across cards and search. */
 export const calculatorIcons:Readonly<Record<string,LucideIcon>>={
+  'closing-cost-calculator':FileCheckCorner,
+  'home-sale-proceeds-calculator':Houses,
+  'mortgage-recast-calculator':FileSliders,
+  'mortgage-points-calculator':TicketPercent,
+  'mortgage-buydown-calculator':ChartNoAxesColumnDecreasing,
+  'paint-calculator':PaintRoller,
+  'wallpaper-calculator':Wallpaper,
+  'fence-calculator':Fence,
+  'board-foot-calculator':Logs,
+  'pool-volume-calculator':WavesLadder,
   'freelance-rate-calculator':BriefcaseConveyorBelt,
   'invoice-generator':FileText,
   'payment-fee-calculator':BadgeCent,

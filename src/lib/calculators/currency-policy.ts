@@ -11,6 +11,8 @@ const fixedTools: Record<string, Currency> = {
 };
 // Explicitly reviewed arithmetic models. New algorithms do not inherit a currency override.
 const selectable = new Set([
+  'closing-cost', 'home-sale-proceeds', 'mortgage-recast', 'mortgage-points', 'mortgage-buydown',
+  'paint', 'wallpaper', 'fence', 'board-foot', 'pool-volume',
   'toolkit-freelance', 'toolkit-invoice', 'toolkit-payment', 'toolkit-breakeven', 'toolkit-networth', 'toolkit-emergency', 'toolkit-subscriptions', 'toolkit-split', 'toolkit-cashflow', 'toolkit-seller', 'toolkit-solar', 'toolkit-ev',
   'mortgage', 'dated-loan', 'ownership-lines', 'biweekly-inferred',
   'loan', 'deferred', 'zero-bond', 'loan-frequencies', 'personal-cashcost', 'vehicle-price', 'equity-capacity', 'payoff',

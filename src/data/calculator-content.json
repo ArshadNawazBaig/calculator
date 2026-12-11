@@ -256,6 +256,174 @@
       }
     ]
   },
+  "board-foot-calculator": {
+    "description": "Calculate board feet for a list of lumber sizes and quantities. Add a waste allowance and price per board foot to estimate your lumber order and cost.",
+    "faqs": [
+      {
+        "question": "How many board feet are in a 2 × 4 × 8?",
+        "answer": "Using those nominal dimensions, 2 × 4 × 8 ÷ 12 is approximately 5.33 board feet."
+      },
+      {
+        "question": "What does 5/4 mean for thickness?",
+        "answer": "Five quarters of an inch is 1.25 inches. Enter 1.25 if the yard uses that thickness for billing."
+      },
+      {
+        "question": "How many board feet make one cubic foot?",
+        "answer": "There are 12 board feet per cubic foot. Divide total board feet by 12 to convert the volume to cubic feet."
+      },
+      {
+        "question": "Does the total price include the waste allowance?",
+        "answer": "Yes. The row costs show the boards as listed. The estimated order cost includes the extra percentage applied to the full list."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Measure lumber in board feet",
+        "paragraphs": [
+          "A board foot is the volume of a piece 12 inches wide, 12 inches long and 1 inch thick. Enter thickness and width in inches and length in feet. Dividing their product by 12 gives the board feet in one piece."
+        ]
+      },
+      {
+        "title": "Combine different board sizes on one order",
+        "paragraphs": [
+          "Six boards measuring 1 inch by 6 inches by 8 feet contribute 24 board feet. Two boards measuring 1.5 inches by 8 inches by 10 feet contribute another 20. The base order totals 44 board feet."
+        ],
+        "table": {
+          "caption": "A mixed order of eight boards",
+          "headers": [
+            "Size (in × in × ft)",
+            "Each",
+            "Quantity",
+            "Subtotal"
+          ],
+          "rows": [
+            [
+              "1 × 6 × 8",
+              "4 bf",
+              "6",
+              "24 bf"
+            ],
+            [
+              "1.5 × 8 × 10",
+              "10 bf",
+              "2",
+              "20 bf"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Budget for offcuts and defects",
+        "paragraphs": [
+          "Adding 10% to the example list gives 48.4 board feet. At $6.50 per board foot, the estimated cost is $314.60. That allowance gives you extra volume. Check a cut list to see whether the available lengths yield each piece you need."
+        ]
+      },
+      {
+        "title": "Compare prices quoted in different units",
+        "paragraphs": [
+          "To compare a per-piece quote with a board-foot price, divide the board price by its board feet. For a supplier that charges by linear foot, multiply the quoted rate by length in feet before converting. Run separate lists for woods at different prices."
+        ],
+        "links": [
+          {
+            "label": "Plan panels and posts for a fence",
+            "href": "/fence-calculator"
+          },
+          {
+            "label": "Convert length measurements",
+            "href": "/conversion-calculator"
+          }
+        ]
+      }
+    ],
+    "seoTitle": "Board Foot Calculator | Lumber Volume & Cost",
+    "quickAnswer": "For each size, multiply thickness and width in inches by length in feet and divide by 12. Multiply by the piece count, then add the rows to price the order at your supplier’s board-foot rate.",
+    "reviewedAt": "2026-12-12"
+  },
+  "closing-cost-calculator": {
+    "description": "Estimate buyer closing costs and cash to close after your down payment, lender and title fees, prepaids, escrow deposits, credits and earnest money.",
+    "faqs": [
+      {
+        "question": "Does cash to close include the down payment?",
+        "answer": "Yes. It combines the down payment and remaining buyer charges, then deducts the deposit paid earlier."
+      },
+      {
+        "question": "Where should I put a fee I already paid?",
+        "answer": "Leave a prepaid appraisal or other fully paid service out of the unpaid fees. Keep the deposit field for earnest money so you avoid deducting anything twice."
+      },
+      {
+        "question": "Can I use a credit bigger than my closing costs?",
+        "answer": "This estimate limits the combined credits to the charges entered. Use the amount the lender confirms can be applied to those charges."
+      },
+      {
+        "question": "Why is my Closing Disclosure different?",
+        "answer": "Your final statement can include tax prorations, adjustments between buyer and seller, financed costs or a revised closing date. Use the final statement to confirm the amount due."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Which amounts belong in buyer closing costs?",
+        "paragraphs": [
+          "Start with a Loan Estimate for the property. Enter origination charges and any points under lender fees. Put the appraisal, title search and settlement services together, then add recording and transfer charges. Enter each item once, before credits."
+        ]
+      },
+      {
+        "title": "Cash to close on a $400,000 home",
+        "paragraphs": [
+          "With 10% down, the buyer contributes $40,000 toward the price. Charges total $10,000, including prepaids and escrow. The seller covers $2,000 and the lender covers $500, leaving $7,500 of costs for the buyer. A $5,000 deposit brings the amount still due to $42,500."
+        ],
+        "table": {
+          "caption": "How the $42,500 is split",
+          "headers": [
+            "Item",
+            "Amount"
+          ],
+          "rows": [
+            [
+              "Down payment",
+              "$40,000"
+            ],
+            [
+              "Buyer costs after credits",
+              "$7,500"
+            ],
+            [
+              "Deposit paid earlier",
+              "−$5,000"
+            ],
+            [
+              "Remaining cash",
+              "$42,500"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Why prepaid amounts can move",
+        "paragraphs": [
+          "A change in the closing date can change prepaid interest. Insurance premiums and the amount needed to start the escrow account can change too. Recheck these lines when the lender sends an updated disclosure."
+        ]
+      },
+      {
+        "title": "Compare two lender offers on equal terms",
+        "paragraphs": [
+          "Keep the price, down payment, deposit and estimated third-party charges fixed. Change each lender’s fees, points and credits together. Then compare the monthly payments to see what the cheaper closing would cost over time."
+        ],
+        "links": [
+          {
+            "label": "Check the down payment",
+            "href": "/down-payment-calculator"
+          },
+          {
+            "label": "Compare discount points",
+            "href": "/mortgage-points-calculator"
+          }
+        ]
+      }
+    ],
+    "seoTitle": "Closing Cost Calculator for Buyers | Cash to Close",
+    "quickAnswer": "For cash to close, add your down payment to the unpaid charges, prepaid items and initial escrow. Subtract approved credits and the deposit you already sent. Check the total against the latest disclosure from your lender.",
+    "reviewedAt": "2026-12-12"
+  },
   "date-calculator": {
     "description": "Find days between two dates, add or subtract days, weeks, months or years, and count business days with your selected holidays.",
     "faqs": [
@@ -629,6 +797,149 @@
     ],
     "seoTitle": "Day of the Week Calculator: Weekday & ISO Week"
   },
+  "fence-calculator": {
+    "description": "Plan a fence with corners and gates. Count panels and posts for each run, check the final panel widths and estimate material costs for an open or closed layout.",
+    "faqs": [
+      {
+        "question": "Why is the panel count rounded up for each run?",
+        "answer": "A panel cut for one corner may be unsuitable for the next run. The estimate starts each stretch with full stock and reports the last panel width."
+      },
+      {
+        "question": "Do I add a gate to the length of a fence run?",
+        "answer": "Use one row for the opening. The lengths of adjoining runs should stop at the gate posts."
+      },
+      {
+        "question": "Can I use this for a fully enclosed yard?",
+        "answer": "Choose Closed loop and enter each side separately. The count assumes the final side joins the starting post."
+      },
+      {
+        "question": "Are corner posts and gate posts priced separately?",
+        "answer": "All posts use the price entered. Add any extra cost for specialty posts to the estimate after checking your layout."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Split the fence at corners and gate openings",
+        "paragraphs": [
+          "Sketch the path from one end to the other. Add a row for each straight stretch and another for each gate. Enter the gate opening only in its own row. Use the installed span between post centers for the panel width."
+        ]
+      },
+      {
+        "title": "How many panels cover a 62-foot path with a gate?",
+        "paragraphs": [
+          "A 34-foot run needs five 8-foot panels. A 24-foot run takes three. A 4-foot gate connects them, making a 62-foot path with eight panels and one gate. Nine spans in an open path require ten posts."
+        ]
+      },
+      {
+        "title": "Count a shared post once",
+        "paragraphs": [
+          "Each successive panel starts at the previous end post. A gate also uses the two posts on its boundaries. In a closed loop the last span returns to the first post. Calculate disconnected paths separately so each gets its own ends."
+        ],
+        "table": {
+          "caption": "Post counts for a continuous fence",
+          "headers": [
+            "Layout",
+            "Panels",
+            "Gates",
+            "Posts"
+          ],
+          "rows": [
+            [
+              "Open",
+              "8",
+              "1",
+              "10"
+            ],
+            [
+              "Closed",
+              "8",
+              "1",
+              "9"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "What the fence material estimate covers",
+        "paragraphs": [
+          "Enter a unit price for panels, posts and gates. The example uses eight $60 panels, ten $22 posts and a $125 gate for $825. Add separate costs for fittings, concrete, delivery and labor. Confirm the required post sizes and clearances with the supplier."
+        ],
+        "links": [
+          {
+            "label": "Estimate concrete for post holes",
+            "href": "/concrete-calculator"
+          },
+          {
+            "label": "Calculate board feet for rails",
+            "href": "/board-foot-calculator"
+          }
+        ]
+      }
+    ],
+    "seoTitle": "Fence Calculator for Panels, Posts, Gates & Cost",
+    "quickAnswer": "Count full panels separately along each straight run. Every gate adds one span. A continuous open fence needs one more post than the number of spans, while a closed loop needs one post per span.",
+    "reviewedAt": "2026-12-12"
+  },
+  "home-sale-proceeds-calculator": {
+    "description": "Estimate how much you’ll keep after selling a house. Include agent fees, closing costs, credits and mortgage payoffs, then find a price that meets your cash goal.",
+    "faqs": [
+      {
+        "question": "Does my statement balance equal the mortgage payoff?",
+        "answer": "A payoff quote can include accrued interest and charges through a specific date. Use the quote for your expected closing date."
+      },
+      {
+        "question": "How do I enter a flat agent fee?",
+        "answer": "Include the flat amount in other seller closing costs. Set the percentage to zero unless a separate percentage fee also applies."
+      },
+      {
+        "question": "What does negative net proceeds mean?",
+        "answer": "The entered costs and payoffs exceed the sale price. The absolute value of the result is the estimated shortfall at settlement."
+      },
+      {
+        "question": "Is the amount I receive my taxable gain?",
+        "answer": "No. The proceeds calculation deducts your mortgage payoff. A gain calculation needs additional information, including the property’s adjusted tax basis."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Build a seller net sheet from a written offer",
+        "paragraphs": [
+          "Start with the price in the buyer’s offer. Get a payoff quote for the expected closing day and include any second mortgage or outstanding credit line secured by the home. Enter only the agent fees you have agreed to pay."
+        ]
+      },
+      {
+        "title": "A $450,000 sale with a $265,000 mortgage",
+        "paragraphs": [
+          "In this example the seller agrees to a 4% fee, or $18,000. Other closing costs total $4,500 and the buyer receives $3,000 in credits. Subtract those amounts and the payoff from the price to get $159,500 in proceeds."
+        ]
+      },
+      {
+        "title": "Find the price that covers your next down payment",
+        "paragraphs": [
+          "If you want to keep $160,000 and your fixed deductions total $272,500, the sale must yield $432,500 after percentage fees. With a 4% fee, divide that figure by 0.96. The target is about $450,521."
+        ],
+        "links": [
+          {
+            "label": "Estimate buyer closing costs",
+            "href": "/closing-cost-calculator"
+          },
+          {
+            "label": "Plan your next down payment",
+            "href": "/down-payment-calculator"
+          }
+        ]
+      },
+      {
+        "title": "Compare offers with different repair terms",
+        "paragraphs": [
+          "A repair allowance reduces the closing check dollar for dollar. If you pay a contractor before closing instead, track that payment separately when comparing total cash retained. Deducting both for the same repair understates the money you keep."
+        ]
+      }
+    ],
+    "seoTitle": "Home Sale Proceeds Calculator for Sellers",
+    "quickAnswer": "Your estimated check is the sale price less the agreed selling expenses and everything owed on the property. Enter a cash goal to see how high the price needs to be for your next purchase.",
+    "reviewedAt": "2026-12-12"
+  },
   "hours-calculator": {
     "description": "Calculate hours between start and end times, subtract unpaid breaks and convert to decimal hours. Supports same-day shifts and shifts crossing midnight.",
     "faqs": [
@@ -748,6 +1059,360 @@
       }
     ],
     "seoTitle": "Hours Calculator: Work Hours, Breaks & Decimal Time"
+  },
+  "mortgage-buydown-calculator": {
+    "description": "Compare 2-1, 3-2-1 and 1-0 temporary mortgage buydowns. See each year’s monthly payment, the payment increases and the total subsidy needed.",
+    "faqs": [
+      {
+        "question": "Does a 2-1 buydown change the mortgage rate?",
+        "answer": "The note rate stays fixed in this model. The temporary rates determine only the portion of each payment the borrower covers."
+      },
+      {
+        "question": "Who pays for the buydown?",
+        "answer": "Check the agreement to see who funds it and what the lender permits. The estimated subsidy shows the full amount needed regardless of who contributes."
+      },
+      {
+        "question": "What happens if I sell in the first year?",
+        "answer": "The schedule assumes the loan stays open throughout the buydown. Check the signed agreement for the treatment of any remaining subsidy funds."
+      },
+      {
+        "question": "Are property taxes included in the lower payment?",
+        "answer": "The schedule covers principal and interest. Add taxes, insurance and other monthly charges when checking your household budget."
+      }
+    ],
+    "sections": [
+      {
+        "title": "How a temporary buydown funds each payment",
+        "paragraphs": [
+          "The buyer pays a reduced amount during the subsidy period. Money from the buydown fund covers the difference between that amount and the full principal and interest payment. The mortgage still earns interest at its note rate."
+        ]
+      },
+      {
+        "title": "Choose a 1-0, 2-1 or 3-2-1 schedule",
+        "paragraphs": [
+          "The first number gives the initial reduction in percentage points. A 2-1 plan on a 6.5% mortgage uses 4.5% for the first year and 5.5% for the second. Payments reach the full amount in year three."
+        ],
+        "table": {
+          "caption": "Payment rates on a mortgage with a 6.5% note rate",
+          "headers": [
+            "Plan",
+            "Year 1",
+            "Year 2",
+            "Year 3",
+            "Year 4 onward"
+          ],
+          "rows": [
+            [
+              "1-0",
+              "5.5%",
+              "6.5%",
+              "6.5%",
+              "6.5%"
+            ],
+            [
+              "2-1",
+              "4.5%",
+              "5.5%",
+              "6.5%",
+              "6.5%"
+            ],
+            [
+              "3-2-1",
+              "3.5%",
+              "4.5%",
+              "5.5%",
+              "6.5%"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "A 2-1 buydown on a $320,000 loan",
+        "paragraphs": [
+          "For 30 years at 6.5%, the full payment is about $2,022.62. The buyer pays about $1,621.39 per month in year one and $1,816.92 in year two. Covering the monthly gaps costs about $7,283 across the two years."
+        ]
+      },
+      {
+        "title": "Weigh the subsidy against a permanent rate reduction",
+        "paragraphs": [
+          "Use the subsidy estimate to request a second offer with a similar amount spent on permanent discount points. Compare the payment after the temporary period ends and the balance at your expected sale date."
+        ],
+        "links": [
+          {
+            "label": "Calculate the cost of points",
+            "href": "/mortgage-points-calculator"
+          },
+          {
+            "label": "Estimate the full housing payment",
+            "href": "/mortgage-calculator"
+          }
+        ]
+      }
+    ],
+    "seoTitle": "Mortgage Buydown Calculator for 2-1, 3-2-1 & 1-0",
+    "quickAnswer": "A 2-1 buydown starts with a payment calculated two percentage points below the note rate. It steps up one point in year two and reaches the full payment in year three. The table shows the dollars needed at each step.",
+    "reviewedAt": "2026-12-12"
+  },
+  "mortgage-points-calculator": {
+    "description": "Compare mortgage quotes with and without discount points. See the upfront cost, monthly savings, break-even month and net savings when you sell or refinance.",
+    "faqs": [
+      {
+        "question": "Do points always lower my rate by a quarter point?",
+        "answer": "No. The lender quotes the price and the rate together. A quarter-point rate reduction is only the example here."
+      },
+      {
+        "question": "Can I enter half a point?",
+        "answer": "Yes. Enter 0.5 for a cost of half a percent of the loan. On a $320,000 loan, that equals $1,600."
+      },
+      {
+        "question": "Why does simple break-even say it falls outside the term?",
+        "answer": "The cumulative monthly savings never reach the fee during the loan. This also happens if the upfront fee is positive and the quoted payment does not fall."
+      },
+      {
+        "question": "Can I include points in the loan?",
+        "answer": "This comparison assumes equal starting balances and points paid upfront. Financing them changes the balance, the payment and the interest calculation."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Use two rate quotes from the same day",
+        "paragraphs": [
+          "Ask for a price with no points and another for the same principal, term and lock period with discount points. One point costs 1% of the loan. The rate reduction depends on the offer, so enter both quoted rates."
+        ]
+      },
+      {
+        "title": "What one point buys on a $320,000 mortgage",
+        "paragraphs": [
+          "One point costs $3,200. For a 30-year loan, the example rate changes from 6.5% to 6.25%. The monthly principal and interest payment drops from about $2,022.62 to $1,970.30. The simple break-even comes with payment 62."
+        ]
+      },
+      {
+        "title": "What happens if you sell after five years?",
+        "paragraphs": [
+          "Through month 60, payments fall by about $3,139. The balance at sale is also about $876 lower. Together those benefits exceed the upfront cost by about $815. The balance difference explains why the sale comparison turns positive before the simple break-even month."
+        ],
+        "table": {
+          "caption": "Two ways to compare the quotes at month 60",
+          "headers": [
+            "Measure",
+            "Approximate amount"
+          ],
+          "rows": [
+            [
+              "Payment savings less fee",
+              "−$61"
+            ],
+            [
+              "Smaller payoff balance",
+              "$876"
+            ],
+            [
+              "Combined savings",
+              "$815"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Test an earlier refinance date",
+        "paragraphs": [
+          "Try a short holding period and the full term. If the difference in outcomes matters to your choice, check whether you expect to keep that particular mortgage for the longer period. A refinance ends the comparison even if you stay in the home."
+        ],
+        "links": [
+          {
+            "label": "Review refinancing costs",
+            "href": "/refinance-calculator"
+          },
+          {
+            "label": "Compare a temporary buydown",
+            "href": "/mortgage-buydown-calculator"
+          }
+        ]
+      }
+    ],
+    "seoTitle": "Mortgage Points Calculator | Break-Even & Savings",
+    "quickAnswer": "Compare what the points cost today with the interest you would avoid before selling or refinancing. The monthly payment gap tells you how quickly you recover the fee in cash.",
+    "reviewedAt": "2026-12-12"
+  },
+  "mortgage-recast-calculator": {
+    "description": "Calculate your new payment after a lump sum and compare mortgage recasting with keeping the old payment to pay off your loan sooner.",
+    "faqs": [
+      {
+        "question": "Can I recast my mortgage without changing the rate?",
+        "answer": "The model keeps the existing rate and remaining term. Your servicer can confirm whether your loan qualifies and how much principal you must pay."
+      },
+      {
+        "question": "Does the recast fee reduce my balance?",
+        "answer": "The fee is a separate cash expense. Only the lump sum reduces the principal in this calculation."
+      },
+      {
+        "question": "Why is the payment lower than my bank draft?",
+        "answer": "The calculation covers principal and interest. Your draft may include taxes, homeowners insurance, mortgage insurance or other charges."
+      },
+      {
+        "question": "How is a recast different from refinancing?",
+        "answer": "A recast recalculates payments on the existing loan. Refinancing replaces that loan, potentially changing its rate, term and fees."
+      }
+    ],
+    "sections": [
+      {
+        "title": "What changes when a mortgage is recast?",
+        "paragraphs": [
+          "A recast spreads a smaller balance over the scheduled months left on the loan. The example keeps the fixed rate and maturity date. Use the unpaid principal before the lump sum and the number of payments remaining today."
+        ]
+      },
+      {
+        "title": "Recasting after paying $50,000 toward principal",
+        "paragraphs": [
+          "A $300,000 balance at 6% with 300 payments left requires about $1,932.90 per month for principal and interest. Reducing the balance to $250,000 brings the payment to $1,610.75. The difference is about $322.15 each month."
+        ]
+      },
+      {
+        "title": "Compare three ways to make the remaining payments",
+        "paragraphs": [
+          "The first row keeps the current loan. The next two rows apply the lump sum immediately. With the original payment, the example loan ends in 209 months, 91 months earlier than the recast schedule. The final installment covers only what remains."
+        ],
+        "links": [
+          {
+            "label": "Try extra monthly payments",
+            "href": "/mortgage-payoff-calculator"
+          },
+          {
+            "label": "Explore an amortization schedule",
+            "href": "/mortgage-amortization-calculator"
+          }
+        ]
+      },
+      {
+        "title": "Check which payment your servicer uses",
+        "paragraphs": [
+          "Compare the current payment shown here with the principal and interest on your statement. Previous extra payments, a rate adjustment or a recent modification can cause a difference. Ask your servicer for its proposed payment and any fee before relying on the comparison."
+        ]
+      }
+    ],
+    "seoTitle": "Mortgage Recast Calculator | Payment & Interest",
+    "quickAnswer": "After a lump sum, a recast lowers the required payment by spreading the new balance over the original months left. Keeping the old payment instead shows how many months you could take off the loan.",
+    "reviewedAt": "2026-12-12"
+  },
+  "paint-calculator": {
+    "description": "Estimate paint gallons and cost for room walls and ceilings. Adjust for doors, windows, coats, coverage per gallon and extra paint for touch-ups.",
+    "faqs": [
+      {
+        "question": "Can I include the ceiling?",
+        "answer": "Choose Walls and ceiling to add the room length times width for each coat. Use that option when the same paint and coat count apply."
+      },
+      {
+        "question": "Should I enter every coat in the wall area?",
+        "answer": "Enter each opening only once. The number of coats multiplies the net area after the openings come out."
+      },
+      {
+        "question": "Does this estimate include primer?",
+        "answer": "Primer has its own coverage and price. Calculate it separately using the primer label and the surfaces that need priming."
+      },
+      {
+        "question": "How do I estimate paint for a single wall?",
+        "answer": "Multiply its width by height, subtract openings, then multiply by coats and divide by coverage. The room inputs here describe four walls."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Measure all four walls from the room dimensions",
+        "paragraphs": [
+          "Add the room length and width, double the sum and multiply by wall height. For a 16 by 12 foot room with 9 foot walls, the perimeter is 56 feet and the wall area is 504 square feet. Measure the ceiling separately if it needs a different finish."
+        ]
+      },
+      {
+        "title": "Subtract the unpainted parts of the walls",
+        "paragraphs": [
+          "Multiply width by height for each opening. A 3 by 7 foot door takes up 21 square feet. Two 3 by 4 foot windows take up another 24 square feet. Subtracting all three leaves 459 square feet of wall per coat."
+        ],
+        "links": [
+          {
+            "label": "Calculate an opening’s area",
+            "href": "/square-footage-calculator"
+          },
+          {
+            "label": "Compare wallpaper for a feature wall",
+            "href": "/wallpaper-calculator"
+          }
+        ]
+      },
+      {
+        "title": "How much paint do two coats take?",
+        "paragraphs": [
+          "Two coats on 459 square feet require 918 square feet of coverage. Add 10% for touch-ups and divide by the example coverage of 350 square feet per gallon. That gives 2.89 gallons, so buy three gallons. At $42 per gallon, the paint costs $126."
+        ]
+      },
+      {
+        "title": "Check coverage before buying",
+        "paragraphs": [
+          "Use the spread rate printed for your product and surface. A textured wall may take more paint than a smooth wall. If the label gives a range, calculate the quantity at each end and check whether the whole-gallon order changes."
+        ]
+      }
+    ],
+    "seoTitle": "Paint Calculator for Walls and Ceilings",
+    "quickAnswer": "For a rectangular room, multiply the perimeter by the wall height and deduct unpainted openings. Add the ceiling if needed. Multiply by coats and divide by the paint’s stated coverage before rounding your order up to whole gallons.",
+    "reviewedAt": "2026-12-12"
+  },
+  "pool-volume-calculator": {
+    "description": "Find the water volume of a rectangular, round or oval pool in US gallons and liters. Estimate fill time and water cost from your measured flow and rate.",
+    "faqs": [
+      {
+        "question": "What depth should I use for an above-ground pool?",
+        "answer": "Measure from the inside floor to the water surface. If the bottom is level, enter this value for both the shallow and deep ends."
+      },
+      {
+        "question": "Does the oval option work for a pool with straight sides?",
+        "answer": "It assumes a true ellipse. For parallel sides with semicircular ends, add a rectangle for the middle and a circle for the two ends combined."
+      },
+      {
+        "question": "Are the results in US or imperial gallons?",
+        "answer": "The calculator uses US liquid gallons. Each US gallon contains 231 cubic inches, equivalent to about 3.785 liters."
+      },
+      {
+        "question": "Does the water cost include sewer fees?",
+        "answer": "Only the entered price per 1,000 gallons is used. Check your bill for any separate fees or tiered rates that may apply to the refill."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Choose the shape of the water surface",
+        "paragraphs": [
+          "Use inside measurements at the intended water level. For a round pool, measure the diameter through the center. For an oval pool, measure the longest span and the widest span at right angles. The oval option assumes an ellipse."
+        ]
+      },
+      {
+        "title": "How many gallons are in a 16 by 32 foot pool?",
+        "paragraphs": [
+          "The rectangular surface covers 512 square feet. A uniform slope from 3 feet to 7 feet gives an average depth of 5 feet. The resulting 2,560 cubic feet hold about 19,150 US gallons or 72,491 liters."
+        ]
+      },
+      {
+        "title": "Measure flow for a more useful fill time",
+        "paragraphs": [
+          "Time how long your hose takes to fill a container of known size. A 5-gallon bucket filled in 30 seconds indicates 10 gallons per minute. At that steady rate the example pool takes about 31.9 hours to fill. The table also shows smaller fractions of the total volume."
+        ]
+      },
+      {
+        "title": "Estimate a partial refill or an irregular pool",
+        "paragraphs": [
+          "For a pool with vertical walls, multiply its surface area by the missing depth to estimate a top-up. For an irregular outline, split it into simpler shapes and add their volumes. A long flat shallow end and a short deep section need separate estimates."
+        ],
+        "links": [
+          {
+            "label": "Find the area of a section",
+            "href": "/area-calculator"
+          },
+          {
+            "label": "Calculate other tank volumes",
+            "href": "/volume-calculator"
+          }
+        ]
+      }
+    ],
+    "seoTitle": "Pool Volume Calculator | Gallons, Liters & Fill Time",
+    "quickAnswer": "Multiply the pool’s surface area in square feet by its average water depth in feet. Each cubic foot holds about 7.48 US gallons. Use the measured flow of your hose to turn the capacity into filling hours.",
+    "reviewedAt": "2026-12-12"
   },
   "time-duration-calculator": {
     "description": "Calculate elapsed time between clock times or two dates and times. Get hours, minutes and decimal hours, with optional break subtraction for a single-day interval.",
@@ -1582,6 +2247,87 @@
       }
     ],
     "seoTitle": "Mass Calculator: Density, Volume & Unit Conversion"
+  },
+  "wallpaper-calculator": {
+    "description": "Calculate wallpaper rolls and cost by wall size, roll dimensions and pattern repeat. See the cut length, full strips per roll and spare strips.",
+    "faqs": [
+      {
+        "question": "What if the wallpaper has no repeat?",
+        "answer": "Enter zero for the vertical repeat. Each strip then starts immediately after the previous cut."
+      },
+      {
+        "question": "Why can dividing square feet by roll area give too few rolls?",
+        "answer": "A leftover piece with plenty of area can still be too short to hang from ceiling to floor. The strip layout counts only complete drops."
+      },
+      {
+        "question": "Should I subtract windows and doors?",
+        "answer": "Use the wall’s full width for a conservative estimate. Some offcuts may cover short sections, depending on the pattern and where the seams fall."
+      },
+      {
+        "question": "What does the spare strip total include?",
+        "answer": "It includes every full strip left after the wall is covered. It can exceed the number you requested because the order rounds up to whole rolls."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Measure the wall across the hanging direction",
+        "paragraphs": [
+          "Use the full width you want to cover and the tallest height along that wall. Set aside enough paper to trim the top and bottom of each strip. Enter the combined trim in inches. A narrow final gap still needs a full-height strip."
+        ]
+      },
+      {
+        "title": "Count the drops for a 14-foot wall",
+        "paragraphs": [
+          "A 14-foot wall is 168 inches wide. Eight 20.5-inch strips cover 164 inches, so you need a ninth for the final 4 inches. One extra strip brings the order target to ten."
+        ]
+      },
+      {
+        "title": "Allow for a straight pattern match",
+        "paragraphs": [
+          "An 8-foot wall plus 4 inches of trim needs a 100-inch cut. With a 24-inch repeat, the next matching start comes at 120 inches. A 33-foot roll yields three full strips. Three rolls cover the wall exactly, while an extra strip requires a fourth roll."
+        ],
+        "table": {
+          "caption": "Cut positions measured from the start of one roll",
+          "headers": [
+            "Strip",
+            "Starts at",
+            "Ends at"
+          ],
+          "rows": [
+            [
+              "First",
+              "0 in",
+              "100 in"
+            ],
+            [
+              "Second",
+              "120 in",
+              "220 in"
+            ],
+            [
+              "Third",
+              "240 in",
+              "340 in"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Check how the supplier labels a roll",
+        "paragraphs": [
+          "Some products are priced by a single roll but packaged in longer units. Enter the usable length and price of the unit you can actually buy. For an offset, half-drop or mural layout, follow the manufacturer’s panel plan."
+        ],
+        "links": [
+          {
+            "label": "Estimate paint for adjoining walls",
+            "href": "/paint-calculator"
+          }
+        ]
+      }
+    ],
+    "seoTitle": "Wallpaper Calculator | Rolls, Strips & Pattern Repeat",
+    "quickAnswer": "Start by counting the full-height strips the wall needs. A straight pattern match can leave a gap between cuts, so check how many complete strips fit along each roll before placing the order.",
+    "reviewedAt": "2026-12-12"
   },
   "weight-calculator": {
     "description": "Convert mass units or calculate gravitational weight from mass and an entered local acceleration, keeping mass and force distinct.",

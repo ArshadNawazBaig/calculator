@@ -23,6 +23,25 @@
       }
     ]
   },
+  "board-foot-calculator": {
+    "title": "What happens when you double board thickness?",
+    "notation": "T × W × L ÷ 12",
+    "inputHeading": "Thickness",
+    "resultHeading": "Board feet",
+    "rows": [
+      {
+        "input": "1 in",
+        "calculation": "1 × 9 × 8 ÷ 12",
+        "result": "6 bf"
+      },
+      {
+        "input": "2 in",
+        "calculation": "2 × 9 × 8 ÷ 12",
+        "result": "12 bf"
+      }
+    ],
+    "note": "Both boards are 9 inches wide and 8 feet long. The price per board foot and the waste allowance stay out of this volume comparison."
+  },
   "date-calculator": {
     "title": "Does the next month start from the original date?",
     "notation": "+1M +1M",
@@ -89,6 +108,25 @@
       }
     ]
   },
+  "fence-calculator": {
+    "title": "How many end posts does the layout need?",
+    "notation": "Spans + ends",
+    "inputHeading": "Layout",
+    "resultHeading": "Total posts",
+    "rows": [
+      {
+        "input": "Open path",
+        "calculation": "12 + 1 + 1",
+        "result": "14 posts"
+      },
+      {
+        "input": "Closed loop",
+        "calculation": "12 + 1",
+        "result": "13 posts"
+      }
+    ],
+    "note": "Twelve panels and one gate make thirteen spans. In a loop, the last span ends at the starting post."
+  },
   "hours-calculator": {
     "title": "Turn a quarter hour into payroll time",
     "notation": "min / 60",
@@ -106,6 +144,44 @@
         "result": "7.75 h"
       }
     ]
+  },
+  "paint-calculator": {
+    "title": "When does a second coat require another gallon?",
+    "notation": "Area ÷ yield",
+    "inputHeading": "Coats",
+    "resultHeading": "Whole gallons",
+    "rows": [
+      {
+        "input": "One",
+        "calculation": "480 ÷ 350, rounded up",
+        "result": "2 gal"
+      },
+      {
+        "input": "Two",
+        "calculation": "960 ÷ 350, rounded up",
+        "result": "3 gal"
+      }
+    ],
+    "note": "The walls cover 480 square feet. Each gallon covers 350 square feet per coat. This example uses no extra allowance."
+  },
+  "pool-volume-calculator": {
+    "title": "How does flow affect time to fill a pool?",
+    "notation": "V ÷ flow",
+    "inputHeading": "Flow rate",
+    "resultHeading": "Hours for 12,000 gal",
+    "rows": [
+      {
+        "input": "10 gal/min",
+        "calculation": "12,000 ÷ (10 × 60)",
+        "result": "20 hours"
+      },
+      {
+        "input": "20 gal/min",
+        "calculation": "12,000 ÷ (20 × 60)",
+        "result": "10 hours"
+      }
+    ],
+    "note": "A steady flow of 10 US gallons per minute delivers 600 gallons per hour. Doubling the rate halves the fill time."
   },
   "time-duration-calculator": {
     "title": "Give an overnight interval its finish date",
@@ -260,6 +336,25 @@
         "result": "12.1 kg"
       }
     ]
+  },
+  "wallpaper-calculator": {
+    "title": "How can the pattern change a roll’s yield?",
+    "notation": "Strips",
+    "inputHeading": "Pattern repeat",
+    "resultHeading": "Full strips",
+    "rows": [
+      {
+        "input": "36 in",
+        "calculation": "100 + 108 + 108 = 316 in",
+        "result": "3 strips"
+      },
+      {
+        "input": "48 in",
+        "calculation": "100 + 144 = 244 in",
+        "result": "2 strips"
+      }
+    ],
+    "note": "A 360-inch roll must yield 100-inch cuts. With a 36-inch repeat, the next strip starts every 108 inches. With a 48-inch repeat, starts are 144 inches apart."
   },
   "weight-calculator": {
     "title": "Why does a force reading need a gravity setting?",

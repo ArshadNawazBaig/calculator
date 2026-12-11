@@ -1,5 +1,9 @@
 import type {Mode,Values,Field} from './types';
 export function isFieldActive(mode:Mode,field:Field,values:Values):boolean{const key=field.key,a=mode.algorithm;
+ if(a==='pool-volume'){
+  if(key==='diameter')return values.shape==='round';
+  if(key==='length'||key==='width')return values.shape!=='round';
+ }
  if(a==='state-mortgage'||a==='state-property-tax'){
   if(key==='price'&&a==='state-property-tax')return values.taxMethod==='benchmark';
   if(key==='pmiPercent')return Number(values.downPercent)<20;

@@ -124,6 +124,11 @@ export async function ToolPage({slug, loanExample}: {slug: string; loanExample?:
                   'refinance-calculator',
                   'house-affordability-calculator',
                   'down-payment-calculator',
+                  'closing-cost-calculator',
+                  'home-sale-proceeds-calculator',
+                  'mortgage-recast-calculator',
+                  'mortgage-points-calculator',
+                  'mortgage-buydown-calculator',
                 ].includes(t.slug),
               )}
               grouped={false}

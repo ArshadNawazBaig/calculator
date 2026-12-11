@@ -3,6 +3,10 @@
     "heading": "Check the birthday boundary",
     "body": "Compare the day before a birthday with the birthday itself. Completed years change at that boundary; elapsed days keep increasing steadily. This helps explain why nearly identical date ranges can display different whole-year ages."
   },
+  "board-foot-calculator": {
+    "heading": "Match the seller’s measurement convention",
+    "body": "A 1 × 6 board that is 8 feet long measures 4 board feet by nominal dimensions. A finished piece measuring 0.75 × 5.5 inches at the same length contains 2.75 board feet. Ask which set of dimensions the yard uses for pricing."
+  },
   "date-calculator": {
     "heading": "Repeated months can drift",
     "body": "Starting January 31, 2026, adding one month twice gives March 28 under this tool’s month-end rule. Adding two months at once gives March 31. Choose whether a recurring schedule follows the original date or each previous result."
@@ -15,9 +19,21 @@
     "heading": "Annual dates move across weekdays",
     "body": "The same month and day usually moves one weekday forward the next year, or two when the interval includes February 29. Check each year separately when planning anniversaries instead of reusing last year’s weekday."
   },
+  "fence-calculator": {
+    "heading": "Check the shortest panel before placing posts",
+    "body": "A 34-foot run at 8 feet per panel leaves a 2-foot final section. If the product permits trimming, two 5-foot sections can replace the last 8-foot and 2-foot sections. The post count stays the same."
+  },
   "hours-calculator": {
     "heading": "Decimal hours are not minutes",
     "body": "Seven hours and 45 minutes equals 7.75 decimal hours, not 7.45. Use the decimal result when multiplying by an hourly rate; interpreting minute digits as decimals would undercount this shift by 18 minutes."
+  },
+  "paint-calculator": {
+    "heading": "Combine surfaces that use the same paint",
+    "body": "Two rooms that each need 1.2 gallons can share three gallons of the same paint. Rounding them separately would put four gallons on your shopping list. Keep different colors, sheens and primers in separate totals."
+  },
+  "pool-volume-calculator": {
+    "heading": "Check the depth at the waterline",
+    "body": "A pool with 48-inch walls filled to 42 inches has a water depth of 3.5 feet. Using the wall height would overstate its volume. For a flat-bottom pool, enter the same measured depth in both fields."
   },
   "time-duration-calculator": {
     "heading": "Midnight does not identify the date",
@@ -46,6 +62,10 @@
   "mass-calculator": {
     "heading": "Two small changes multiply together",
     "body": "Increasing both assumed density and volume by 10% raises estimated mass by 21%, not 20%. Compare a baseline with your combined scenario when material density and dimensions are both uncertain; their effects multiply rather than simply add."
+  },
+  "wallpaper-calculator": {
+    "heading": "The last strip can fit even when a full repeat cannot",
+    "body": "A 100-inch strip with a 24-inch repeat starts every 120 inches. Three strips begin at 0, 120 and 240 inches. They end at 340 inches, so a 350-inch roll works even though three complete 120-inch intervals would take 360 inches."
   },
   "weight-calculator": {
     "heading": "A scale reading needs context",

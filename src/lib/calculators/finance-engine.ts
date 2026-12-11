@@ -1,4 +1,5 @@
 import {salaryConversionTable} from './salary-conversion';
+import {homeFinanceCalculators} from './home-finance';
 import {runHistoricalFha} from './historical-fha';
 import {runProgramComposition} from './program-composition';
 import {runVehicleTax} from './vehicle-tax';
@@ -30,6 +31,8 @@ const deductions:Record<string,number>={single:16100,marriedJoint:32200,marriedS
 export function federalOrdinaryTax(income:number,filing:string){const bounds=brackets[filing];if(!bounds)throw new Error("Choose a supported filing status.");const rates=[.1,.12,.22,.24,.32,.35,.37];let tax=0,previous=0;for(let i=0;i<bounds.length;i++){const chunk=Math.max(0,Math.min(income,bounds[i])-previous);tax+=chunk*rates[i];previous=bounds[i];}return tax;}
 function npv(flows:number[],r:number){return flows.reduce((total,c,i)=>total+c/(1+r)**i,0);}
 export async function run(op:string,v:Values):Promise<Result>{
+ const homeCalculator = homeFinanceCalculators.get(op);
+ if (homeCalculator) return homeCalculator(v);
  if(op==='vehicle-state-tax')return runVehicleTax(v);
  if(additionalTaxAlgorithms.has(op))return runAdditionalTax(op,v);
  if(op==='annual-tax-pay')return runAnnualPay(v);

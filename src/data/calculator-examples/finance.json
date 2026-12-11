@@ -439,6 +439,25 @@
       }
     ]
   },
+  "closing-cost-calculator": {
+    "title": "How does a larger deposit change cash due?",
+    "notation": "Cash due",
+    "inputHeading": "Deposit",
+    "resultHeading": "Cash to close",
+    "rows": [
+      {
+        "input": "$3,000",
+        "calculation": "$38,000 − $3,000",
+        "result": "$35,000"
+      },
+      {
+        "input": "$6,000",
+        "calculation": "$38,000 − $6,000",
+        "result": "$32,000"
+      }
+    ],
+    "note": "A $30,000 down payment and $8,000 of costs after credits give a total cash contribution of $38,000."
+  },
   "college-cost-calculator": {
     "title": "Price the second year at its own tuition rate",
     "notation": "C × (1 + g)",
@@ -979,6 +998,25 @@
       }
     ]
   },
+  "home-sale-proceeds-calculator": {
+    "title": "How does a buyer credit affect the seller’s check?",
+    "notation": "Sale − costs",
+    "inputHeading": "Buyer credit",
+    "resultHeading": "Net proceeds",
+    "rows": [
+      {
+        "input": "$2,500",
+        "calculation": "$110,000 − $2,500",
+        "result": "$107,500"
+      },
+      {
+        "input": "$7,000",
+        "calculation": "$110,000 − $7,000",
+        "result": "$103,000"
+      }
+    ],
+    "note": "After paying off the mortgage and covering other costs, the seller has $110,000 left before buyer credits."
+  },
   "house-affordability-calculator": {
     "title": "Which monthly housing limit is tighter?",
     "notation": "min(H, D)",
@@ -1333,6 +1371,25 @@
       }
     ]
   },
+  "mortgage-buydown-calculator": {
+    "title": "How much funding does each discounted year need?",
+    "notation": "Gap × 12",
+    "inputHeading": "Buyer pays",
+    "resultHeading": "Annual subsidy",
+    "rows": [
+      {
+        "input": "$1,700",
+        "calculation": "($2,100 − $1,700) × 12",
+        "result": "$4,800"
+      },
+      {
+        "input": "$1,900",
+        "calculation": "($2,100 − $1,900) × 12",
+        "result": "$2,400"
+      }
+    ],
+    "note": "Assume a full monthly principal and interest payment of $2,100. The fund pays the difference each month."
+  },
   "mortgage-calculator": {
     "title": "What if the property tax bill grows?",
     "notation": "P + I + T/12",
@@ -1413,6 +1470,44 @@
         "result": "$570"
       }
     ]
+  },
+  "mortgage-points-calculator": {
+    "title": "When do monthly savings cover a $3,000 point fee?",
+    "notation": "Fee ÷ savings",
+    "inputHeading": "Monthly savings",
+    "resultHeading": "Simple break-even",
+    "rows": [
+      {
+        "input": "$50",
+        "calculation": "$3,000 ÷ $50",
+        "result": "60 months"
+      },
+      {
+        "input": "$75",
+        "calculation": "$3,000 ÷ $75",
+        "result": "40 months"
+      }
+    ],
+    "note": "This comparison counts whole payments and ignores the difference in remaining loan balances."
+  },
+  "mortgage-recast-calculator": {
+    "title": "How much does a lump sum reduce a fixed payment?",
+    "notation": "P × ratio",
+    "inputHeading": "Lump sum",
+    "resultHeading": "New payment",
+    "rows": [
+      {
+        "input": "$24,000",
+        "calculation": "$1,500 × 0.90",
+        "result": "$1,350"
+      },
+      {
+        "input": "$60,000",
+        "calculation": "$1,500 × 0.75",
+        "result": "$1,125"
+      }
+    ],
+    "note": "For an unchanged rate and term, scale the original $1,500 payment by the share left of the $240,000 balance."
   },
   "mutual-fund-calculator": {
     "title": "Trace the later value of an early fund charge",
