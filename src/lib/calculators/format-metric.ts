@@ -8,12 +8,12 @@ function numericToken(value:string,digits:number|undefined,locale:string) {
  const [coefficient,exponent]=new Decimal(value).toExponential(Math.min(digits??2,2)).split('e');
  return `${number(Number(coefficient),digits,locale,false)}E${number(Number(exponent),0,locale,false)}`;
 }
-export function formatMetric(metric:Metric,currency='USD',locale='en-US',translate=(value:string)=>value) {
- if(metric.displayValue)return translate(metric.displayValue);
+export function formatMetric(metric:Metric,currency='USD',locale='en-US') {
+ if(metric.displayValue)return metric.displayValue;
  if(typeof metric.value==='string') {
   // Only engine-owned approximate numeric text opts in. Exact answers and user text stay intact.
   if(metric.numericText)return metric.value.replace(/[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi,value=>(value.startsWith('+')?'+':'')+numericToken(value,metric.digits,locale))+(metric.unit?' '+metric.unit:'');
-  return metric.translateValue?translate(metric.value):metric.value;
+  return metric.value;
  }
  const value=metric.format==='money'?money(metric.value,currency,metric.digits,locale):number(metric.value,metric.digits,locale);
  return `${value}${metric.format==='percent'?'%':''}${metric.unit?' '+metric.unit:''}`;

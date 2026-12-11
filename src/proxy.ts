@@ -1,30 +1,27 @@
 import {NextRequest, NextResponse} from 'next/server';
-import {isPublishedLocale, localizedPath, splitLocale} from '@/lib/i18n/config';
+import {timeRoute} from '@/lib/time/catalog';
+import {stripLanguagePrefix} from '@/lib/legacy-urls';
 
 export function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
-  const requested = splitLocale(path);
-  if (!isPublishedLocale(requested.locale)) {
+  const unprefixed = stripLanguagePrefix(path);
+  const canonical = unprefixed === '/401K-calculator' ? '/401k-calculator'
+    : unprefixed.toLowerCase() === '/percentage-calculator' ? '/percent-calculator'
+    : unprefixed.toLowerCase() === '/terms-and-services' ? '/terms' : unprefixed;
+  if (canonical !== path) {
     const target = request.nextUrl.clone();
-    // Retain the tool/directory path and query. Without a replacement fragment,
-    // browsers retain saved-calculation fragments through the redirect.
-    target.pathname = requested.path.replace(/^\/401K-calculator$/, '/401k-calculator');
-    const response = NextResponse.redirect(target, 307);
-    response.headers.set('Cache-Control', 'no-store');
-    response.headers.set('X-Robots-Tag', 'noindex, follow');
-    return response;
-  }
-  // Config redirects match paths without case sensitivity, which would also
-  // redirect the lowercase canonical URL to itself. Check the case here.
-  if (/^\/(?:(?:es|fr|de|pt|ar|hi|tl)\/)?401K-calculator$/.test(path)) {
-    const target = request.nextUrl.clone();
-    target.pathname = path.replace('/401K-calculator', '/401k-calculator');
+    target.pathname = canonical;
     return NextResponse.redirect(target, 308);
   }
   if (process.env.MAINTENANCE_MODE === 'true' && !path.startsWith('/_next/') && !path.includes('.') && path !== '/api/health') {
     const options = {status: 503, headers: {'Retry-After': '300', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex'}};
-    const maintenancePath = localizedPath('/maintenance', splitLocale(path).locale);
+    const maintenancePath = '/maintenance';
     return path === maintenancePath ? NextResponse.next(options) : NextResponse.rewrite(new URL(maintenancePath, request.url), options);
+  }
+
+  // Reject unknown clocks before the live-clock route starts streaming.
+  if (path.startsWith('/time/') && !timeRoute(path)) {
+    return NextResponse.rewrite(new URL('/404', request.url), {status: 404, headers: {'X-Robots-Tag': 'noindex, follow'}});
   }
 
   const response = NextResponse.next();

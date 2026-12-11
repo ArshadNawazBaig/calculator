@@ -13,7 +13,6 @@ const errors = [], pages = [], internalPaths = new Set();
 const fragmentLinks = new Map(), documentTargets = new Map();
 const browser = await chromium.launch({headless:true});
 const normalizeURL = value => new URL(value).href;
-const alternateSignature = alternates => JSON.stringify(Object.entries(alternates).map(([lang,url])=>[lang,normalizeURL(url)]).sort());
 const fetchPage = (path, freshConnection = false) => new Promise((resolve,reject)=>{
   const url=new URL(path,base), request=url.protocol==='https:'?httpsRequest:httpRequest;
   // Node's fetch can discard Host overrides; the HTTP client preserves the real host-rule check.
@@ -62,14 +61,9 @@ try {
   if(!entries.length) throw Error('Empty sitemap. Build with NEXT_PUBLIC_INDEXABLE=true before auditing production SEO.');
   const urls = new Set(entries.map(entry=>entry.url));
   if(urls.size!==entries.length) errors.push('Duplicate sitemap URLs');
-  const byURL = new Map(entries.map(entry=>[entry.url,entry]));
   for(const entry of entries) {
     if(new URL(entry.url).origin!==canonical.origin) errors.push(`${entry.url}: wrong sitemap origin`);
-    for(const [lang,url] of Object.entries(entry.alternates)) {
-      if(!urls.has(url)) errors.push(`${entry.url}: ${lang} alternate missing from sitemap: ${url}`);
-      const target=byURL.get(url);
-      if(target&&alternateSignature(target.alternates)!==alternateSignature(entry.alternates)) errors.push(`${entry.url}: nonreciprocal ${lang} alternate`);
-    }
+    if(Object.keys(entry.alternates).length) errors.push(`${entry.url}: unexpected language alternates`);
   }
   const robotsResponse=await fetchPage('/robots.txt'), robots=await robotsResponse.text();
   if(robotsResponse.status!==200||!robots.includes(`${canonical.origin}/sitemap.xml`)) errors.push('robots.txt lacks the canonical sitemap');
@@ -101,9 +95,8 @@ try {
         if(!parsed.title.trim()||!parsed.description.trim()) issues.push('missing title or description');
         if(parsed.h1.length!==1||!parsed.h1[0]) issues.push('missing or duplicate H1');
         if(/(?:noindex|\bnone\b)/i.test(parsed.robots+','+(response.headers.get('x-robots-tag')||''))) issues.push('noindex in sitemap');
-        if(!parsed.lang) issues.push('missing document language');
-        if(Object.keys(entry.alternates).length ? entry.alternates[parsed.lang]!==entry.url : parsed.lang!=='en') issues.push('document language does not match its published language');
-        if(alternateSignature(parsed.alternates)!==alternateSignature(entry.alternates)) issues.push('HTML/sitemap hreflang mismatch');
+        if(parsed.lang!=='en') issues.push('Expected an English document');
+        if(Object.keys(parsed.alternates).length) issues.push('Unexpected hreflang links');
         for(const href of parsed.links) {
           const link=new URL(href,entry.url);
           if(link.origin!==canonical.origin) continue;
@@ -140,15 +133,16 @@ try {
       if(!documentTargets.get(link.document).has(link.fragment)) errors.push(`Missing fragment ${href} linked from ${link.from}`);
     } catch(error) {errors.push(`${href}: ${error.message}`);}
   }
-  const localizedSearches=['es','fr','de','pt','ar','hi','tl'].filter(locale=>urls.has(`${canonical.origin}/${locale}`)).map(locale=>`/${locale}/search?q=mortgage`);
   // The real-estate collection is indexable and is already checked through
   // the sitemap above. Search-result pages must remain outside the index.
-  for(const path of ['/search?q=mortgage',...localizedSearches]) {
+  {
+    const path='/search?q=mortgage';
     const response=await fetchPage(path), html=await response.text();
     const noindex=await parser.evaluate(html=>new DOMParser().parseFromString(html,'text/html').querySelector('meta[name="robots"]')?.content.includes('noindex'),html);
     if(response.status!==200||!noindex) errors.push(`${path}: expected 200 and noindex`);
   }
-  for(const path of ['/this-calculator-does-not-exist',...localizedSearches.map(path=>path.split('/search')[0]+'/this-calculator-does-not-exist')]) {
+  {
+    const path='/this-calculator-does-not-exist';
     const response=await fetchPage(path);
     if(response.status!==404) errors.push(`${path}: expected 404, got ${response.status}`);
     await response.body?.cancel();

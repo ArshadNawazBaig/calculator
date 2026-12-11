@@ -1,9 +1,7 @@
-import {isPublishedLocale, publishedLocales} from '../../src/lib/i18n/config';
 import {test,expect} from '@playwright/test';
 
 // Run against `next dev` to exercise React's attribute mismatch diagnostics.
-for(const locale of ['en','ar','hi'] as const)test(`${locale}: extension body attributes do not interrupt hydration`,async({page})=>{
-  test.skip(!isPublishedLocale(locale), 'This translation is not published.');
+test("extension body attributes do not interrupt hydration",async({page})=>{
   const hydrationErrors:string[]=[];
   const pageErrors:string[]=[];
   page.on('console',message=>{
@@ -22,17 +20,17 @@ for(const locale of ['en','ar','hi'] as const)test(`${locale}: extension body at
       observer.observe(document,{childList:true,subtree:true});
     }
   });
-  await page.goto(`${locale==='en'?'':'/'+locale}/calculators`);
+  await page.goto(`/calculators`);
   await expect(page.locator('body')).toHaveAttribute('data-new-gr-c-s-check-loaded','14.1336.0');
   await expect(page.locator('body')).toHaveAttribute('data-gr-ext-installed','');
-  await expect(page.locator('html')).toHaveAttribute('lang',locale);
-  const language=page.locator('header button').filter({has:page.locator('svg.lucide-languages')});
-  await language.click();
+  await expect(page.locator('html')).toHaveAttribute('lang','en');
+  const preferences=page.getByRole('button',{name:'Country and currency'});
+  await preferences.click();
   const dialog=page.getByRole('dialog');
-  await expect(dialog.getByRole('link')).toHaveCount(publishedLocales.length);
-  await expect(dialog.locator('a[aria-current="true"]')).toHaveAttribute('lang',locale);
+  await expect(dialog.locator('#preferred-country')).toBeVisible();
+  await expect(dialog.locator('#preferred-currency')).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(language).toBeFocused();
+  await expect(preferences).toBeFocused();
   expect(hydrationErrors).toEqual([]);
   expect(pageErrors).toEqual([]);
 });

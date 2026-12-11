@@ -14,6 +14,5 @@ export function salaryConversionTable(annual: number, hoursPerWeek: number, days
       ['Quarterly', annual / 4],
       ['Annual', annual],
     ],
-    translateColumns: [0],
   };
 }

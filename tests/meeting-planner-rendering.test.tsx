@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {MeetingPlanner} from '@/components/time/meeting-planner';
-import {LanguageProvider} from '@/components/i18n/provider';
+
 import {ClockComparison} from '@/components/time/clock-comparison';
 import {compareMeeting, type MeetingComparison} from '@/lib/time/meeting';
 
@@ -18,9 +18,9 @@ describe('meeting planner display and hydration', () => {
     const initial = comparison('23:30');
     const descriptor = Object.getOwnPropertyDescriptor(Intl.DateTimeFormat.prototype, 'format')!;
     Object.defineProperty(Intl.DateTimeFormat.prototype, 'format', {...descriptor, get() {
-      const format = descriptor.get!.call(this);
-      return (date?: number | Date) => `browser:${format(date)}`;
-    }});
+        const format = descriptor.get!.call(this);
+        return (date?: number | Date) => `browser:${format(date)}`;
+      }});
     try {
       const html = resultTable(render(initial));
       expect(html).toContain(initial.sourceTime);
@@ -40,13 +40,12 @@ describe('meeting planner display and hydration', () => {
     expect(render(comparison(time, source, destination))).toContain(expected);
   });
 
-  it('serializes the requested locale in both initial and newly calculated comparisons', () => {
+  it('uses the same English date format in both initial and newly calculated comparisons', () => {
     const date = '2026-11-09', epoch = Date.parse(`${date}T07:00:00Z`);
-    const updated = compareMeeting(date, '12:00', 'Asia/Karachi', 'America/New_York', undefined, 'fr-FR');
+    const updated = compareMeeting(date, '12:00', 'Asia/Karachi', 'America/New_York', undefined, 'en-US');
     if (updated.repeated) throw Error('The test fixture must be unambiguous.');
-    expect(updated.sourceTime).toContain('nov.');
-    expect(updated.sourceTime).not.toContain('Nov');
-    const html = renderToStaticMarkup(<LanguageProvider locale="fr" messages={{}}><ClockComparison zoneId="Asia/Karachi" at={epoch} locale="fr"/></LanguageProvider>);
+    expect(updated.sourceTime).toContain('Nov');
+    const html = renderToStaticMarkup(<ClockComparison zoneId="Asia/Karachi" at={epoch}/>);
     expect(resultTable(html)).toContain(updated.sourceTime);
     expect(resultTable(html)).toContain(updated.destinationTime);
   });

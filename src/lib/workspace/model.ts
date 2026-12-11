@@ -1,5 +1,5 @@
 import type {Field, Metric, Mode, Values} from '@/lib/calculators/types';
-import {currencyLabel, isCurrency} from '@/lib/i18n/preferences';
+import {currencyLabel, isCurrency} from '@/lib/preferences';
 import {movedStudentMode} from '@/lib/student-tools';
 
 export const workspaceKey = 'finflo-workspace-v1';
@@ -19,9 +19,12 @@ export type Workspace = {version: 1; favorites: string[]; calculations: SavedCal
 export const emptyWorkspace: Workspace = {version: 1, favorites: [], calculations: []};
 
 /** Keep multi-row and multi-select inputs readable without exposing their JSON representation. */
-export function summarizeInput(field: Field, value: string, t: (text: string) => string, currency?: string) {
-  const translate = (label: string) => currency ? currencyLabel(label, currency, t) : t(label);
-  const option = (value: string) => {const label = field.options?.find(item => item.value === value)?.label ?? value;return field.translateOptions === false ? label : translate(label);};
+export function summarizeInput(field: Field, value: string, currency?: string) {
+  const displayLabel = (label: string) => currency ? currencyLabel(label, currency) : label;
+  const option = (value: string) => {
+    const match = field.options?.find(item => item.value === value);
+    return match ? displayLabel(match.label) : value;
+  };
   if (field.type === 'select') return option(value);
   if (field.type === 'multiselect') return value.split(',').filter(Boolean).map(option).join(', ');
   if (field.type === 'rows' && field.rowColumns) {
@@ -30,8 +33,8 @@ export function summarizeInput(field: Field, value: string, t: (text: string) =>
       if (Array.isArray(rows) && rows.every(object)) return rows.map((row, index) => `${index + 1}. ${field.rowColumns!.map(column => {
         const raw = row[column.key] ?? column.default ?? '';
         const cell = typeof raw === 'boolean' ? raw ? 'yes' : 'no' : String(raw);
-        const display = column.type === 'select' ? translate(column.options?.find(item => item.value === cell)?.label ?? cell) : cell;
-        return `${translate(column.label)}: ${display}`;
+        const display = column.type === 'select' ? displayLabel(column.options?.find(item => item.value === cell)?.label ?? cell) : cell;
+        return `${displayLabel(column.label)}: ${display}`;
       }).join('; ')}`).join('\n');
     } catch { /* Only successful calculations can be saved; keep optional empty values intact. */ }
   }
@@ -49,7 +52,6 @@ function isMetric(value: unknown): value is Metric {
     && (value.format === undefined || ['number', 'money', 'percent'].includes(String(value.format)))
     && optionalText(value.unit) && optionalText(value.displayValue)
     && (value.digits === undefined || finite(value.digits) && Number.isInteger(value.digits) && value.digits >= 0 && value.digits <= 100)
-    && (value.translateValue === undefined || typeof value.translateValue === 'boolean')
     && (value.numericText === undefined || typeof value.numericText === 'boolean');
 }
 

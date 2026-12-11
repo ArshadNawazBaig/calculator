@@ -1,7 +1,6 @@
 import type {ReactNode} from 'react';
-import Link from '@/components/i18n/link';
+import Link from '@/components/document-link';
 import {BookOpen, SlidersHorizontal, UserRoundCheck, ChevronRight, type LucideIcon} from 'lucide-react';
-import type {Dictionary} from '@/lib/i18n/config';
 import {HomeSectionImage} from './home-section-image';
 import styles from './confidence-section.module.css';
 
@@ -12,7 +11,6 @@ type ConfidenceSectionProps = {
   description: string;
   linkLabel: string;
   benefits: Benefit[];
-  messages?: Dictionary;
 };
 
 const benefits: Benefit[] = [
@@ -21,8 +19,7 @@ const benefits: Benefit[] = [
   {icon: UserRoundCheck, title: 'Get straight to the useful part.', text: 'Open a calculator and start. There’s no account to create or subscription to unlock.'},
 ];
 
-/** English and translated copy share the same image-led section layout. */
-export function ConfidenceSection({eyebrow, title, description, linkLabel, benefits, messages = {}}: ConfidenceSectionProps) {
+export function ConfidenceSection({eyebrow, title, description, linkLabel, benefits}: ConfidenceSectionProps) {
   return <section className={styles.section} aria-labelledby="confidence-title">
     <div className="container">
       <header className={styles.intro}>
@@ -30,7 +27,7 @@ export function ConfidenceSection({eyebrow, title, description, linkLabel, benef
         <Link className={styles.editorialLink} href="/editorial-policy">{linkLabel}<ChevronRight size={16} aria-hidden="true"/></Link>
       </header>
       <div className={styles.panel}>
-        <div className={styles.media}><HomeSectionImage image="confidence" messages={messages} className={styles.image} sizes="(max-width: 600px) calc(100vw - 36px), (max-width: 1100px) calc(100vw - 40px), (max-width: 1344px) calc((100vw - 96px) * .4), 500px"/></div>
+        <div className={styles.media}><HomeSectionImage image="confidence" className={styles.image} sizes="(max-width: 600px) calc(100vw - 36px), (max-width: 1100px) calc(100vw - 40px), (max-width: 1344px) calc((100vw - 96px) * .4), 500px"/></div>
         <ul className={styles.benefits}>{benefits.map(({icon: BenefitIcon, title: benefitTitle, text}) => <li className={styles.benefit} key={benefitTitle}>
           <span className={styles.icon}><BenefitIcon size={21} aria-hidden="true"/></span><div><h3>{benefitTitle}</h3><p>{text}</p></div>
         </li>)}</ul>

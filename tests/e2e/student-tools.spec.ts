@@ -1,4 +1,3 @@
-import {isPublishedLocale, splitLocale} from '../../src/lib/i18n/config';
 import {expect, test} from '@playwright/test';
 import {studentTools} from '../../src/lib/student-tools';
 
@@ -16,14 +15,14 @@ for (const tool of studentTools) test(`${tool.title} has a distinct page, server
   for (const other of studentTools) await expect(links.getByRole('link', {name: new RegExp(other.title)})).toHaveAttribute('href', `/${other.slug}`);
 });
 
-test('old mode links open the new page and preserve the selected language', async ({page}) => {
+test('old mode links open the new page', async ({page}) => {
   for (const [from, to, input] of [
     ['/grade-calculator#mode-final', '/final-exam-grade-calculator#mode-final', '#final-current'],
     ['/grade-calculator#mode-letter-final', '/final-exam-grade-calculator#mode-letter-final', '#letter-final-current'],
     ['/gpa-calculator#mode-target', '/gpa-goal-calculator#mode-target', '#target-current'],
-    ['/es/gpa-calculator#mode-target', '/es/gpa-goal-calculator#mode-target', '#target-current'],
+    ['/es/gpa-calculator#mode-target', '/gpa-goal-calculator#mode-target', '#target-current'],
   ]) {
-    if (!isPublishedLocale(splitLocale(from).locale)) continue;
+
     await page.goto(from);
     await expect(page).toHaveURL(new RegExp(to + '$'));
     await expect(page.locator(input)).toBeVisible();
@@ -33,12 +32,12 @@ test('old mode links open the new page and preserve the selected language', asyn
 test('saved GPA plans survive moving from the GPA page to the GPA goal page', async ({page}) => {
   await page.addInitScript(() => {
     localStorage.setItem('finflo-workspace-v1', JSON.stringify({version: 1, favorites: [], calculations: [{
-      id: 'old-gpa-plan', name: 'My plan', slug: 'gpa-calculator', title: 'GPA Calculator', modeId: 'target',
-      modeTitle: 'Target GPA planner', algorithm: 'gpa-target',
-      values: {current: '3.2', credits: '60', target: '3.5', future: '60', maximum: '4', scenarios: '[]'},
-      inputs: [], labels: {}, metrics: [{label: 'Required future GPA', value: 3.8}],
-      currency: 'USD', currencyLabels: false, expressionAnswer: null, createdAt: '2026-10-15T00:00:00Z',
-    }]}));
+        id: 'old-gpa-plan', name: 'My plan', slug: 'gpa-calculator', title: 'GPA Calculator', modeId: 'target',
+        modeTitle: 'Target GPA planner', algorithm: 'gpa-target',
+        values: {current: '3.2', credits: '60', target: '3.5', future: '60', maximum: '4', scenarios: '[]'},
+        inputs: [], labels: {}, metrics: [{label: 'Required future GPA', value: 3.8}],
+        currency: 'USD', currencyLabels: false, expressionAnswer: null, createdAt: '2026-10-15T00:00:00Z',
+      }]}));
   });
   await page.goto('/gpa-calculator#saved=old-gpa-plan');
   await expect(page).toHaveURL(/\/gpa-goal-calculator#saved=old-gpa-plan$/);

@@ -5,7 +5,6 @@ import linkCentre from '@/assets/publishers/linkcentre.webp';
 import noonLaunch from '@/assets/publishers/noonlaunch.webp';
 import showMySites from '@/assets/publishers/showmysites.webp';
 import tinyShelf from '@/assets/publishers/tinyshelf.svg';
-import {translator, type Dictionary} from '@/lib/i18n/config';
 import {PublisherCarousel} from './publisher-carousel';
 import styles from './publisher-listings.module.css';
 
@@ -19,13 +18,12 @@ const listings = [
   {name: 'TinyShelf', logo: tinyShelf, href: 'https://www.tinyshelf.co/tools/finflo-invoice-generator'},
 ];
 
-export function PublisherListings({messages = {}}: {messages?: Dictionary}) {
-  const t = translator(messages);
+export function PublisherListings() {
   return (
     <section className={styles.section} data-theme-surface="dark" aria-labelledby="publisher-listings-title">
       <div className={styles.header}>
-        <h2 className={styles.heading} id="publisher-listings-title">{t('Finflo is listed on')}</h2>
-        <p className={styles.description}>{t('Select a logo to see the listing for Finflo or one of our tools.')}</p>
+        <h2 className={styles.heading} id="publisher-listings-title">Finflo is listed on</h2>
+        <p className={styles.description}>Select a logo to see the listing for Finflo or one of our tools.</p>
       </div>
       <PublisherCarousel listings={listings}/>
     </section>

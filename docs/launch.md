@@ -4,11 +4,11 @@ Finflo has server-rendered descriptions, methods, assumptions, worked examples, 
 
 ## Current release and indexing readiness
 
-The source enables English, Spanish, French, German, Portuguese, Arabic, Hindi and Filipino through `publishedLocales` in `src/lib/i18n/config.ts`. Every translated public content page has its own canonical URL, reciprocal language alternatives and a sitemap entry when production indexing is enabled. Search, workspace, status and unavailable pages remain outside the sitemap. Switching language preserves queries, fragments and local storage.
+Public pages have one English canonical URL. Search, workspace, status and unavailable pages stay outside the sitemap. Legacy language prefixes redirect to the matching English path.
 
-The [October 22 release record](adsense-release-2026-10-22.md) describes the historical English-only release and its 721 English sitemap URLs. It does not establish deployment or validation of the current multilingual source. Run translation, browser, build and indexing checks against the new source before deployment, and verify the served languages afterward.
+The [October 22 release record](https://github.com/ArshadNawazBaig/calculator/blob/0d1794483254d3b642a62b1cfdc5f4b52cfe46f2/docs/adsense-release-2026-10-22.md) documents the historical release and its 721 sitemap URLs. Verify the current build and its served URLs before recording a new release.
 
-Historical 249-, 377-, 1,458-, 1,944- and 1,956-URL reports document earlier site versions. The prior SEO and desktop export release through commit `400f8f0` and the [October 11 growth and quality report](growth-quality-2026-10-11.md) also retain their own validation scope. Use the newest dated full crawl and release evidence rather than treating an older count as the current inventory. No public crawl establishes how many pages Google or Bing indexed.
+Historical 249-, 377-, 1,458-, 1,944- and 1,956-URL reports document earlier site versions. The prior SEO and desktop export release through commit `400f8f0` and the [October 11 growth and quality report](https://github.com/ArshadNawazBaig/calculator/blob/0d1794483254d3b642a62b1cfdc5f4b52cfe46f2/docs/growth-quality-2026-10-11.md) also retain their own validation scope. Use the newest dated full crawl and release evidence rather than treating an older count as the current inventory. No public crawl establishes how many pages Google or Bing indexed.
 
 The apex custom domain and www redirect are connected to Railway with HTTPS. The temporary Railway hostname remains noindex. Search, status and unavailable paths are excluded from the sitemap; the removed WeightWatchers English destination returns 404. The old placeholder and unresolved named-method promotion were removed before the current release.
 
@@ -17,7 +17,7 @@ Search Console and Bing ownership, sitemap submission, impressions, clicks and C
 ## Release and operating checks
 
 - Build with `NEXT_PUBLIC_SITE_URL=https://finflo.org` and `NEXT_PUBLIC_INDEXABLE=true` for public production. Dedicated previews remain noindex. Confirm actual-host metadata, redirects, sitemap and missing-page behavior.
-- Run the relevant numerical, translation, browser and crawl checks; review [verification](verification.md) and the [current release record](adsense-release-2026-10-22.md). `npm run i18n:check` enforces every enabled language; all eight languages are currently enabled. Keep new and changed content translated before regenerating manifests or deploying. Local lab performance does not establish field Core Web Vitals.
+- Run the numerical, browser and crawl checks, including the English sitemap and redirects. Follow the [verification guide](verification.md).
 - Keep removed/unimplemented methods unavailable. Historical gap and licensing audits remain evidence of limits, not a request to recreate placeholders.
 - Public operator identity is supplied as Erush, United States, with the authorized contact email. Railway hosting is disclosed. Exact account log settings, plan terms and any additional legal business details require account evidence; none are guessed.
 - Follow [maintenance responsibilities](maintenance.md), including the configured weekly source audit and policy-year triggers. Review blocked source responses manually.
@@ -41,7 +41,7 @@ Review time-dependent datasets before their effective year changes and whenever 
 
 ## Advertising
 
-Ad serving is disabled. The release source includes the Google AdSense ownership metadata and the authorized seller entry in `public/ads.txt`. Confirm the Google configuration on the deployed build before requesting another review. The [AdSense remediation notes](adsense-content-review.md) and [October 22 release record](adsense-release-2026-10-22.md) distinguish content changes, checks and remaining account actions. Approval remains Google's decision.
+Ad serving is disabled. The release source includes the Google AdSense ownership metadata and the authorized seller entry in `public/ads.txt`. Confirm the Google configuration on the deployed build before requesting another review. The [AdSense remediation notes](https://github.com/ArshadNawazBaig/calculator/blob/0d1794483254d3b642a62b1cfdc5f4b52cfe46f2/docs/adsense-content-review.md) and [October 22 release record](https://github.com/ArshadNawazBaig/calculator/blob/0d1794483254d3b642a62b1cfdc5f4b52cfe46f2/docs/adsense-release-2026-10-22.md) distinguish content changes, checks and remaining account actions. Approval remains Google's decision.
 
 Before activating Google publisher ads, use the actual publisher configuration and appropriate consent controls. Google publisher ads for EEA/UK/Swiss traffic require its current certified-CMP/TCF arrangements. [Google's requirement](https://support.google.com/adsense/answer/13554020?hl=en). Test actual network behavior, withdrawal and reserved layout space. Never send calculator inputs or results in ad/analytics payloads.
 

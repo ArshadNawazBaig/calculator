@@ -1,4 +1,3 @@
-import {isPublishedLocale} from '../../src/lib/i18n/config';
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {readFile} from 'node:fs/promises';
@@ -76,17 +75,16 @@ test('negative and zero growth remain truthful and currency-aware',async({page})
   await expect(page.locator('.form-error')).toHaveCount(0);
 });
 
-test('mobile Arabic charts and full tables are accessible without page overflow',async({page})=>{
-  test.skip(!isPublishedLocale('ar'), 'This translation is not published.');
+test('mobile charts and full tables are accessible without page overflow',async({page})=>{
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
-  await page.setViewportSize({width:360,height:800});await page.goto('/ar/loan-calculator');
+  await page.setViewportSize({width:360,height:800});await page.goto('/loan-calculator');
   await page.locator('#loan-principal').fill('1200');await page.locator('#loan-years').fill('1');
-  await page.getByRole('button',{name:'احسب',exact:true}).click();
+  await page.getByRole('button',{name:'Calculate',exact:true}).click();
   await expect(page.locator('#calculation-table tbody tr')).toHaveCount(12);
-  await expect(page.locator('[data-chart="timeline"]')).toContainText('رصيد القرض بمرور الوقت');
+  await expect(page.locator('[data-chart="timeline"]')).toContainText('Loan balance over time');
   await expect.poll(()=>page.locator('[data-chart="timeline"] svg').evaluate(el=>Math.abs(el.getBoundingClientRect().width-(el as SVGSVGElement).viewBox.baseVal.width))).toBeLessThan(1);
   const slider=page.getByRole('slider');await slider.focus();await page.keyboard.press('Home');
-  await expect(slider).toHaveAttribute('aria-valuetext',/١/);
+  await expect(slider).toHaveAttribute('aria-valuetext',/1/);
   const scroll=page.locator('#calculation-table .table-scroll');
   expect(await scroll.evaluate(el=>el.scrollHeight<=el.clientHeight+1)).toBe(true);
   expect(await scroll.evaluate(el=>el.scrollWidth>el.clientWidth)).toBe(true);

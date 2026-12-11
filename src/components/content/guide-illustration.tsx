@@ -1,10 +1,9 @@
 import {mortgageIllustration, growthIllustration, bmiIllustration} from '@/lib/guide-illustrations';
-import {translator, languages, type Dictionary, type Locale} from '@/lib/i18n/config';
-import copy from '@/data/locales/guide-visuals.json';
+import copy from '@/data/guide-visuals.json';
 import styles from './explanation.module.css';
 
-export function GuideIllustration({slug, locale = 'en', messages = {}}: {slug: string; locale?: Locale; messages?: Dictionary}) {
-  const t = translator(messages), text = copy[locale], tag = languages[locale].tag;
+export function GuideIllustration({slug}: {slug: string}) {
+  const text = copy, tag = 'en-US';
   const number = (value:number) => new Intl.NumberFormat(tag,{maximumFractionDigits:2}).format(value);
   const money = (value:number) => new Intl.NumberFormat(tag,{style:'currency',currency:'USD'}).format(value);
   const mortgage = slug === 'understanding-mortgage-payments', growth = slug === 'compound-interest-and-contributions';
@@ -20,7 +19,7 @@ export function GuideIllustration({slug, locale = 'en', messages = {}}: {slug: s
   return <section className={styles.panel} data-guide-illustration>
     <h2>{title}</h2><p>{note}</p>
     <div className={styles.scroll} role="region" aria-label={title} tabIndex={0}><table className={styles.table}>
-      <thead><tr>{headers.map(header => <th scope="col" key={header}>{t(header)}</th>)}</tr></thead>
+      <thead><tr>{headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead>
       <tbody>{rows.map((row,index) => <tr key={index}>{row.map((value,column) => column === 0 ? <th scope="row" key={column} dir="auto">{value}</th> : <td key={column} dir="auto">{value}{column === 2 && (mortgage || growth) && <span className={styles.track} aria-hidden="true"><span className={styles.fill} style={{width:`${mortgage ? mortgageData.rows[index].interest / mortgageData.payment * 100 : (growthData[index].balance - 10000) / growthData[index].balance * 100}%`}}/></span>}</td>)}</tr>)}</tbody>
     </table></div>
   </section>;

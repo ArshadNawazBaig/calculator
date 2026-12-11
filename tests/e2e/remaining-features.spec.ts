@@ -1,7 +1,5 @@
-import {isPublishedLocale} from '../../src/lib/i18n/config';
 import {test, expect, type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import {readFileSync} from 'node:fs';
 const choose = async (page: Page, title: string) => {
   await page.locator('#calculation-mode').getByRole('button', {name: title, exact: true}).click();
 };
@@ -111,23 +109,4 @@ test('new forms fit mobile and the map controls are accessible', async ({page}) 
   await page.goto('/golf-handicap-calculator');
   await choose(page, 'Mixed rounds with verified differentials');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-});
-
-for (const locale of ['es', 'fr', 'de', 'pt', 'ar'] as const) test(`${locale}: new mode labels and map errors are translated`, async ({page}) => {
-  test.skip(!isPublishedLocale(locale), 'This translation is not published.');
-  const content: Record<string, string> = JSON.parse(readFileSync(`src/data/locales/content/${locale}.json`, 'utf8'));
-  const ui: Record<string, string> = JSON.parse(readFileSync(`src/data/locales/${locale}.json`, 'utf8'));
-  const t = (key: string) => ui[key] || content[key];
-  await page.goto(`/${locale}/bra-size-calculator`);
-  await choose(page, t('International bra label conversion'));
-  await page.locator('.calculator-form button[type=submit]').click();
-  await expect(page.locator('.primary-metric dd')).toHaveText('34DDD');
-  await page.locator('#regional-labels-band').fill('28');
-  await page.locator('.calculator-form button[type=submit]').click();
-  await expect(page.locator('.form-error[role=alert]')).toHaveText(t('This band or cup is outside the selected Wacoal convention. Use the linked size guide to check the label.'));
-  await page.route('**/api/road-route', route => route.fulfill({status: 503, json: {error: 'The map service is temporarily unavailable. Try again later.'}}));
-  await page.goto(`/${locale}/mileage-calculator`);
-  await page.locator('#road-place-1').fill('London');
-  await page.locator('#road-place-1').locator('..').getByRole('button').click();
-  await expect(page.locator('.form-error[role=alert]')).toHaveText(t('The map service is temporarily unavailable. Try again later.'));
 });

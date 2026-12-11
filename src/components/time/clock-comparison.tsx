@@ -1,15 +1,14 @@
 import Link from '@/components/document-link';
 import {offsetLabel, offsetMinutes, supportsZone, timeFormatter} from '@/lib/time/engine';
 import {zoneById, zoneHref} from '@/lib/time/catalog';
-import {languages, localizedPath, type Locale} from '@/lib/i18n/config';
-import copy from '@/data/locales/explanations.json';
+import copy from '@/data/explanations.json';
 import styles from '@/components/content/explanation.module.css';
 import {MeetingPlanner} from './meeting-planner';
 import {localDateTime} from '@/lib/time/wall-time';
 import {compareMeeting} from '@/lib/time/meeting';
 
-export function ClockComparison({zoneId, at, locale = 'en'}: {zoneId: string; at: number; locale?: Locale}) {
-  const text = copy[locale], tag = languages[locale].tag;
+export function ClockComparison({zoneId, at}: {zoneId: string; at: number}) {
+  const text = copy, tag = 'en-US';
   const ids = [...new Set([zoneId, 'UTC', 'America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Tokyo'])].filter(supportsZone);
   const year = new Date(at).getUTCFullYear();
   const samples = [0,3,6,9].map(month => Date.UTC(year, month, 15, 12));
@@ -26,9 +25,9 @@ export function ClockComparison({zoneId, at, locale = 'en'}: {zoneId: string; at
       <p className={styles.snapshot}><time dateTime={new Date(at).toISOString()}>{format(at, 'UTC')} UTC</time></p>
       <div className={styles.scroll} role="region" aria-label={text.clockTitle} tabIndex={0}><table className={styles.table}>
         <thead><tr><th scope="col">{text.place}</th><th scope="col">{text.localTime}</th><th scope="col">{text.offset}</th></tr></thead>
-        <tbody>{ids.map(id => {const zone = zoneById.get(id); return <tr key={id}><th scope="row">{zone && id !== zoneId ? <Link href={localizedPath(zoneHref(zone), locale)}>{zone.place}</Link> : zone?.place || id}<br/><small dir="ltr">{id}</small></th><td><time dateTime={new Date(at).toISOString()}>{format(at,id)}</time></td><td dir="ltr">{offsetLabel(offsetMinutes(at,id))}</td></tr>;})}</tbody>
+        <tbody>{ids.map(id => {const zone = zoneById.get(id); return <tr key={id}><th scope="row">{zone && id !== zoneId ? <Link href={zoneHref(zone)}>{zone.place}</Link> : zone?.place || id}<br/><small dir="ltr">{id}</small></th><td><time dateTime={new Date(at).toISOString()}>{format(at,id)}</time></td><td dir="ltr">{offsetLabel(offsetMinutes(at,id))}</td></tr>;})}</tbody>
       </table></div>
-      <Link className="text-link" href={localizedPath('/time-zone-calculator', locale)}>{text.clockLink}</Link>
+      <Link className="text-link" href="/time-zone-calculator">{text.clockLink}</Link>
     </section>
     {initialMeeting&&!initialMeeting.repeated&&<MeetingPlanner source={zoneId} date={meetingDate} initial={initialMeeting}/>}
     <section className={styles.panel}>

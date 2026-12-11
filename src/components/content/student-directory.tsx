@@ -4,20 +4,18 @@ import {CategoryNavigation} from './category-navigation';
 import {StudentTools} from './student-tools';
 import {JsonLd} from './json-ld';
 import {studentDirectory, studentTools, studentToolHref} from '@/lib/student-tools';
-import {localizedPath, translator, type Dictionary, type Locale} from '@/lib/i18n/config';
 import {breadcrumbData} from '@/lib/structured-data';
 import {site} from '@/lib/site';
 
-export function StudentDirectory({locale = 'en', messages = {}}: {locale?: Locale; messages?: Dictionary}) {
-  const t = translator(messages);
+export function StudentDirectory() {
   return <>
-    <PageHero eyebrow={t('The calculator library')} title={t(studentDirectory.title)} description={t(studentDirectory.description)} breadcrumbs={[{label: t('All calculators'), href: '/calculators'}, {label: t('Student tools')}]}/>
+    <PageHero eyebrow="The calculator library" title={studentDirectory.title} description={studentDirectory.description} breadcrumbs={[{label: 'All calculators', href: '/calculators'}, {label: 'Student tools'}]}/>
     <div className="container directory-page page-content">
-      <CategoryNavigation currentPath={studentDirectory.path} locale={locale} messages={messages}/>
-      <StudentTools locale={locale} messages={messages}/>
-      <ToolChooser slugs={studentTools.map(tool => tool.slug)} locale={locale} messages={messages}/>
+      <CategoryNavigation currentPath={studentDirectory.path}/>
+      <StudentTools/>
+      <ToolChooser slugs={studentTools.map(tool => tool.slug)}/>
     </div>
-    <JsonLd data={{'@context': 'https://schema.org', '@type': 'CollectionPage', name: t(studentDirectory.title), description: t(studentDirectory.description), url: site.url + localizedPath(studentDirectory.path, locale), inLanguage: locale, mainEntity: {'@type': 'ItemList', itemListElement: studentTools.map((tool, index) => ({'@type': 'ListItem', position: index + 1, name: t(tool.title), url: site.url + localizedPath(studentToolHref(tool), locale)}))}}}/>
-    <JsonLd data={breadcrumbData([{name: t('Home'), path: '/'}, {name: t('All calculators'), path: '/calculators'}, {name: t(studentDirectory.title), path: studentDirectory.path}], locale)}/>
+    <JsonLd data={{'@context': 'https://schema.org', '@type': 'CollectionPage', name: studentDirectory.title, description: studentDirectory.description, url: site.url + studentDirectory.path, inLanguage: 'en', mainEntity: {'@type': 'ItemList', itemListElement: studentTools.map((tool, index) => ({'@type': 'ListItem', position: index + 1, name: tool.title, url: site.url + studentToolHref(tool)}))}}}/>
+    <JsonLd data={breadcrumbData([{name: 'Home', path: '/'}, {name: 'All calculators', path: '/calculators'}, {name: studentDirectory.title, path: studentDirectory.path}])}/>
   </>;
 }

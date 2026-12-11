@@ -3,8 +3,6 @@ import {ratioGuides, ratioGuideCalculators} from './guides/ratio-guide';
 import {payAndBorrowingGuides, payAndBorrowingGuideCalculators} from './guides/pay-and-borrowing-guides';
 import {elapsedTimeGuides, elapsedTimeGuideCalculators} from './guides/elapsed-time-guide';
 
-// These guides are published in English. Add a locale only when its complete
-// article and tables are translated; the guide listings filter by availability.
 export const practicalGuideCalculators: Record<string, string[]> = {
   ...ratioGuideCalculators,
   ...payAndBorrowingGuideCalculators,

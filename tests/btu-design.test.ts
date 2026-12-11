@@ -100,7 +100,7 @@ describe('US design form behavior', () => {
     const field = displayField(mode, mode.fields.find(f => f.key === 'county')!, next);
     expect(field.options!.length).toBe(climate.regions.Alaska.length);
     expect(field.options!.every(o => o.value.startsWith('Alaska|'))).toBe(true);
-    expect(field.translateOptions).toBe(false);
+    expect(field.options!.map(option => option.label)).toEqual(climate.regions.Alaska.map(row => row[0]));
   });
   it('preserves custom ceiling areas but updates a full-footprint area with dimensions', () => {
     expect(updateInputs(mode, base, 'length', '30').ceilingArea).toBe('450');

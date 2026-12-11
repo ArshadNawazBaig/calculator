@@ -1,5 +1,4 @@
 "use client";
-import {useI18n} from "@/components/i18n/provider";
 import {Search as SearchIcon,X} from "lucide-react";
 import {useCallback,useEffect,useId,useMemo,useRef,useState,type KeyboardEvent,type ReactNode} from "react";
 import {Button} from "@/components/ui/button";
@@ -10,8 +9,6 @@ import styles from "./search.module.css";
 
 type SearchProps={compact?:boolean;initialQuery?:string;iconOnly?:boolean;keyboardShortcut?:boolean;category?:ToolCategoryId;placeholder?:string;autoFocus?:boolean;onNavigate?:()=>void;suggestionLayout?:'popover'|'inline';emptyContent?:ReactNode};
 export function Search({compact=false,initialQuery="",iconOnly=false,keyboardShortcut=false,category,placeholder="What would you like to calculate?",autoFocus=false,onNavigate,suggestionLayout='popover',emptyContent}:SearchProps) {
- const {t,messages,href}=useI18n();
-
   const [query,setQuery]=useState(initialQuery);
   const [open,setOpen]=useState(false);
   const [activeIndex,setActiveIndex]=useState(-1);
@@ -32,9 +29,9 @@ export function Search({compact=false,initialQuery="",iconOnly=false,keyboardSho
     import('@/lib/calculator-search').then(module => {
       if (active) setSearchIndex(module);
     }).catch(() => { /* The search form can still navigate to the full results page. */ });
-    return () => { active = false; };
+    return () => { active = false};
   }, [needsIndex, searchIndex]);
-  const matches=useMemo(()=>searchIndex?.searchCalculators(query,category,messages) ?? [],[query,category,messages,searchIndex]);
+  const matches=useMemo(()=>searchIndex?.searchCalculators(query, category) ?? [],[query, category, searchIndex]);
   const suggestions=useMemo(()=>matches.slice(0,5),[matches]);
   const isOpen=(inline||open)&&hasQuery&&searchIndex!==null;
   const selectedIndex = Math.min(activeIndex, suggestions.length - 1);
@@ -61,10 +58,10 @@ export function Search({compact=false,initialQuery="",iconOnly=false,keyboardSho
     }
     document.addEventListener("pointerdown",dismissOutside);
     return ()=>document.removeEventListener("pointerdown",dismissOutside);
-  },[isOpen,inline]);
+  },[isOpen, inline]);
 
   function closeMenu(){setOpen(false);setActiveIndex(-1);}
-  function openCalculator(slug:string){const tool=matches.find(item=>item.slug===slug);closeMenu();onNavigate?.();window.location.assign(href(toolHref(tool||{slug})));}
+  function openCalculator(slug:string){const tool=matches.find(item=>item.slug===slug);closeMenu();onNavigate?.();window.location.assign(toolHref(tool||{slug}));}
   function searchHref(allCategories=false,enteredQuery=query){
     if(!enteredQuery.trim())return category&&!allCategories?categoryHref(category):"/calculators";
     const params=new URLSearchParams({q:enteredQuery.trim()});
@@ -91,24 +88,24 @@ export function Search({compact=false,initialQuery="",iconOnly=false,keyboardSho
     }
   }
 
-  return <form ref={formRef} className={`${styles.root} no-print`} role="search" action={href('/search')} method="get"
+  return <form ref={formRef} className={`${styles.root} no-print`} role="search" action="/search" method="get"
     onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))closeMenu();}}
-    onSubmit={event=>{event.preventDefault();const enteredQuery=String(new FormData(event.currentTarget).get('q')||'');closeMenu();onNavigate?.();window.location.assign(href(searchHref(false,enteredQuery)));}}>
+    onSubmit={event=>{event.preventDefault();const enteredQuery=String(new FormData(event.currentTarget).get('q')||'');closeMenu();onNavigate?.();window.location.assign(searchHref(false,enteredQuery));}}>
     {category&&<input type="hidden" name="category" value={category}/>}
     <div className={`search ${compact?"search-compact":""} ${iconOnly?"search-icon-submit":""}`}>
-    <SearchIcon aria-hidden="true" size={20}/><label className="sr-only" htmlFor={inputId}>{t("Search calculators")}</label>
+    <SearchIcon aria-hidden="true" size={20}/><label className="sr-only" htmlFor={inputId}>Search calculators</label>
     <input ref={captureInput} id={inputId} name="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
       aria-expanded={isOpen} aria-controls={isOpen?listId:undefined} aria-activedescendant={activeItem?`${listId}-${selectedIndex}`:undefined}
       aria-describedby={`${inputId}-help`} defaultValue={initialQuery} onChange={event=>{setQuery(event.target.value);setOpen(true);setActiveIndex(-1);}}
-      onFocus={()=>setOpen(true)} onKeyDown={handleKeys} placeholder={t(placeholder)} autoComplete="off" spellCheck={false} autoFocus={autoFocus}
+      onFocus={()=>setOpen(true)} onKeyDown={handleKeys} placeholder={placeholder} autoComplete="off" spellCheck={false} autoFocus={autoFocus}
       aria-keyshortcuts={keyboardShortcut?"/":undefined}/>
-    {query&&<button type="button" className={styles.clear} aria-label={t("Clear search")} onMouseDown={event=>event.preventDefault()} onClick={()=>{if(inputRef.current)inputRef.current.value='';setQuery("");closeMenu();inputRef.current?.focus();}}><X size={16} aria-hidden="true"/></button>}
-    <Button type="submit" aria-label={t("Search")}>{iconOnly?<SearchIcon size={21} aria-hidden="true"/>:t("Search")}</Button>
+    {query&&<button type="button" className={styles.clear} aria-label="Clear search" onMouseDown={event=>event.preventDefault()} onClick={()=>{if(inputRef.current)inputRef.current.value='';setQuery("");closeMenu();inputRef.current?.focus();}}><X size={16} aria-hidden="true"/></button>}
+    <Button type="submit" aria-label="Search">{iconOnly?<SearchIcon size={21} aria-hidden="true"/>:"Search"}</Button>
     </div>
-    <span id={`${inputId}-help`} className="sr-only">{t("Type to find calculators. Use the up and down arrow keys to choose a suggestion, Enter to open it, and Escape to close the suggestions.")}</span>
-    <span className="sr-only" role="status" aria-atomic="true">{isOpen?(matches.length?t("Results: {count}",{count:matches.length}):t("No matching calculators")):""}</span>
+    <span id={`${inputId}-help`} className="sr-only">Type to find calculators. Use the up and down arrow keys to choose a suggestion, Enter to open it, and Escape to close the suggestions.</span>
+    <span className="sr-only" role="status" aria-atomic="true">{isOpen?(matches.length?`Results: ${matches.length}`:"No matching calculators"):""}</span>
     {isOpen&&<SearchSuggestions inline={inline} id={listId} matches={suggestions} total={matches.length} activeIndex={selectedIndex} category={category}
-      onActive={setActiveIndex} onSelect={openCalculator} onBrowse={()=>{closeMenu();onNavigate?.();window.location.assign(href(category?searchHref(true):"/calculators"));}}/>}
+      onActive={setActiveIndex} onSelect={openCalculator} onBrowse={()=>{closeMenu();onNavigate?.();window.location.assign(category?searchHref(true):"/calculators");}}/>}
     {!hasQuery&&emptyContent}
   </form>;
 }

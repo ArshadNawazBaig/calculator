@@ -28,10 +28,7 @@ const config: NextConfig = {
   ...(process.env.RAILWAY_SERVICE_ID && {cacheMaxMemorySize: 8 * 1024 * 1024}),
   turbopack: { resolveAlias: { buffer: { browser: "buffer/" } } },
   reactStrictMode: true,
-  // There are separate root layouts for English and each translated site.
-  // Unknown routes (including dynamicParams=false misses) need a global 404.
   experimental: {
-    globalNotFound: true,
     agentUpgrade: "security",
     // Railway can serve prerendered pages from the build. A writable ISR copy
     // duplicates those files in the container's filesystem cache as traffic arrives.
@@ -41,10 +38,6 @@ const config: NextConfig = {
     }),
     cssChunking: {type: "graph", requestCost: 12000},
     turbopackChunking: {minChunkSize: 30000, maxChunkCountPerGroup: 8},
-  },
-  async rewrites() {
-    // Publish each language sitemap at the root so it can list every page in that language.
-    return [{source: '/sitemap-:language([a-z]{2}).xml', destination: '/sitemaps/sitemap/:language.xml'}];
   },
   async headers() {
     return [{
@@ -80,13 +73,8 @@ const config: NextConfig = {
         destination: "https://finflo.org/:path*",
         permanent: true,
       },
-      { source: "/percentage-calculator", destination: "/percent-calculator", permanent: true },
-      { source: "/terms-and-services", destination: "/terms", permanent: true },
-      // An empty wildcard destination produces an empty Location for /en.
-      { source: "/en", destination: "/", permanent: true },
-      { source: "/en/:path+", destination: "/:path+", permanent: true },
-      { source: "/:locale(es|fr|de|pt|ar|hi|tl)/percentage-calculator", destination: "/:locale/percent-calculator", permanent: true },
-      { source: "/:locale(es|fr|de|pt|ar|hi|tl)/terms-and-services", destination: "/:locale/terms", permanent: true },
+      { source: "/sitemap-:language(en|es|fr|de|pt|ar|hi|tl).xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/sitemaps/sitemap/:language(en|es|fr|de|pt|ar|hi|tl).xml", destination: "/sitemap.xml", permanent: true },
     ];
   },
 };

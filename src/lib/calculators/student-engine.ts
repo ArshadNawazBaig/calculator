@@ -19,13 +19,13 @@ export function categoryGrades(values: Values): Result {
   if (totalWeight.gt(100)) throw Error('Category weights cannot total more than 100%.');
   return {
     metrics: [
-      gradedWeight.gt(0) ? m('Current weighted grade', earned.div(gradedWeight).toNumber(), 'percent') : {...m('Current weighted grade', 'No graded work yet'), translateValue: true},
+      gradedWeight.gt(0) ? m('Current weighted grade', earned.div(gradedWeight).toNumber(), 'percent') : m('Current weighted grade', 'No graded work yet'),
       ...(projectedWeight.gt(0) ? [m(projectedWeight.eq(100) ? 'Projected course grade' : 'Projected average of entered scores', projected.div(projectedWeight).toNumber(), 'percent')] : []),
       m('Graded course weight', gradedWeight.toNumber(), 'percent'),
       m('Projected course weight', projectedWeight.toNumber(), 'percent'),
       m('Unassigned course weight', new Decimal(100).minus(totalWeight).toNumber(), 'percent'),
     ],
-    table: {headers: ['Category', 'Course weight (%)', 'Current score (%)', 'Projected score (%)'], rows: table, translateColumns: [2, 3]},
+    table: {headers: ['Category', 'Course weight (%)', 'Current score (%)', 'Projected score (%)'], rows: table},
     notes: ['Blank current scores are excluded, while a score of zero counts toward the current grade. What-if scores affect only the projection.',
       ...(projectedWeight.lt(100) ? ['The projection covers less than 100% of the course. Add the missing categories and scores before treating it as a final course grade.'] : [])],
   };
@@ -52,7 +52,7 @@ export function gpaTarget(values: Values): Result {
     ...(scenarios.length ? {table: {headers: ['Scenario', 'Future GPA', 'Projected cumulative GPA', 'Target reached'], rows: scenarios.map(row => {
       const gpa = rowNumber(row.gpa, 'Scenario GPA', 0, maximum), projected = quality.plus(future.times(gpa)).div(total);
       return [String(row.name || 'Scenario'), gpa, projected.toNumber(), projected.gte(target) ? 'Yes' : 'No'];
-    }), translateColumns: [3]}} : {}),
+    })}} : {}),
     notes: [impossible ? 'The required future GPA exceeds the selected maximum. Try more future credits or a lower target.' : secured ? 'The target is met even with a future GPA of zero under this credit plan.' : 'The target is reachable within the selected grade-point scale.',
       'Scenarios are alternatives for the same future credits, not consecutive semesters. Only graded credits count; repeated courses and exclusions follow your institution’s policy.'],
   };

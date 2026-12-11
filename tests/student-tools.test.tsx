@@ -1,7 +1,7 @@
 vi.mock('@/lib/server/blog',()=>({getPublishedPostSitemapEntries:async()=>[]}));
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
-import sitemap from '@/app/sitemaps/sitemap';
+import sitemap from '@/app/sitemap';
 import {StudentTools} from '@/components/content/student-tools';
 import {calculate} from '@/lib/calculators/engine';
 import {definitionMap, relatedTools, toolMap} from '@/lib/calculators/registry';
@@ -11,8 +11,6 @@ import {studentDirectory, studentTools, studentToolHref} from '@/lib/student-too
 import {site} from '@/lib/site';
 import {pageMetadata} from '@/lib/metadata';
 import {getCalculatorSeoTitle} from '@/lib/toolkit-editorial';
-import {getContentDictionary} from '@/lib/i18n/content';
-import {locales, isPublishedLocale} from '@/lib/i18n/config';
 
 async function run(slug: string, modeId: string, values: Values = {}) {
   const mode = definitionMap.get(slug)!.modes.find(mode => mode.id === modeId)!;
@@ -31,7 +29,7 @@ describe('student calculator discovery', () => {
     }
     site.indexable = true;
     const urls = (await sitemap()).map(entry => entry.url);
-    for (const locale of locales) expect(urls.includes(`${site.url}${locale === 'en' ? '' : '/' + locale}${studentDirectory.path}`)).toBe(isPublishedLocale(locale));
+    expect(urls).toContain(site.url + studentDirectory.path);
     for (const {slug, title, seoTitle, description} of studentTools) {
       expect(urls.filter(url => url === `${site.url}/${slug}`)).toHaveLength(1);
       expect(toolMap.get(slug)?.title).toBe(title);
@@ -60,19 +58,7 @@ describe('student calculator discovery', () => {
     expect(definitionMap.get('gpa-goal-calculator')!.modes.map(mode => mode.id)).toEqual(['target']);
     for (const tool of studentTools) expect(definitionMap.get(tool.slug)!.modes[0].id).toBe(tool.mode);
   });
-  it('translates the new page titles, descriptions, and cluster links in every language', async () => {
-    for (const locale of locales.filter(locale => locale !== 'en')) {
-      const messages = await getContentDictionary(locale);
-      const html = renderToStaticMarkup(<StudentTools locale={locale} messages={messages}/>);
-      for (const tool of studentTools) {
-        expect(messages[tool.seoTitle]).toBeTruthy();
-        expect(messages[tool.description]).toBeTruthy();
-        expect(messages[`tool.${tool.slug}`]).toBeTruthy();
-        expect(html).toContain(`href="/${locale}/${tool.slug}"`);
-        expect(html).not.toContain(tool.description);
-      }
-    }
-  }, 20_000);
+
   it.each([
     ['final exam grade calculator', 'final-exam-grade-calculator'],
     ['weighted grade', 'grade-calculator'],
@@ -136,10 +122,10 @@ describe('college GPA and future goals', () => {
   it('opens with course rows and credits, combining a prior record without averaging GPAs', async () => {
     expect(definitionMap.get('gpa-calculator')!.modes[0].id).toBe('semester-grades');
     const result = await run('gpa-calculator', 'semester-grades', {previousGpa: '3', previousCredits: '30', courses: JSON.stringify([
-      {courseName: 'Math', semester: 'Fall', grade: 'A', credits: 3},
-      {courseName: 'English', semester: 'Fall', grade: 'B', credits: 4},
-      {courseName: 'Activity', semester: 'Fall', grade: 'P', credits: 2},
-    ])});
+        {courseName: 'Math', semester: 'Fall', grade: 'A', credits: 3},
+        {courseName: 'English', semester: 'Fall', grade: 'B', credits: 4},
+        {courseName: 'Activity', semester: 'Fall', grade: 'P', credits: 2},
+      ])});
     expect(result.metrics[0].value).toBeCloseTo(114 / 37);
     expect(result.table?.rows[0]).toEqual(['Fall', 7, 24, 24 / 7]);
   });

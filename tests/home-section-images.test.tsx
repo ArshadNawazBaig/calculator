@@ -3,14 +3,11 @@ import {resolve} from 'node:path';
 import {renderToStaticMarkup} from 'react-dom/server';
 import sharp from 'sharp';
 import {describe, expect, it} from 'vitest';
-import Home from '@/app/(en)/page';
-import {LocalizedHome} from '@/components/i18n/localized-home';
-import {LanguageProvider} from '@/components/i18n/provider';
+import Home from '@/app/page';
+
 import {WheelCollection} from '@/components/spin-wheels/wheel-collection';
 import {TimeCollection} from '@/components/time/time-collection';
 import {homeSectionImages} from '@/data/home-section-images';
-import {getContentDictionary} from '@/lib/i18n/content';
-import {locales, localizedPath, translator} from '@/lib/i18n/config';
 
 const sections = {
   planning: {heading: 'planning-title', links: ['/house-affordability-calculator', '/mortgage-calculator']},
@@ -50,29 +47,24 @@ describe('original homepage section images', () => {
     }));
   });
 
-  it.each(locales)('includes every image with translated alt text in its actual %s homepage section', async locale => {
-    const messages = await getContentDictionary(locale);
-    const t = translator(messages);
-    const html = renderToStaticMarkup(<LanguageProvider locale={locale} messages={messages}>{locale === 'en' ? <Home/> : <LocalizedHome messages={messages}/>}</LanguageProvider>);
+  it('includes every image with alt text in its homepage section', async () => {
+    const html = renderToStaticMarkup(<Home/>);
     const allImages = (html.match(/<img\b[^>]*>/g) || []).map(imageSource);
     for (const [id, image] of Object.entries(homeSectionImages)) {
       const {heading, links} = sections[id as keyof typeof sections];
       const section = html.match(new RegExp(`<section\\b[^>]*aria-labelledby="${heading}"[^>]*>[\\s\\S]*?</section>`))?.[0];
-      expect(section, `${locale}: ${id}`).toBeDefined();
+      expect(section, `${id}`).toBeDefined();
       const markup = (section!.match(/<img\b[^>]*>/g) || []).find(imageMarkup => imageSource(imageMarkup) === image.src);
-      expect(markup, `${locale}: ${id} is missing from its section`).toBeDefined();
-      expect(allImages.filter(src => src === image.src), `${locale}: ${id}`).toHaveLength(1);
-      const alt = t(image.alt);
-      if (locale !== 'en') {
-        expect(messages[image.alt], `${locale}: ${image.alt}`).toBe(alt);
-        expect(alt).not.toBe(image.alt);
-      }
+      expect(markup, `${id} is missing from its section`).toBeDefined();
+      expect(allImages.filter(src => src === image.src), `${id}`).toHaveLength(1);
+      const alt = image.alt;
+
       expect(markup).toContain(`alt="${escapeAttribute(alt)}"`);
       expect(markup).not.toContain('aria-hidden="true"');
       expect(markup).toContain(`width="${image.width}"`);
       expect(markup).toContain(`height="${image.height}"`);
       expect(markup).toContain('loading="lazy"');
-      for (const href of links) expect(section).toContain(`href="${localizedPath(href, locale)}"`);
+      for (const href of links) expect(section).toContain(`href="${href}"`);
     }
   }, 20_000);
 

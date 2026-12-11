@@ -8,7 +8,7 @@ import type {BlogPost} from '@/lib/blog/types';
 import type {CatalogEntry} from '@/lib/calculators/types';
 import {categorySlug} from '@/lib/catalog-paths';
 import {featuredTools} from '@/lib/home-content';
-import {splitLocale} from '@/lib/i18n/config';
+import {stripLanguagePrefix} from '@/lib/legacy-urls';
 import {categories, categoryLabels, site} from '@/lib/site';
 import {blogContentUrl} from './blog-markdown';
 
@@ -33,7 +33,7 @@ function linkedCalculatorSlugs(content: string): string[] {
     if (!href) continue;
     const url = new URL(href, site.url);
     if (!['http:', 'https:'].includes(url.protocol) || !calculatorHosts.has(url.host)) continue;
-    const slug = splitLocale(url.pathname).path.replace(/^\/|\/$/g, '');
+    const slug = stripLanguagePrefix(url.pathname).replace(/^\/|\/$/g, '');
     if (bySlug.has(slug)) slugs.add(slug);
   }
   return [...slugs];

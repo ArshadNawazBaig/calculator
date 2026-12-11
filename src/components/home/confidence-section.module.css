@@ -7,7 +7,6 @@
 .editorialLink { display: inline-flex; align-items: center; justify-self: start; gap: 8px; min-height: 44px; color: var(--color-brand-text-strong); font-size: 14px; font-weight: 650; line-height: 1.6; text-underline-offset: 4px; }
 .editorialLink svg { flex-shrink: 0; }
 .editorialLink:hover { text-decoration: underline; }
-.editorialLink:dir(rtl) svg { transform: rotate(180deg); }
 .panel { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: center; overflow: hidden; border: 1px solid var(--color-line); border-radius: 20px; background: var(--color-card); }
 .media { min-width: 0; min-height: 0; align-self: stretch; display: flex; align-items: stretch; overflow: hidden; }
 .media .image { display: block; width: 100%; max-width: none; height: 100%; min-height: 0; margin: 0; border: 0; border-radius: 0; object-fit: cover; }

@@ -1,4 +1,4 @@
-import Link from "@/components/i18n/link";
+import Link from "@/components/document-link";
 import {ChevronRight} from "lucide-react";
 import styles from "./home.module.css";
 

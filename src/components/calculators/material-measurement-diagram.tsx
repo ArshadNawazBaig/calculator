@@ -1,6 +1,5 @@
 import {ContentIllustration} from '@/components/illustrations/content-illustration';
 import {materialIllustrationId} from '@/lib/illustration-id';
-import {translator, type Dictionary} from '@/lib/i18n/config';
 import type {ReactNode} from 'react';
 import type {Mode, Values} from '@/lib/calculators/types';
 import styles from './area-shapes.module.css';
@@ -56,13 +55,12 @@ export function hasMaterialMeasurementGuide(slug: string, mode: Mode, values: Va
 }
 
 /** A selected-shape guide; unsupported geometries use the shared textual help. */
-export function MaterialMeasurementDiagram(props: Props & {fallback?: ReactNode; messages?: Dictionary}) {
-  const t = translator(props.messages || {});
+export function MaterialMeasurementDiagram(props: Props & {fallback?: ReactNode}) {
   const measurement = materialMeasurement(props);
   if (!measurement) return props.fallback ?? null;
   return <figure className={styles.measurement} data-input-guide>
-    <ContentIllustration id={materialIllustrationId(measurement)} alt={t(measurement.description)} className={styles.diagram}/>
-    <figcaption><strong>{t(measurement.formula)}</strong><small>{t('Diagram is not to scale.')}</small></figcaption>
-    <details><summary>{t('Which measurements do I need?')}</summary><p>{t(measurement.hint)}</p></details>
+    <ContentIllustration id={materialIllustrationId(measurement)} alt={measurement.description} className={styles.diagram}/>
+    <figcaption><strong>{measurement.formula}</strong><small>Diagram is not to scale.</small></figcaption>
+    <details><summary>Which measurements do I need?</summary><p>{measurement.hint}</p></details>
   </figure>;
 }

@@ -1,4 +1,3 @@
-import {localizedPath, isTranslatedPage} from '@/lib/i18n/config';
 import {describe, expect, it} from 'vitest';
 import {calculate} from '@/lib/calculators/engine';
 import {toolkitDefinitions} from '@/lib/calculators/toolkit-definitions';
@@ -198,10 +197,6 @@ describe('cash, solar, and vehicle projections', () => {
 });
 
 describe('CSV rows and discoverable original guides', () => {
-  it('keeps the selected language and preserves local saved links', () => {
-    expect(localizedPath('/es/invoice-generator#saved=test', 'fr')).toBe('/fr/invoice-generator#saved=test');
-    expect(isTranslatedPage('/invoice-generator')).toBe(true);
-  });
   const columns=[{key:'name',label:'Name',default:''},{key:'amount',label:'Amount',default:'0'}];
   it('imports quoted commas, line breaks, and escaped quotation marks', () => {
     expect(JSON.parse(parseRecordCsv('\uFEFFname,amount\r\n"A, B",12\r\n"Two\nlines ""quoted""",0',columns))).toEqual([{name:'A, B',amount:'12'},{name:'Two\nlines "quoted"',amount:'0'}]);

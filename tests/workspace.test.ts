@@ -68,7 +68,7 @@ describe('local workspace persistence', () => {
     expect(saveCalculation(saved)).toEqual({ok: false, error: 'limit'});
     expect(target.setItem).not.toHaveBeenCalled();
   });
-  it('clears workspace storage without removing language or currency preferences', () => {
+  it('clears workspace storage without removing country or currency preferences', () => {
     const target = storage(JSON.stringify(document));
     expect(clearWorkspace()).toEqual({ok: true});
     expect(target.removeItem).toHaveBeenCalledExactlyOnceWith(workspaceKey);
@@ -85,8 +85,7 @@ describe('local workspace persistence', () => {
     expect(comparableMetric({label: 'Score', value: 200, displayValue: 'Unattainable'}, {label: 'Score', value: 70})).toBe(false);
   });
   it('shows row labels and selected options instead of storage encodings', () => {
-    const text = (value: string) => value;
-    expect(summarizeInput({key: 'debts', label: 'Debts', type: 'rows', default: '[]', rowColumns: [{key: 'name', label: 'Name'}, {key: 'amount', label: 'Balance ($)'}]}, '[{"name":"Car","amount":"4500"}]', text, 'EUR')).toBe('1. Name: Car; Balance (EUR): 4500');
-    expect(summarizeInput({key: 'days', label: 'Days', type: 'multiselect', default: '1,2', options: [{value: '1', label: 'Monday'}, {value: '2', label: 'Tuesday'}]}, '1,2', text)).toBe('Monday, Tuesday');
+    expect(summarizeInput({key: 'debts', label: 'Debts', type: 'rows', default: '[]', rowColumns: [{key: 'name', label: 'Name'}, {key: 'amount', label: 'Balance ($)'}]}, '[{"name":"Car","amount":"4500"}]', 'EUR')).toBe('1. Name: Car; Balance (EUR): 4500');
+    expect(summarizeInput({key: 'days', label: 'Days', type: 'multiselect', default: '1,2', options: [{value: '1', label: 'Monday'}, {value: '2', label: 'Tuesday'}]}, '1,2')).toBe('Monday, Tuesday');
   });
 });

@@ -1,6 +1,6 @@
 # Calculator results UI
 
-The shared calculator layout separates input settings, the result summary, charts, and the complete result table. It retains the existing calculation engines, currency policies, CSV exports, local calculations, and six-language interface.
+The shared calculator layout separates input settings, the result summary, charts, and the complete result table. It retains the existing calculation engines, currency policies, CSV exports, local calculations, and English interface.
 
 ## Charts
 
@@ -12,7 +12,7 @@ Nonnegative component amounts use a donut with exact values in its legend. Negat
 
 All rows render below the calculator at the full workspace width, without an accordion or constrained vertical scroll area. Wide tables scroll horizontally within their container. Financial columns use the selected currency's decimal precision and aligned amounts; independently entered currencies and user text remain unchanged. Print styles show the entire table and repeat column headers.
 
-## Verification
+## Original release verification
 
 - TypeScript, ESLint, and the production build pass; no chart dependency was added.
 - 2,863 unit tests pass across 32 files, including schedule integrity, losses, large signed chart domains, full 1,200-row rendering, and currency/text preservation.

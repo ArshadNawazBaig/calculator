@@ -1,43 +1,37 @@
-import {readFile} from 'node:fs/promises';
-import {localizedPath, publishedLocales} from '../../src/lib/i18n/config';
 import {test,expect} from '@playwright/test';
 import information from '../../src/data/information-content.json';
 
-test('shows the About introduction, academic team, social profiles and operator in every published language',async({page})=>{
+test('shows the About introduction, academic team, social profiles and operator',async({page})=>{
   const {about} = information;
   const operator = about.sections.find(section => section.id === 'erush')!;
-  for(const locale of publishedLocales) {
-    await page.goto(localizedPath('/about', locale));
-    const main = page.getByRole('main');
-    const translations: Record<string, string> = locale === 'en' ? {} :
-      JSON.parse(await readFile(`src/data/locales/content/${locale}.json`, 'utf8'));
-    const t = (source: string) => locale === 'en' ? source : translations[source];
-    for (const paragraph of about.paragraphs) {
-      await expect(main.getByText(t(paragraph), {exact: true})).toBeVisible();
-    }
-    const team = main.getByRole('region', {name: t(about.team.title), exact: true});
-    await expect(team.getByText(t(about.team.description), {exact: true})).toBeVisible();
-    await expect(team.getByRole('listitem')).toHaveCount(5);
-    for (const member of about.team.members) {
-      const profile = team.getByRole('listitem').filter({has: page.getByRole('heading', {name: t(member.heading), exact: true})});
-      await expect(profile.getByText(t(member.title), {exact: true})).toBeVisible();
-      await expect(profile.getByText(t(member.description), {exact: true})).toBeVisible();
-      await expect(profile.getByRole('link', {name: `${t('KIU faculty profile')} (${t(member.heading)})`})).toHaveAttribute('href', member.href);
-    }
-    await expect(main.getByRole('link', {name: t('See the planter example')})).toHaveAttribute('href', localizedPath('/volume-calculator#tapered-planter', locale));
-    const footer = page.getByRole('contentinfo');
-    const socialTitle = await footer.locator('#footer-social-title').innerText();
-    const pageTitle = await main.getByRole('heading', {level: 1}).innerText();
-    const profiles = main.getByRole('navigation', {name: `${socialTitle} ${pageTitle}`, exact: true});
-    for (const platform of ['Facebook', 'Instagram', 'Pinterest', 'Quora']) {
-      const name = new RegExp('^' + platform);
-      const link = profiles.getByRole('link', {name});
-      const footerLink = footer.getByRole('link', {name});
-      await expect(link).toHaveAttribute('href', (await footerLink.getAttribute('href'))!);
-      await expect(link.locator('svg[aria-hidden="true"] use')).toHaveAttribute('href', new RegExp('#' + platform.toLowerCase() + '$'));
-    }
-    await expect(main.locator('#erush')).toContainText(t(operator.paragraphs[0]));
+  await page.goto('/about');
+  const main = page.getByRole('main');
+
+  for (const paragraph of about.paragraphs) {
+    await expect(main.getByText(paragraph, {exact: true})).toBeVisible();
   }
+  const team = main.getByRole('region', {name: about.team.title, exact: true});
+  await expect(team.getByText(about.team.description, {exact: true})).toBeVisible();
+  await expect(team.getByRole('listitem')).toHaveCount(5);
+  for (const member of about.team.members) {
+    const profile = team.getByRole('listitem').filter({has: page.getByRole('heading', {name: member.heading, exact: true})});
+    await expect(profile.getByText(member.title, {exact: true})).toBeVisible();
+    await expect(profile.getByText(member.description, {exact: true})).toBeVisible();
+    await expect(profile.getByRole('link', {name: `KIU faculty profile (${member.heading})`})).toHaveAttribute('href', member.href);
+  }
+  await expect(main.getByRole('link', {name: 'See the planter example'})).toHaveAttribute('href', '/volume-calculator#tapered-planter');
+  const footer = page.getByRole('contentinfo');
+  const socialTitle = await footer.locator('#footer-social-title').innerText();
+  const pageTitle = await main.getByRole('heading', {level: 1}).innerText();
+  const profiles = main.getByRole('navigation', {name: `${socialTitle} ${pageTitle}`, exact: true});
+  for (const platform of ['Facebook', 'Instagram', 'Pinterest', 'Quora']) {
+    const name = new RegExp('^' + platform);
+    const link = profiles.getByRole('link', {name});
+    const footerLink = footer.getByRole('link', {name});
+    await expect(link).toHaveAttribute('href', (await footerLink.getAttribute('href'))!);
+    await expect(link.locator('svg[aria-hidden="true"] use')).toHaveAttribute('href', new RegExp('#' + platform.toLowerCase() + '$'));
+  }
+  await expect(main.locator('#erush')).toContainText(operator.paragraphs[0]);
 });
 
 test('keeps analytics inactive and calculator values out of the address',async({page})=>{

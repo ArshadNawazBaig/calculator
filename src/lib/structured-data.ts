@@ -1,11 +1,11 @@
 import {site} from './site';
-import {localizedPath, type Locale} from './i18n/config';
+import type {Definition} from './calculators/types';
 
-export function websiteData(locale: Locale = 'en', description = site.description) {
+export function websiteData(description = site.description) {
   return {
     '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`,
     name: site.websiteName, alternateName: site.name, url: site.url,
-    inLanguage: locale, description,
+    inLanguage: 'en', description,
   };
 }
 
@@ -16,21 +16,33 @@ export function organizationData() {
   };
 }
 
-export function breadcrumbData(items: {name: string; path: string}[], locale: Locale = 'en') {
+export function calculatorApplicationData(title: string, path: string, definition: Definition) {
+  const url = site.url + path;
+  return {
+    '@context': 'https://schema.org', '@type': 'WebApplication', '@id': url + '#calculator',
+    name: title, url, description: definition.description, inLanguage: 'en',
+    creator: organizationData(), featureList: definition.modes.map(mode => mode.title),
+    applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript for interactive calculations',
+    isAccessibleForFree: true, offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
+  };
+}
+
+export function breadcrumbData(items: {name: string; path: string}[]) {
   return {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: items.map(({name, path}, i) => ({
-      '@type': 'ListItem', position: i + 1, name, item: site.url + localizedPath(path, locale),
+      '@type': 'ListItem', position: i + 1, name, item: site.url + path,
     })),
   };
 }
 
-export function guideData(title: string, description: string, path: string, locale: Locale = 'en') {
-  const url = site.url + localizedPath(path, locale);
+export function guideData(title: string, description: string, path: string) {
+  const url = site.url + path;
   return {
     '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`,
-    headline: title, description, url, mainEntityOfPage: url, inLanguage: locale,
-    author: {...organizationData(), url: site.url + localizedPath('/about', locale)},
+    headline: title, description, url, mainEntityOfPage: url, inLanguage: 'en',
+    author: {...organizationData(), url: site.url + '/about'},
     publisher: organizationData(),
   };
 }

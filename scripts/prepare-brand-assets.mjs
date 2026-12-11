@@ -2,15 +2,13 @@ import sharp from 'sharp';
 import {writeFile} from 'node:fs/promises';
 
 // Deterministic web exports. The supplied logo and favicon originals stay intact.
-const logo='public/finflo-logo-transparent.png';
 // Keep the background opaque, including the display and key cutouts, so search
 // engines and browsers cannot replace transparent regions with a white backing.
 const mark='public/icon-512-black.png';
 if(!process.argv.includes('--icons-only')){
-  await sharp(logo).resize({width:626}).webp({quality:94}).toFile('public/finflo-logo.webp');
   await import('./prepare-theme-logos.mjs');
 }
-const faviconSizes=[16,32,48,64,128,192,256];
+const faviconSizes=[16,32,48,192];
 const exports=[...faviconSizes.map(size=>[size,`favicon-${size}x${size}.png`]),[180,'apple-touch-icon.png'],[192,'icon-192.png'],[512,'icon-512.png']];
 for(const [size,name] of exports){
   await sharp(mark).resize(size,size).removeAlpha().png().toFile(`public/${name}`);

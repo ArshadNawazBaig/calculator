@@ -1,8 +1,6 @@
 'use client';
-
 import {useSyncExternalStore} from 'react';
 import {ArrowUp} from 'lucide-react';
-import {useI18n} from '@/components/i18n/provider';
 import {Button} from '@/components/ui/button';
 import styles from './page-controls.module.css';
 
@@ -26,9 +24,8 @@ function scrollToTop() {
 }
 
 export function PageControls() {
-  const {t} = useI18n();
   const showArrow = useSyncExternalStore(subscribeToViewport, pastHalfScreen, () => false);
-  const label = t('Back to top');
+  const label = 'Back to top';
   return <div className={`${styles.controls} no-print`}>
     {showArrow && <Button type="button" className={styles.backToTop} aria-label={label} title={label} onClick={scrollToTop}>
       <ArrowUp size={21} aria-hidden="true"/>

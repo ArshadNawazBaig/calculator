@@ -89,7 +89,8 @@ describe('published editorial examples and regional assumptions',()=>{
     const result=await metrics('concrete-calculator','measured',{shape:'slab',length:'20',lengthUnit:'ft',width:'10',widthUnit:'ft',depth:'4',depthUnit:'in',quantity:'1',waste:'10',price:'160',priceVolumeUnit:'yd3',priceBasis});
     expect(result['Material cost']).toBeCloseTo(cost,8);
   });
-  // Independently evaluated annuity formulas; see docs/growth-quality-2026-10-11.md.
+  // Independently evaluated annuity formulas.
+  // https://github.com/ArshadNawazBaig/calculator/blob/0d1794483254d3b642a62b1cfdc5f4b52cfe46f2/docs/growth-quality-2026-10-11.md
   it.each([['end',2395.07533145183],['beginning',2407.75783446503]])('checks monthly deposits at period %s',async(timing,balance)=>{
     const result=await metrics('compound-interest-calculator','growth',{initial:'1000',contribution:'100',rate:'12',years:'1',frequency:'12',contributionFrequency:'12',timing:String(timing),taxRate:'0',inflation:'0'});
     expect(result['Projected balance']).toBeCloseTo(Number(balance),7);

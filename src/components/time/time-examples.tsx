@@ -1,10 +1,9 @@
-import {type Locale, languages} from '@/lib/i18n/config';
 import {offsetMinutes, offsetLabel} from '@/lib/time/engine';
-import copy from '@/data/locales/learning-demos.json';
+import copy from '@/data/learning-demos.json';
 import styles from '@/components/content/explanation.module.css';
 
-export function TimeExample({mode,locale='en'}: {mode:'timer'|'stopwatch'|'directory';locale?:Locale}) {
-  const text=copy[locale], number=new Intl.NumberFormat(languages[locale].tag);
+export function TimeExample({mode}: {mode:'timer'|'stopwatch'|'directory';}) {
+  const text=copy, number=new Intl.NumberFormat('en-US');
   const title = mode==='timer'?text.timerTitle:mode==='stopwatch'?text.stopwatchTitle:text.zoneTitle;
   const note = mode==='timer'?text.timerNote:mode==='stopwatch'?text.stopwatchNote:text.zoneNote;
   const headers=mode==='timer'?[text.elapsed,text.remaining]:mode==='stopwatch'?[text.lap,text.duration,text.total]:[text.zone,'2026-01-15 (UTC)','2026-07-15 (UTC)'];

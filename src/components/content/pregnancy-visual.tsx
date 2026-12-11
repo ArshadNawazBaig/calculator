@@ -1,13 +1,12 @@
 import Image from 'next/image';
-import copy from '@/data/locales/pregnancy-visuals.json';
-import type {Locale} from '@/lib/i18n/config';
+import copy from '@/data/pregnancy-visuals.json';
 import styles from './pregnancy-visual.module.css';
 
 const imageSrc = '/illustrations/pregnancy/pregnancy-dating.webp';
 
 /** The bars share an endpoint and illustrate the usual 28-day-cycle convention. */
-export function PregnancyVisual({locale = 'en'}: {locale?: Locale}) {
-  const text = copy[locale];
+export function PregnancyVisual() {
+  const text = copy;
   return <section className={styles.section} aria-labelledby="pregnancy-dating-visual-title" data-pregnancy-visual>
     <h2 id="pregnancy-dating-visual-title">{text.title}</h2>
     <Image className={styles.image} src={imageSrc} overrideSrc={imageSrc} width={1200} height={675}

@@ -1,4 +1,3 @@
-import {isPublishedLocale} from '../../src/lib/i18n/config';
 import {test, expect, type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
@@ -23,7 +22,7 @@ test('defaults to the system and follows live device changes', async ({page}) =>
   expect(await page.evaluate(key => localStorage.getItem(key), key)).toBeNull();
 });
 
-test('manual choices persist across reloads, routes, languages, and tabs', async ({page, context}) => {
+test('manual choices persist across reloads, routes and tabs', async ({page, context}) => {
   const hydrationErrors: string[] = [];
   page.on('console', message => {
     if (message.type() === 'error' && /hydrated|hydration|didn't match/i.test(message.text())) hydrationErrors.push(message.text());
@@ -39,7 +38,7 @@ test('manual choices persist across reloads, routes, languages, and tabs', async
   await expect.poll(() => background(page)).toBe('rgb(16, 17, 19)');
   await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', '#101113');
   const other = await context.newPage();
-  await other.goto(isPublishedLocale('ar') ? '/ar' : '/');
+  await other.goto('/');
   await expect.poll(() => background(other)).toBe('rgb(16, 17, 19)');
   await choose(page, 'Light');
   await expect.poll(() => background(other)).toBe('rgb(247, 248, 244)');

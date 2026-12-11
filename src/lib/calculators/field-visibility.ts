@@ -1,5 +1,12 @@
 import type {Mode,Values,Field} from './types';
 export function isFieldActive(mode:Mode,field:Field,values:Values):boolean{const key=field.key,a=mode.algorithm;
+ if(a==='state-mortgage'||a==='state-property-tax'){
+  if(key==='price'&&a==='state-property-tax')return values.taxMethod==='benchmark';
+  if(key==='pmiPercent')return Number(values.downPercent)<20;
+  if(key==='taxPercent')return values.taxMethod==='benchmark';
+  if(['taxUnits','localRate','taxable'].includes(key))return values.taxMethod==='assessment';
+  if(key==='bill')return values.taxMethod==='bill';
+ }
  if(a==='btu-design'){
   if(['state','county'].includes(key)&&values.climateInput!=='county')return false;
   if(key==='outdoor'&&values.climateInput!=='custom')return false;

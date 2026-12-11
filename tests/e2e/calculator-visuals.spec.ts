@@ -75,11 +75,11 @@ test('calculator images and share metadata appear in crawlable mobile HTML', asy
   await context.close();
 });
 
-test('localized visuals describe their symbols and remain accessible', async ({page}) => {
+test('calculator illustrations describe their symbols and remain accessible', async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
   for (const [path, description] of [
-    ['/es/area-calculator', 'un cuadrado discontinuo; un triángulo y una regla'],
-    ['/ar/bmi-calculator', 'ميزان ذو كفتين'],
+    ['/area-calculator', 'a dashed square; a triangle and ruler'],
+    ['/bmi-calculator', 'balance scale'],
   ]) {
     await page.goto(path);
     const figure = page.locator('[data-calculator-visual]');
@@ -88,11 +88,6 @@ test('localized visuals describe their symbols and remain accessible', async ({p
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     expect((await new AxeBuilder({page}).include('[data-calculator-visual]').analyze()).violations).toEqual([]);
   }
-  for (const [path, text] of [
-    ['/hi/real-estate-calculator', 'होम लोन'],
-    ['/tl/real-estate-calculator', 'mortgage'],
-  ]) {
-    await page.goto(path);
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', new RegExp(text));
-  }
+  await page.goto('/real-estate-calculator');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /mortgage/i);
 });

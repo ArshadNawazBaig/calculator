@@ -1,7 +1,6 @@
 import {test, expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import {readFile} from 'node:fs/promises';
-import {translator,isPublishedLocale,localizedPath,publishedLocales} from '../../src/lib/i18n/config';
+
 import {zones,zoneHref} from '../../src/lib/time/catalog';
 
 test.beforeEach(async ({page}) => {
@@ -25,13 +24,7 @@ test('clock pages deliver fresh time and calendar details without JavaScript', a
     await page.reload();
     const next = Number(await page.locator('[data-clock-snapshot-at]').getAttribute('data-clock-snapshot-at'));
     expect(next).toBeGreaterThan(first);
-    if(isPublishedLocale('ar')){
-      await page.goto('/ar/time/america-new-york');
-      await expect(page.locator('html')).toHaveAttribute('dir','rtl');
-      await expect(page.locator('[data-live-clock]')).not.toContainText('—');
-      await expect(page.locator('[data-clock-date]')).not.toContainText('Loading');
-      await expect(page.locator('[data-clock-source]')).toHaveText('وقت الخادم عند تحميل الصفحة');
-    }
+
   } finally {await context.close();}
 });
 
@@ -42,9 +35,9 @@ test('serialized clock strings hydrate even if browser date formatting differs',
   await page.addInitScript(() => {
     const descriptor = Object.getOwnPropertyDescriptor(Intl.DateTimeFormat.prototype,'format')!;
     Object.defineProperty(Intl.DateTimeFormat.prototype,'format',{...descriptor,get() {
-      const format = descriptor.get!.call(this);
-      return (date?: number | Date) => `browser:${format(date)}`;
-    }});
+        const format = descriptor.get!.call(this);
+        return (date?: number | Date) => `browser:${format(date)}`;
+      }});
     localStorage.setItem('finflo-default-clock-v1','Asia/Tokyo');
   });
   await page.goto('/time');
@@ -139,23 +132,21 @@ test('clock dropdown searches zones, updates dates, saves the choice and keeps c
   await expect(page.locator('[data-live-clock]')).toContainText('05:30:');
 });
 
-for (const locale of publishedLocales) {
-  test(`${locale} time-zone directory links every clock without JavaScript`, async ({browser}) => {
-    const context = await browser.newContext({javaScriptEnabled: false});
-    try {
-      const page = await context.newPage();
-      await page.goto(localizedPath('/time/time-zones', locale));
-      const groups = page.locator('section[aria-labelledby="zone-directory-title"] details');
-      const links = groups.locator('a');
-      const paths = await links.evaluateAll(elements => elements.map(link => link.getAttribute('href')).sort());
-      expect(paths).toEqual(zones.map(zone => localizedPath(zoneHref(zone), locale)).sort());
-      for (const group of [groups.first(), groups.last()]) {
-        await group.locator('summary').click();
-        await expect(group.locator('a').first()).toBeVisible();
-      }
-    } finally { await context.close(); }
-  });
-}
+test("time-zone directory links every clock without JavaScript", async ({browser}) => {
+  const context = await browser.newContext({javaScriptEnabled: false});
+  try {
+    const page = await context.newPage();
+    await page.goto('/time/time-zones');
+    const groups = page.locator('section[aria-labelledby="zone-directory-title"] details');
+    const links = groups.locator('a');
+    const paths = await links.evaluateAll(elements => elements.map(link => link.getAttribute('href')).sort());
+    expect(paths).toEqual(zones.map(zone => zoneHref(zone)).sort());
+    for (const group of [groups.first(), groups.last()]) {
+      await group.locator('summary').click();
+      await expect(group.locator('a').first()).toBeVisible();
+    }
+  } finally { await context.close(); }
+});
 
 test('timezone directory searches countries and aliases and filters regions', async ({page}) => {
   await page.goto('/time/time-zones');
@@ -247,26 +238,6 @@ test('time tools are discoverable from the homepage and navbar', async ({page}) 
   await page.goto('/search?q=stopwatch');
   await page.getByRole('link', {name: 'Online Stopwatch', exact: true}).click();
   await expect(page).toHaveURL(/\/time\/stopwatch$/);
-});
-
-for (const locale of ['es','fr','de','pt','ar','hi','tl'] as const) test(`time pages and controls are translated in ${locale}`, async ({page}) => {
-  test.skip(!isPublishedLocale(locale), 'This translation is not published.');
-  const messages = {...JSON.parse(await readFile(`src/data/locales/content/${locale}.json`, 'utf8')), ...JSON.parse(await readFile(`src/data/locales/${locale}.json`, 'utf8'))};
-  const t = translator(messages);
-  const errors: string[] = [];
-  page.on('console', message => {if (message.type() === 'error' && /hydrat|didn.t match/i.test(message.text())) errors.push(message.text());});
-  page.on('pageerror', error => errors.push(error.message));
-  for (const [path,title] of [['/time','World Clock'], ['/time/time-zones','All Time Zones'], ['/time/timer','Online Timer'], ['/time/stopwatch','Online Stopwatch'], ['/time/asia-karachi','Current time in {place}']]) {
-    await page.goto(`/${locale}${path}`);
-    await expect(page.getByRole('heading', {level: 1})).toHaveText(t(title, {place: 'Karachi'}));
-    await expect(page.locator('html')).toHaveAttribute('lang', locale);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://finflo.org/${locale}${path}`);
-    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveCount(1);
-    if (/timer|stopwatch/.test(path)) await expect(page.getByRole('button', {name: t('Start'), exact: true})).toBeEnabled();
-    else if (path.endsWith('time-zones')) await expect(page.getByLabel(t('Search time zones'), {exact: true})).toBeVisible();
-    else await expect(page.locator('[data-live-clock]')).not.toHaveText('—:—:—');
-    expect(errors, path).toEqual([]);
-  }
 });
 
 test('server time is uncached and unknown timezone pages return 404', async ({request}) => {

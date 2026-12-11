@@ -3,7 +3,7 @@
 .nav a svg { color: var(--color-brand-text); }
 .nav a:hover { color: var(--color-brand-text-strong); background: var(--color-soft); }
 @media(max-width:600px) {
-  .nav { gap: 4px; margin-bottom: 12px; }
+  .nav { gap: 4px; padding-block: 0; margin-bottom: 0; }
   .nav a { flex: 1; min-width: 0; gap: 6px; padding: 8px 5px; font-size: 13px; text-align: center; }
 }
 @media(max-width:360px) { .nav a svg { display: none; } }

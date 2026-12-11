@@ -4,10 +4,8 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import sharp from 'sharp';
 import {describe, expect, it} from 'vitest';
 import {LearningGuides} from '@/components/home/learning-guides';
-import {LanguageProvider} from '@/components/i18n/provider';
+
 import {homeGuideImages} from '@/data/home-guide-images';
-import {getContentDictionary} from '@/lib/i18n/content';
-import {locales, localizedPath, translator} from '@/lib/i18n/config';
 
 const featuredSlugs = ['understanding-mortgage-payments', 'compound-interest-and-contributions', 'bmi-as-a-screening-tool'] as const;
 const escapeAttribute = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -31,27 +29,22 @@ describe('original homepage guide images', () => {
     }));
   });
 
-  it.each(locales)('server-renders all three descriptive alternatives and guide links in %s', async locale => {
-    const messages = await getContentDictionary(locale);
-    const t = translator(messages);
-    const html = renderToStaticMarkup(<LanguageProvider locale={locale} messages={messages}><LearningGuides messages={messages}/></LanguageProvider>);
+  it('server-renders all three descriptive alternatives and guide links in server HTML', async () => {
+    const html = renderToStaticMarkup(<LearningGuides/>);
     const cards = html.match(/<article\b[\s\S]*?<\/article>/g) || [];
     expect(cards).toHaveLength(3);
     expect(html.match(/<img\b/g)).toHaveLength(3);
     for (const slug of featuredSlugs) {
       const asset = homeGuideImages[slug];
-      const href = localizedPath(`/guides/${slug}`, locale);
+      const href = `/guides/${slug}`;
       const card = cards.find(article => article.includes(`href="${href}"`));
-      expect(card, `${locale}: ${slug}`).toBeDefined();
+      expect(card, `${slug}`).toBeDefined();
       const image = card!.match(/<img\b[^>]*>/g) || [];
       expect(image).toHaveLength(1);
       const markup = image[0]!;
-      const alt = t(asset.alt);
+      const alt = asset.alt;
       expect(alt.trim()).toBeTruthy();
-      if (locale !== 'en') {
-        expect(messages[asset.alt], `${locale}: ${asset.alt}`).toBe(alt);
-        expect(alt).not.toBe(asset.alt);
-      }
+
       expect(markup).toContain(`alt="${escapeAttribute(alt)}"`);
       expect(markup).not.toContain('aria-hidden="true"');
       expect(markup).toContain(`width="${asset.width}"`);

@@ -1,6 +1,6 @@
 # Verification
 
-Current release evidence is in [the October 11 growth and quality report](growth-quality-2026-10-11.md) and its [validation record](https://github.com/ArshadNawazBaig/calculator/blob/f7b79ba0d13dbbc6166c2d9703311faa950a0f85/docs/validation/growth-quality-2026-10-11.json). The current suite contains 3,030 unit cases. The dated release record distinguishes local checks, public-source requests, field-data limitations and deployment verification.
+Current release evidence is in [the October 11 growth and quality report](https://github.com/ArshadNawazBaig/calculator/blob/0d1794483254d3b642a62b1cfdc5f4b52cfe46f2/docs/growth-quality-2026-10-11.md) and its [validation record](https://github.com/ArshadNawazBaig/calculator/blob/f7b79ba0d13dbbc6166c2d9703311faa950a0f85/docs/validation/growth-quality-2026-10-11.json). The current suite contains 3,030 unit cases. The dated release record distinguishes local checks, public-source requests, field-data limitations and deployment verification.
 
 Earlier reports—including [calculator UI verification](calculator-ui.md), `validation/verification.json`, the 249-page crawl and [lab-performance.json](https://github.com/ArshadNawazBaig/calculator/blob/f7b79ba0d13dbbc6166c2d9703311faa950a0f85/docs/validation/lab-performance.json)—are historical snapshots. Their smaller test/page counts are not current scope. The current catalog has 202 available calculators plus one directory hub and 1,944 sitemap URLs. Counts do not guarantee formula accuracy for every possible input.
 

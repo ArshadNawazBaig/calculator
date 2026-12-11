@@ -1,9 +1,8 @@
 'use client';
-
 import {startTransition, useActionState, useId} from 'react';
 import {Button, Dialog, DialogTrigger, Heading, Modal, ModalOverlay} from 'react-aria-components';
 import {Trash2} from 'lucide-react';
-import {deletePostAction} from '@/app/(en)/admin/actions';
+import {deletePostAction} from '@/app/admin/actions';
 import Link from '@/components/document-link';
 import {useHydrated} from '@/lib/use-hydrated';
 import styles from './admin.module.css';

@@ -63,7 +63,7 @@ export function runBtuDesign(v: Values): Result {
   if (county) notes.push('County temperatures are EPA program limits from the 2019 guide revised in 2020, not current weather. Local design conditions and historical county boundaries may differ. Use a verified site-specific temperature when available.');
   return {
     metrics: [m(heating ? 'Steady heating load' : 'Steady cooling subtotal', total / BTU_H_TO_W, 'number', 'BTU/h'), m('Heat-transfer total', total, 'number', 'W'), m('Outdoor design temperature used', outdoor, 'number', us ? '°F' : '°C'), m('Envelope heat transfer', conduction, 'number', 'W'), m('Outdoor-air heat transfer', air, 'number', 'W'), m('Additional entered loads', additional, 'number', 'W'), m('Conditioned volume', volume, 'number', 'm³'), ...(county ? [m('Climate reference', `${v.state} — ${county[0]}`), m('Climate source page', county[3])] : [])],
-    table: {headers: ['Surface', 'Exposed area (m²)', 'Assembly U-value (W/m²·K)', 'UA (W/K)', 'Heat transfer (W)'], translateColumns: [0], rows: surfaces.map(([label, area, value]) => [label, area, value, area * value, area * value * delta])},
+    table: {headers: ['Surface', 'Exposed area (m²)', 'Assembly U-value (W/m²·K)', 'UA (W/K)', 'Heat transfer (W)'], rows: surfaces.map(([label, area, value]) => [label, area, value, area * value, area * value * delta])},
     notes,
   };
 }

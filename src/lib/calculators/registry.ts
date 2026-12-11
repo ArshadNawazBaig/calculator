@@ -1,3 +1,5 @@
+import {applyUSBodyDefaults} from './body-measurements';
+import {healthSuiteSlugs} from '@/lib/health-suite';
 import {separateStudentCalculators} from './student-definitions';
 import methodCopy from '@/data/method-copy.json';
 import cpi from '@/data/us-cpi-u-monthly.json';
@@ -98,6 +100,7 @@ definitions.find(d=>d.slug==='debt-ratio-calculator')!.sources.unshift({title:'C
 definitions.find(d=>d.slug==='refinance-calculator')!.sources.unshift({title:'CFPB: mortgage refinancing and loan terms',url:'https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/'});
 definitions.find(d=>d.slug==='confidence-interval-calculator')!.sources.unshift({title:'NIST: confidence limits for the mean',url:'https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm'});
 separateStudentCalculators(definitions);
+for (const definition of definitions) if (healthSuiteSlugs.has(definition.slug)) applyUSBodyDefaults(definition);
 // Keep the square-footage answer prominent when mixed-unit mode also returns metric area.
 definitions.find(d=>d.slug==='square-footage-calculator')!.modes.find(m=>m.algorithm==='floor-measured')!.primaryMetrics=['Area in square feet'];
 export const definitionMap=new Map(definitions.map(d=>[d.slug,d]));

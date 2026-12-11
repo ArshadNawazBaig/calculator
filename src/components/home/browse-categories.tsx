@@ -1,5 +1,5 @@
 import {timeTools} from '@/lib/time/tools';
-import Link from "@/components/i18n/link";
+import Link from "@/components/document-link";
 import {Icon} from "@/components/ui/icon";
 import {toolCategories,toolCategoryLabels,categoryHref} from "@/lib/site";
 import {wheelHref} from "@/lib/spin-wheels/catalog";

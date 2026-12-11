@@ -1,7 +1,6 @@
 'use client';
 import {useEffect, useRef, useState} from 'react';
 import {Flag, Pause, Play, RotateCcw, Volume2} from 'lucide-react';
-import {useI18n} from '@/components/i18n/provider';
 import {Button} from '@/components/ui/button';
 import {useHydrated} from '@/lib/use-hydrated';
 import {durationText, timerDuration} from '@/lib/time/engine';
@@ -10,7 +9,7 @@ import styles from './time.module.css';
 const timerKey = 'finflo-countdown-v1';
 type TimerState = {duration: number; remaining: number; deadline: number | null; finished: boolean};
 export function TimerTool({stopwatch = false}: {stopwatch?: boolean}) {
-  const {t} = useI18n(), hydrated = useHydrated();
+  const hydrated = useHydrated();
   const [hours, setHours] = useState('0'), [minutes, setMinutes] = useState('5'), [seconds, setSeconds] = useState('0');
   const [timer, setTimer] = useState<TimerState>({duration: 300000, remaining: 300000, deadline: null, finished: false});
   const [elapsed, setElapsed] = useState(0), [running, setRunning] = useState(false), [laps, setLaps] = useState<number[]>([]);
@@ -67,7 +66,7 @@ export function TimerTool({stopwatch = false}: {stopwatch?: boolean}) {
     setError('');
     if (stopwatch) {stopwatchAnchor.current = {at: performance.now(), elapsed}; setRunning(true); return;}
     const configured = timerDuration(hours, minutes, seconds);
-    if (configured === null) {setError(t('Enter a duration from 1 second to 99 hours, 59 minutes, 59 seconds. Minutes and seconds must be between 0 and 59.')); return;}
+    if (configured === null) {setError('Enter a duration from 1 second to 99 hours, 59 minutes, 59 seconds. Minutes and seconds must be between 0 and 59.'); return;}
     const remaining = configured === timer.duration && timer.remaining > 0 ? timer.remaining : configured;
     update({duration: configured, remaining, deadline: Date.now() + remaining, finished: false});
     if (sound) {try {audio.current ||= new AudioContext(); void audio.current.resume().catch(() => {});} catch {/* The visual completion message is always available. */}}
@@ -84,29 +83,29 @@ export function TimerTool({stopwatch = false}: {stopwatch?: boolean}) {
   const active = stopwatch ? running : timer.deadline !== null;
   const configured = timerDuration(hours, minutes, seconds);
   const displayed = stopwatch ? elapsed : !active && configured !== null && configured !== timer.duration ? configured : timer.remaining;
-  return <section className={styles.timerLayout} aria-label={t(stopwatch ? 'Stopwatch controls' : 'Countdown controls')}>
+  return <section className={styles.timerLayout} aria-label={stopwatch ? 'Stopwatch controls' : 'Countdown controls'}>
     <div className={styles.clock} data-theme-surface="dark">
-      <div className={styles.clockTop}><span className={styles.live}><span/>{t(stopwatch ? 'MAKE EVERY SECOND COUNT' : 'A LITTLE TIME. ALL YOURS.')}</span><span className={styles.state}>{t(active ? 'Running' : !stopwatch && timer.finished ? 'Finished' : 'Ready')}</span></div>
+      <div className={styles.clockTop}><span className={styles.live}><span/>{stopwatch ? 'MAKE EVERY SECOND COUNT' : 'A LITTLE TIME. ALL YOURS.'}</span><span className={styles.state}>{active ? 'Running' : !stopwatch && timer.finished ? 'Finished' : 'Ready'}</span></div>
       <div className={`${styles.digital} ${stopwatch ? styles.stopwatchDigits : ''}`} role="timer" aria-live="off" dir="ltr" data-timer-display>{durationText(displayed, stopwatch)}</div>
       {!stopwatch && <div className={styles.progress} aria-hidden="true"><span style={{width: `${Math.max(0, Math.min(100, 100 - timer.remaining / timer.duration * 100))}%`}}/></div>}
-      <p className={styles.timerStatus} role="status" data-timer-status>{!stopwatch && timer.finished ? t('Time’s up! Your countdown is complete.') : t(stopwatch ? 'Start, pause, and capture each lap.' : 'Your next moment starts here.')}</p>
-      <div className={styles.timerActions}><Button disabled={!hydrated} onClick={active ? pause : start}>{active ? <Pause size={18} aria-hidden="true"/> : <Play size={18} aria-hidden="true"/>}{t(active ? 'Pause' : 'Start')}</Button><Button variant="secondary" disabled={!hydrated} onClick={reset}><RotateCcw size={17} aria-hidden="true"/>{t('Reset')}</Button>{stopwatch && <Button variant="secondary" disabled={!active || laps.length >= 50} onClick={() => setLaps(previous => [...previous, stopwatchAnchor.current.elapsed + performance.now() - stopwatchAnchor.current.at])}><Flag size={17} aria-hidden="true"/>{t('Lap')}</Button>}</div>
-      <noscript><p>{t('Enable JavaScript for live clocks and timer controls.')}</p></noscript>
+      <p className={styles.timerStatus} role="status" data-timer-status>{!stopwatch && timer.finished ? 'Time’s up! Your countdown is complete.' : stopwatch ? 'Start, pause, and capture each lap.' : 'Your next moment starts here.'}</p>
+      <div className={styles.timerActions}><Button disabled={!hydrated} onClick={active ? pause : start}>{active ? <Pause size={18} aria-hidden="true"/> : <Play size={18} aria-hidden="true"/>}{active ? 'Pause' : 'Start'}</Button><Button variant="secondary" disabled={!hydrated} onClick={reset}><RotateCcw size={17} aria-hidden="true"/>Reset</Button>{stopwatch && <Button variant="secondary" disabled={!active || laps.length >= 50} onClick={() => setLaps(previous => [...previous, stopwatchAnchor.current.elapsed + performance.now() - stopwatchAnchor.current.at])}><Flag size={17} aria-hidden="true"/>Lap</Button>}</div>
+      <noscript><p>Enable JavaScript for live clocks and timer controls.</p></noscript>
     </div>
     <div className={styles.timerSettings}>
-      {stopwatch ? <><h2>{t('Lap times')}</h2><p className={styles.note}>{t('Record up to 50 laps. Reset clears the stopwatch and its laps.')}</p>{laps.length ? <div className={styles.laps}><table><thead><tr><th>{t('Lap')}</th><th>{t('Split')}</th><th>{t('Total')}</th></tr></thead><tbody>{laps.map((lap, index) => <tr key={index}><td>{index + 1}</td><td dir="ltr">{durationText(lap - (laps[index - 1] || 0), true)}</td><td dir="ltr">{durationText(lap, true)}</td></tr>).reverse()}</tbody></table></div> : <p className={styles.empty}>{t('Your lap times will appear here.')}</p>}</> : <>
-        <h2>{t('Set your countdown')}</h2><p className={styles.note}>{t('Choose a preset or enter your own duration.')}</p>
-        <div className={styles.presets}>{[1, 5, 10, 25].map(value => <button type="button" key={value} disabled={!hydrated || active} onClick={() => {setHours('0'); setMinutes(String(value)); setSeconds('0'); setError(''); update({duration: value * 60000, remaining: value * 60000, deadline: null, finished: false});}}>{t('{minutes} min', {minutes: value})}</button>)}</div>
-        <div className={styles.durationFields}>{[{label: 'Hours', value: hours, set: setHours, max: 99}, {label: 'Minutes', value: minutes, set: setMinutes, max: 59}, {label: 'Seconds', value: seconds, set: setSeconds, max: 59}].map(field => <label key={field.label}>{t(field.label)}<input type="number" min="0" max={field.max} step="1" inputMode="numeric" disabled={!hydrated || active} value={field.value} aria-invalid={Boolean(error)} onChange={event => {
+      {stopwatch ? <><h2>Lap times</h2><p className={styles.note}>Record up to 50 laps. Reset clears the stopwatch and its laps.</p>{laps.length ? <div className={styles.laps}><table><thead><tr><th>Lap</th><th>Split</th><th>Total</th></tr></thead><tbody>{laps.map((lap, index) => <tr key={index}><td>{index + 1}</td><td dir="ltr">{durationText(lap - (laps[index - 1] || 0), true)}</td><td dir="ltr">{durationText(lap, true)}</td></tr>).reverse()}</tbody></table></div> : <p className={styles.empty}>Your lap times will appear here.</p>}</> : <>
+        <h2>Set your countdown</h2><p className={styles.note}>Choose a preset or enter your own duration.</p>
+        <div className={styles.presets}>{[1, 5, 10, 25].map(value => <button type="button" key={value} disabled={!hydrated || active} onClick={() => {setHours('0'); setMinutes(String(value)); setSeconds('0'); setError(''); update({duration: value * 60000, remaining: value * 60000, deadline: null, finished: false});}}>{`${value} min`}</button>)}</div>
+        <div className={styles.durationFields}>{[{label: 'Hours', value: hours, set: setHours, max: 99}, {label: 'Minutes', value: minutes, set: setMinutes, max: 59}, {label: 'Seconds', value: seconds, set: setSeconds, max: 59}].map(field => <label key={field.label}>{field.label}<input type="number" min="0" max={field.max} step="1" inputMode="numeric" disabled={!hydrated || active} value={field.value} aria-invalid={Boolean(error)} onChange={event => {
           field.set(event.target.value); setError('');
           const duration = timerDuration(field.label === 'Hours' ? event.target.value : hours, field.label === 'Minutes' ? event.target.value : minutes, field.label === 'Seconds' ? event.target.value : seconds);
           if (duration !== null) update({duration, remaining: duration, deadline: null, finished: false});
           else setTimer(previous => ({...previous, finished: false}));
         }}/></label>)}</div>
         <p className={styles.error} role="alert">{error}</p>
-        <label className={styles.sound}><input type="checkbox" checked={sound} onChange={event => setSound(event.target.checked)} disabled={active || !hydrated}/><Volume2 size={18} aria-hidden="true"/>{t('Play sound when finished')}</label>
-        <p className={styles.note}>{t('Keep this page open for the alert. Sleeping devices and muted tabs can delay or silence it. The remaining time catches up when you return.')}</p>
-        <p className={styles.note}>{t('Your countdown is restored after a reload in this tab when browser storage is available.')}</p>
+        <label className={styles.sound}><input type="checkbox" checked={sound} onChange={event => setSound(event.target.checked)} disabled={active || !hydrated}/><Volume2 size={18} aria-hidden="true"/>Play sound when finished</label>
+        <p className={styles.note}>Keep this page open for the alert. Sleeping devices and muted tabs can delay or silence it. The remaining time catches up when you return.</p>
+        <p className={styles.note}>Your countdown is restored after a reload in this tab when browser storage is available.</p>
       </>}
     </div>
   </section>;

@@ -39,7 +39,7 @@ Page titles and descriptions are distinct. Catalog registration supplies directo
 
 The implementation follows the ordinary crawlability and useful-content principles described in [Google's guidance for AI search features](https://developers.google.com/search/docs/appearance/ai-features). Markup and content improve machine readability; they are not a claim of ranking, rich-result eligibility, or AI citation.
 
-The new long-form pages are English-only in this release. Their names are translated for the existing language directories, and those links lead to the English canonical pages. Unsupported language variants are not advertised in hreflang or the sitemap. Existing translated pages retain their coverage. See [internationalization](internationalization.md).
+The planning tools appear in English in their calculator directories, search results and the canonical sitemap.
 
 ## Numerical scope
 
@@ -49,7 +49,7 @@ The new long-form pages are English-only in this release. Their names are transl
 - Cash-flow gaps are projected deficits, not assumed credit lines. Solar cumulative cash shows outstanding debt separately. EV resale is credited only at the selected final year.
 - Emergency timelines exclude interest and inflation. Subscription savings compare steady full-year scenarios, not dated cancellation refunds.
 
-## Validation
+## Validation at the original release
 
 The implementation is covered by independent expected-value and boundary tests in `tests/toolkit.test.ts`, catalog execution, editorial/metadata checks, and `tests/e2e/toolkit.spec.ts`. Browser checks cover all 12 tools at phone width, server-rendered content, CSV import/export, invalid-import preservation, local snapshot restoration, an actual branded multipage invoice PDF, and accessibility on the document and multi-row tools.
 

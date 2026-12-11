@@ -41,7 +41,6 @@ for(const [theme,wordmark] of [['light',[23,25,28]],['dark',[245,245,246]]]){
     pixels[pixel*4+3]=opacity;
   }
   const image=sharp(pixels,{raw:{width,height,channels:4}}).extend({top:4,bottom:4,left:4,right:4,background:{r:0,g:0,b:0,alpha:0}});
-  await image.clone().png().toFile(`public/finflo-logo-${theme}.png`);
-  await image.clone().webp({lossless:true}).toFile(`public/finflo-logo-${theme}.webp`);
+  await image.webp({lossless:true}).toFile(`public/finflo-logo-${theme}.webp`);
 }
 console.log('Exported transparent light and dark logos with smooth alpha edges.');

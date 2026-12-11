@@ -1,12 +1,11 @@
 import {describe, expect, it} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {parsePreferences, resolvePreferences, currencyText, currencyLabel} from '@/lib/i18n/preferences';
+import {parsePreferences, resolvePreferences, currencyText, currencyLabel} from '@/lib/preferences';
 import {calculatorCurrencyPolicy, resolveCalculatorCurrency} from '@/lib/calculators/currency-policy';
 import {definitionMap} from '@/lib/calculators/registry';
 import {formatMetric} from '@/lib/calculators/format-metric';
 import {CalculatorResult} from '@/components/calculators/result';
 import {CalculatorField} from '@/components/calculators/field';
-import {LanguageProvider} from '@/components/i18n/provider';
 
 const mode = (slug: string, algorithm?: string) => {
   const definition = definitionMap.get(slug)!;
@@ -14,17 +13,12 @@ const mode = (slug: string, algorithm?: string) => {
 };
 
 describe('country and currency preferences', () => {
-  it('suggests language defaults and keeps explicit choices across languages', () => {
-    expect(resolvePreferences('en', {})).toEqual({country: 'US', currency: 'USD'});
-    expect(resolvePreferences('de', {})).toEqual({country: 'DE', currency: 'EUR'});
-    expect(resolvePreferences('pt', {})).toEqual({country: 'BR', currency: 'BRL'});
-    expect(resolvePreferences('ar', {})).toEqual({country: 'AE', currency: 'AED'});
-    expect(resolvePreferences('hi', {})).toEqual({country: 'IN', currency: 'INR'});
-    expect(resolvePreferences('tl', {})).toEqual({country: 'PH', currency: 'PHP'});
-    expect(resolvePreferences('hi', {country: 'PH'})).toEqual({country: 'PH', currency: 'PHP'});
-    expect(resolvePreferences('tl', {country: 'IN', currency: 'USD'})).toEqual({country: 'IN', currency: 'USD'});
-    expect(resolvePreferences('fr', {country: 'CA'})).toEqual({country: 'CA', currency: 'CAD'});
-    expect(resolvePreferences('ar', {country: 'CA', currency: 'EUR'})).toEqual({country: 'CA', currency: 'EUR'});
+  it('defaults to US dollars and respects saved country and currency choices', () => {
+    expect(resolvePreferences({})).toEqual({country: 'US', currency: 'USD'});
+    expect(resolvePreferences({country: 'PH'})).toEqual({country: 'PH', currency: 'PHP'});
+    expect(resolvePreferences({country: 'IN', currency: 'USD'})).toEqual({country: 'IN', currency: 'USD'});
+    expect(resolvePreferences({country: 'CA'})).toEqual({country: 'CA', currency: 'CAD'});
+    expect(resolvePreferences({country: 'CA', currency: 'EUR'})).toEqual({country: 'CA', currency: 'EUR'});
   });
   it('ignores invalid or tampered browser storage', () => {
     for (const raw of ['invalid', 'null', '[]', '{"country":"constructor","currency":"toString"}', '{"country":{},"currency":123}']) expect(parsePreferences(raw)).toEqual({});
@@ -47,13 +41,13 @@ describe('country and currency preferences', () => {
     expect(calculatorCurrencyPolicy('fuel-cost-calculator',mode('fuel-cost-calculator','fuel-units')).kind).toBe('independent');
   });
   it('changes currency formatting, not numeric values or arbitrary text', () => {
-    expect(formatMetric({label:'Total',value:1234.5,format:'money'},'EUR','de')).toBe('1.234,50 €');
+    expect(formatMetric({label:'Total',value:1234.5,format:'money'},'EUR')).toBe('€1,234.50');
     expect(formatMetric({label:'Total',value:1234.5,format:'money'},'JPY','en')).toBe('¥1,235');
     expect(formatMetric({label:'Total',value:12.345,format:'money'},'KWD','en')).toContain('12.35');
-    expect(formatMetric({label:'Total',value:'USD $ user content'},'EUR','de')).toBe('USD $ user content');
+    expect(formatMetric({label:'Total',value:'USD $ user content'},'EUR')).toBe('USD $ user content');
     expect(currencyText('Price ($/kWh)','EUR')).toBe('Price (EUR/kWh)');
-    expect(currencyLabel('Dollars','EUR',text=>text)).toBe('Fixed amount');
-    const html=renderToStaticMarkup(<LanguageProvider locale="en" messages={{}}><CalculatorResult currency="EUR" result={{metrics:[{label:'Result',value:'USD $ user content'}],table:{headers:['Amount ($)'],rows:[['CAD $ user content']]}}}/></LanguageProvider>);
+    expect(currencyLabel('Dollars','EUR')).toBe('Fixed amount');
+    const html=renderToStaticMarkup(<CalculatorResult currency="EUR" result={{metrics:[{label:'Result',value:'USD $ user content'}],table:{headers:['Amount ($)'],rows:[['CAD $ user content']]}}}/>);
     expect(html).toContain('Amount (EUR)');
     expect(html).toContain('CAD $ user content');
     expect(html).toContain('USD $ user content');
@@ -62,7 +56,7 @@ describe('country and currency preferences', () => {
   });
   it('updates input units without changing the stored input', () => {
     const field=mode('loan-calculator').fields.find(field=>field.key==='principal')!;
-    const html=renderToStaticMarkup(<LanguageProvider locale="en" messages={{}}><CalculatorField currency="EUR" field={field} value="1234.5" prefix="test" onChange={()=>{}}/></LanguageProvider>);
+    const html=renderToStaticMarkup(<CalculatorField currency="EUR" field={field} value="1234.5" prefix="test" onChange={()=>{}}/>);
     expect(html).toContain('<span>EUR</span>');
     expect(html).toContain('value="1234.5"');
     expect(field.unit).toBe('$');

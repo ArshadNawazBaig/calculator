@@ -1,8 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {definitions} from '@/lib/calculators/registry';
-import {locales} from '@/lib/i18n/config';
-import {getContentDictionary} from '@/lib/i18n/content';
+
 import {calculatorInsights} from '@/lib/editorial-insights';
 import {CalculatorInsight} from '@/components/content/calculator-insight';
 import {GuideIllustration} from '@/components/content/guide-illustration';
@@ -10,46 +9,43 @@ import {ClockComparison} from '@/components/time/clock-comparison';
 import {WheelOdds} from '@/components/spin-wheels/wheel-odds';
 import {mortgageIllustration,growthIllustration,bmiIllustration} from '@/lib/guide-illustrations';
 import {compareMetrics} from '@/lib/scenario-comparison';
-import explanationCopy from '@/data/locales/explanations.json';
-import guideCopy from '@/data/locales/guide-visuals.json';
-import demoCopy from '@/data/locales/learning-demos.json';
-import utilityCopy from '@/data/locales/utility-guidance.json';
+import explanationCopy from '@/data/explanations.json';
+import guideCopy from '@/data/guide-visuals.json';
+import demoCopy from '@/data/learning-demos.json';
+import utilityCopy from '@/data/utility-guidance.json';
 import informationNotes from '@/data/insights/information.json';
 import {information} from '@/data/information';
 import {InformationInsight} from '@/components/content/information-insight';
 
 describe('original calculator interpretation',()=>{
-  it('covers every calculator in every language with distinct published guidance',()=>{
+  it('covers every calculator with distinct published guidance',()=>{
     expect(Object.keys(calculatorInsights).sort()).toEqual(definitions.map(definition=>definition.slug).sort());
-    for(const locale of locales){
-      const bodies=new Set<string>();
-      for(const definition of definitions){
-        const insight=calculatorInsights[definition.slug]?.[locale];
-        expect(insight,`${definition.slug}/${locale}`).toBeDefined();
-        expect(insight.heading.trim()).toBeTruthy();
-        expect(insight.body.trim()).toBeTruthy();
-        expect(bodies.has(insight.body),`${definition.slug}/${locale}: duplicate prose`).toBe(false);
-        bodies.add(insight.body);
-        if(locale!=='en')expect(insight.body).not.toBe(calculatorInsights[definition.slug].en.body);
-        const html=renderToStaticMarkup(<CalculatorInsight slug={definition.slug} locale={locale}/>);
-        expect(html).toContain('data-calculator-insight');
-        expect(html).toContain('<h2>');
-        expect(html).not.toMatch(/undefined|<unk>|⁇/);
-      }
+    const bodies=new Set<string>();
+    for(const definition of definitions){
+      const insight=calculatorInsights[definition.slug];
+      expect(insight,`${definition.slug}`).toBeDefined();
+      expect(insight.heading.trim()).toBeTruthy();
+      expect(insight.body.trim()).toBeTruthy();
+      expect(bodies.has(insight.body),`${definition.slug}/duplicate prose`).toBe(false);
+      bodies.add(insight.body);
+
+      const html=renderToStaticMarkup(<CalculatorInsight slug={definition.slug}/>);
+      expect(html).toContain('data-calculator-insight');
+      expect(html).toContain('<h2>');
+      expect(html).not.toMatch(/undefined|<unk>|⁇/);
     }
   });
-  it('keeps standalone explanation controls completely localized',()=>{
+  it('keeps standalone explanation controls populated',()=>{
     const leaves=(value:unknown,prefix=''):Record<string,string>=>typeof value==='string'?{[prefix]:value}:Object.assign({},...Object.entries(value as Record<string,unknown>).map(([key,child])=>leaves(child,`${prefix}.${key}`)));
-    for(const dictionary of [explanationCopy,guideCopy,demoCopy,utilityCopy])for(const locale of locales){
-      const entries=leaves(dictionary[locale]);
-      expect(Object.keys(entries).sort()).toEqual(Object.keys(leaves(dictionary.en)).sort());
+    for(const dictionary of [explanationCopy,guideCopy,demoCopy,utilityCopy]){
+      const entries=leaves(dictionary);
       for(const value of Object.values(entries))expect(value.trim()).toBeTruthy();
     }
   });
-  it('publishes page-specific guidance on every information page in every language',()=>{
+  it('publishes page-specific guidance on every information page',()=>{
     expect(Object.keys(informationNotes).sort()).toEqual(Object.keys(information).sort());
-    for(const slug of Object.keys(informationNotes))for(const locale of locales){
-      const html=renderToStaticMarkup(<InformationInsight slug={slug} locale={locale}/>);
+    for(const slug of Object.keys(informationNotes)){
+      const html=renderToStaticMarkup(<InformationInsight slug={slug}/>);
       expect(html).toContain('data-information-insight');
       expect(html).toContain('<h2>');
     }
@@ -95,14 +91,11 @@ describe('numerical explanation examples',()=>{
     expect(html).toContain('Jan 16, 2026');
     expect(html).toContain('2026-01-15T23:30:00.000Z');
   });
-  it.each(locales.filter(locale=>locale!=='en'))('renders readable guide tables in %s',async locale=>{
-    const messages=await getContentDictionary(locale);
+  it('renders readable guide tables in the initial HTML',async () =>{
     for(const slug of ['understanding-mortgage-payments','compound-interest-and-contributions','bmi-as-a-screening-tool']){
-      const html=renderToStaticMarkup(<GuideIllustration slug={slug} locale={locale} messages={messages}/>);
+      const html=renderToStaticMarkup(<GuideIllustration slug={slug}/>);
       expect(html).toContain('<table');
-      expect(html).not.toContain('Initial deposit');
-      expect(html).not.toContain(guideCopy.en.mortgageNote);
-      expect(html).not.toContain('<th scope="col">Balance</th>');
+      expect(html).toContain('<th scope="col">');
       expect(html).not.toMatch(/\{(?:principal|payment|rate|years|weight)\}/);
     }
   });

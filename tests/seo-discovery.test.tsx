@@ -4,10 +4,7 @@ import {catalog, definitionMap, relatedTools, toolMap} from '@/lib/calculators/r
 import {calculatorFamilies, relatedCalculatorSlugs} from '@/data/calculator-relationships';
 import {guides, guideCalculators} from '@/data/guides';
 import {RelatedGuides} from '@/components/content/related-guides';
-import {getDictionary, sharedMessages, cardMessages} from '@/lib/i18n/dictionaries';
-import {getContentDictionary} from '@/lib/i18n/content';
-import {locales, translator} from '@/lib/i18n/config';
-import {searchCalculators} from '@/lib/calculator-search';
+
 import {breadcrumbData, guideData} from '@/lib/structured-data';
 import {pageMetadata} from '@/lib/metadata';
 import {calculate} from '@/lib/calculators/engine';
@@ -17,7 +14,7 @@ import content from '@/data/calculator-content.json';
 import {practicalGuides} from '@/data/practical-guides';
 import {information} from '@/data/information';
 
-describe('calculator discovery and translated payloads', () => {
+describe('calculator discovery', () => {
   it('opens the card tool with a card payoff example without mutating shared loan fields',async()=>{
     const card=definitionMap.get('credit-card-calculator')!;
     const loan=definitionMap.get('loan-calculator')!;
@@ -40,15 +37,9 @@ describe('calculator discovery and translated payloads', () => {
       if(fragment)expect(definitionMap.get(slug)?.modes.some(mode=>`mode-${mode.id}`===fragment),link.href).toBe(true);
     }
     expect(renderToStaticMarkup(<RelatedGuides slug="grade-calculator"/>)).toContain('/guides/weighted-grades-and-final-exam-targets');
-    for(const locale of locales.filter(locale=>locale!=='en')){
-      const messages=await getContentDictionary(locale);
-      const html=renderToStaticMarkup(<RelatedGuides slug="grade-calculator" locale={locale} messages={messages}/>);
-      expect(html).toContain(`href="/${locale}/guides/weighted-grades-and-final-exam-targets"`);
-      expect(html).toContain(renderToStaticMarkup(translator(messages)(practicalGuides['weighted-grades-and-final-exam-targets'].title)));
-      expect(html).not.toContain(practicalGuides['weighted-grades-and-final-exam-targets'].description);
-    }
+
   }, 20_000);
-  it('omits brand suffixes from search and social titles and translates descriptive calculator titles', async () => {
+  it('omits brand suffixes from search and social titles', async () => {
     for (const [title, expected] of [['Loan Calculator', 'Loan Calculator'], ['Loan Calculator | Finflo', 'Loan Calculator'], ['About Finflo', 'About Finflo']]) {
       const metadata = pageMetadata(title, 'Description', '/loan-calculator');
       const absolute = (metadata.title as {absolute: string}).absolute;
@@ -57,13 +48,10 @@ describe('calculator discovery and translated payloads', () => {
       expect(metadata.twitter?.title).toBe(absolute);
     }
     const slugs = ['compound-interest-calculator','interest-calculator','savings-calculator','future-value-calculator','investment-calculator','loan-calculator','mortgage-calculator','retirement-calculator','date-calculator','time-duration-calculator','percent-calculator','discount-calculator'];
-    for (const locale of locales) {
-      const messages = await getContentDictionary(locale), t = translator(messages);
-      for (const slug of slugs) {
-        const title = getCalculatorSeoTitle(slug)!;
-        expect(title).toBeTruthy();
-        if (locale !== 'en') expect(t(title)).not.toBe(title);
-      }
+    for (const slug of slugs) {
+      const title = getCalculatorSeoTitle(slug)!;
+      expect(title).toBeTruthy();
+
     }
   }, 20_000);
 
@@ -119,54 +107,25 @@ describe('calculator discovery and translated payloads', () => {
     expect(converted.metrics[0].value).toBeCloseTo(((1 + .12 / 12) ** 12 - 1) * 100, 4);
   });
 
-  it('keeps translated search and selectively restores every displayed card description', async () => {
-    for (const locale of locales.filter(locale=>locale!=='en')) {
-      const messages = await getDictionary(locale), shared = sharedMessages(messages);
-      expect(Object.keys(shared).some(key=>key.startsWith('description.'))).toBe(false);
-      const related = relatedTools(toolMap.get('bmi-calculator')!);
-      const cards = cardMessages(messages,related);
-      expect(Object.keys(cards)).toHaveLength(6);
-      for (const tool of catalog) {
-        expect(shared[`tool.${tool.slug}`]).toBe(messages[`tool.${tool.slug}`]);
-        expect(cardMessages(messages,[tool])[`description.${tool.slug}`]).toBe(messages[`description.${tool.slug}`]);
-      }
-      const query = messages['tool.compound-interest-calculator'];
-      expect(searchCalculators(query,undefined,shared)[0].slug).toBe('compound-interest-calculator');
-      expect(JSON.stringify(shared).length + JSON.stringify(cards).length).toBeLessThan(JSON.stringify(messages).length);
-    }
-  });
-
-  it('renders translated guide links in server HTML with valid destinations', async () => {
+  it('renders guide links in server HTML with valid destinations', async () => {
     for (const [slug, tools] of Object.entries(guideCalculators)) {
       expect(guides[slug]).toBeDefined();
       for (const tool of tools) expect(definitionMap.has(tool),tool).toBe(true);
     }
-    for (const locale of locales) {
-      const messages = await getContentDictionary(locale), t = translator(messages);
-      const html = renderToStaticMarkup(<RelatedGuides slug="bmi-calculator" locale={locale} messages={messages}/>);
-      expect(html).toContain(`href="${locale==='en'?'':`/${locale}`}/guides/bmi-as-a-screening-tool"`);
-      expect(html).toContain(renderToStaticMarkup(t(guides['bmi-as-a-screening-tool'].title)));
-    }
+    const html = renderToStaticMarkup(<RelatedGuides slug="bmi-calculator"/>);
+    expect(html).toContain(`href="/guides/bmi-as-a-screening-tool"`);
+    expect(html).toContain(renderToStaticMarkup(guides['bmi-as-a-screening-tool'].title));
   });
 
-  it('aligns guide authorship and localized breadcrumbs without invented review dates', () => {
-    const data = guideData('Guía','Descripción','/guides/bmi-as-a-screening-tool','es');
+  it('aligns guide authorship and breadcrumbs without invented review dates', () => {
+    const data = guideData('Guide','Description','/guides/bmi-as-a-screening-tool');
     expect(data.author.name).toBe('Finflo');
     expect(data.author['@type']).toBe('Organization');
-    expect(data.author.url).toBe('https://finflo.org/es/about');
+    expect(data.author.url).toBe('https://finflo.org/about');
     expect(data).not.toHaveProperty('dateModified');
-    const crumbs = breadcrumbData([{name:'Inicio',path:'/'},{name:'Guías',path:'/guides'}],'es');
-    expect(crumbs.itemListElement.map(item=>item.item)).toEqual(['https://finflo.org/es','https://finflo.org/es/guides']);
+    const crumbs = breadcrumbData([{name:'Home',path:'/'},{name:'Guides',path:'/guides'}]);
+    expect(crumbs.itemListElement.map(item=>item.item)).toEqual(['https://finflo.org/','https://finflo.org/guides']);
     expect(pageMetadata('Free calculators','Description','/').title).toEqual({absolute:'Free calculators'});
   });
 
-  it('preserves the negative privacy promise and provider identities in Hindi', async () => {
-    const messages = await getContentDictionary('hi');
-    expect(messages['Cookies, advertising, and analytics']).toBe('कुकीज़, विज्ञापन और विश्लेषण');
-    expect(messages['FOSSGIS routing and privacy information']).toContain('FOSSGIS');
-    expect(messages['Nominatim privacy policy']).toContain('Nominatim');
-    const promise = Object.entries(messages).find(([key])=>key.startsWith('Most Finflo calculations run in your browser without an account.'))![1];
-    expect(promise).toContain('न किसी एप्लिकेशन डेटाबेस में सहेजता है');
-    expect(promise).toContain('न अगली विज़िट पर उन्हें बहाल करता है');
-  });
 });

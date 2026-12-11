@@ -1,4 +1,3 @@
-import {isPublishedLocale} from '../../src/lib/i18n/config';
 import {test, expect, type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {PDFDocument} from 'pdf-lib';
@@ -103,15 +102,6 @@ test('group expense rows show exact settlements and export them',async({page})=>
   const downloading=page.waitForEvent('download'); await page.getByRole('button',{name:'CSV',exact:true}).click();
   const file=await downloading; const csv=await readFile((await file.path())!,'utf8');
   expect(csv).toContain('"Settlement","Sam","Alex"'); expect(csv).toContain('"Settlement","Jordan","Alex"');
-});
-
-test('toolkit tools retain the language selected in the directory',async({page})=>{
-  test.skip(!isPublishedLocale('es'), 'This translation is not published.');
-  await page.goto('/es/calculators/finance/other');
-  const card=page.locator('[data-calculator-card="invoice-generator"]');
-  await expect(card).toContainText('Generador de facturas y presupuestos');
-  await expect(card.locator('a').first()).toHaveAttribute('href','/es/invoice-generator');
-  await card.locator('a').first().click(); await expect(page).toHaveURL(/\/es\/invoice-generator$/);
 });
 
 for(const slug of ['invoice-generator','expense-splitter','net-worth-tracker']) test(`${slug}: keyboard labels and accessible content`,async({page})=>{

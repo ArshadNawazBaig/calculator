@@ -449,110 +449,6 @@ h4 {
   color: var(--color-muted);
   margin-top: 34px;
 }
-.mortgage-preview {
-  background: var(--color-card);
-  border: 1px solid var(--color-line);
-  border-radius: 12px;
-  padding: 25px 26px 20px;
-  box-shadow: 0 8px 30px #00000026;
-  min-width: 0;
-}
-.mortgage-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 25px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--color-line);
-}
-.mortgage-top h2 {
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: -0.45px;
-}
-.mortgage-top p {
-  font-size: 13px;
-  color: var(--color-muted);
-  margin-top: 4px;
-}
-.feature-icon {
-  display: grid;
-  place-items: center;
-  color: var(--color-brand-text);
-  width: 40px;
-  height: 42px;
-  flex-shrink: 0;
-}
-.mortgage-full-link {
-  margin-left: auto;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-brand-text);
-  max-width: 64px;
-  text-align: right;
-  line-height: 1.5;
-  text-decoration: underline;
-  text-decoration-color: var(--color-line-strong);
-  text-underline-offset: 3px;
-}
-.quick-fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 17px;
-  margin-bottom: 20px;
-}
-.quick-fields label {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  display: block;
-  min-width: 0;
-}
-.input-affix {
-  display: flex;
-  align-items: center;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 6px;
-  gap: 6px;
-  padding: 0 12px;
-  margin-top: 7px;
-  color: var(--color-muted);
-  background: var(--color-card);
-}
-.input-affix:focus-within {
-  border-color: var(--color-focus);
-}
-.input-affix input {
-  border: 0;
-  background: none;
-  min-width: 0;
-  width: 100%;
-  height: 46px;
-  color: var(--color-ink);
-  font-size: 16px;
-  appearance: textfield;
-  font-variant-numeric: tabular-nums;
-}
-.input-affix input::-webkit-inner-spin-button {
-  appearance: none;
-}
-.quick-fields [data-ui-control] {
-  margin-top: 7px;
-}
-.preview-result {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-top: 1px solid var(--color-line);
-  margin-top: 23px;
-  padding-top: 21px;
-  gap: 12px;
-}
-.result-label {
-  font-size: 12px;
-  color: var(--color-muted);
-}
 .payment {
   font-size: 35px;
   font-weight: 700;
@@ -567,10 +463,6 @@ h4 {
   letter-spacing: 0;
   color: var(--color-muted);
   margin-left: 6px;
-}
-.result-note {
-  font-size: 12px;
-  color: var(--color-muted);
 }
 .donut {
   height: 65px;
@@ -590,105 +482,8 @@ h4 {
   place-items: center;
   color: var(--color-brand-text);
 }
-.breakdown-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin-top: 18px;
-  font-size: 12px;
-  color: var(--color-muted);
-}
-.breakdown-legend > span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.breakdown-legend strong {
-  font-weight: 600;
-  color: var(--color-text-secondary);
-  margin-left: 3px;
-}
-.breakdown-legend i {
-  height: 7px;
-  width: 7px;
-  border-radius: 2px;
-}
-.estimate-note {
-  display: flex;
-  gap: 6px;
-  align-items: start;
-  color: var(--color-muted);
-  font-size: 11px;
-  margin-top: 17px;
-  line-height: 1.6;
-}
-.estimate-note svg {
-  margin-top: 3px;
-}
 .home-content {
   padding-top: 36px;
-}
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0;
-  padding-bottom: 36px;
-  border-bottom: 1px solid var(--color-line);
-}
-.category-card {
-  padding: 2px 25px;
-  border-right: 1px solid var(--color-line);
-  min-width: 0;
-}
-.category-card:first-child {
-  padding-left: 0;
-}
-.category-card:last-child {
-  padding-right: 0;
-  border-right: 0;
-}
-.category-top {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-.category-icon {
-  color: var(--color-brand-text);
-  display: flex;
-}
-.category-top h3 {
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.4px;
-}
-.category-top a:hover {
-  color: var(--color-brand-text);
-}
-.category-card > p {
-  font-size: 14px;
-  color: var(--color-muted);
-  line-height: 1.8;
-  margin: 13px 0 18px;
-  max-width: 260px;
-}
-.category-links {
-  display: grid;
-  gap: 8px;
-}
-.category-links a {
-  font-size: 14px;
-  line-height: 1.8;
-  font-weight: 550;
-  color: var(--color-text-secondary);
-  width: fit-content;
-}
-.category-links a:hover {
-  color: var(--color-brand-text);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.popular-section {
-  padding: 42px 0;
 }
 .section-heading {
   display: flex;
@@ -1294,9 +1089,6 @@ td:first-child {
 .aside-note .button > svg {
   flex-shrink: 0;
 }
-.aside-note:dir(rtl) .button > svg {
-  transform: rotate(180deg);
-}
 .document-page .document-body {
   max-width: 800px;
 }
@@ -1496,27 +1288,6 @@ td:first-child {
   .hero-description {
     font-size: 16px;
   }
-  .mortgage-preview {
-    padding: 22px;
-  }
-  .mortgage-top {
-    gap: 8px;
-  }
-  .mortgage-top h2 {
-    font-size: 16px;
-  }
-  .feature-icon {
-    width: 30px;
-  }
-  .category-card {
-    padding-inline: 18px;
-  }
-  .category-top {
-    gap: 9px;
-  }
-  .category-top h3 {
-    font-size: 15px;
-  }
   .tool-reading {
     gap: 38px;
     grid-template-columns: minmax(0, 1fr) 240px;
@@ -1536,9 +1307,6 @@ td:first-child {
   .hero h1 {
     font-size: 39px;
   }
-  .mortgage-full-link {
-    display: none;
-  }
   .hero-description .desktop-break {
     display: none;
   }
@@ -1550,17 +1318,6 @@ td:first-child {
     padding-inline: 15px;
   }
   .hero .search input {
-    font-size: 14px;
-  }
-  .category-top {
-    flex-direction: column;
-    align-items: start;
-    gap: 14px;
-  }
-  .category-top h3 {
-    font-size: 16px;
-  }
-  .category-links a {
     font-size: 14px;
   }
   .directory-grid {
@@ -1625,55 +1382,6 @@ td:first-child {
   }
   .hero-note {
     margin-top: 24px;
-  }
-  .mortgage-preview {
-    max-width: none;
-  }
-  .mortgage-top {
-    gap: 12px;
-  }
-  .mortgage-top h2 {
-    font-size: 18px;
-  }
-  .mortgage-full-link {
-    display: block;
-    max-width: none;
-    font-size: 13px;
-  }
-  .quick-fields {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .preview-result {
-    align-items: center;
-  }
-  .category-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 0;
-  }
-  .category-card {
-    padding-inline: 24px;
-  }
-  .category-card:nth-child(2) {
-    border-right: 0;
-    padding-right: 0;
-  }
-  .category-card:nth-child(3) {
-    padding-left: 0;
-  }
-  .category-top {
-    flex-direction: row;
-    align-items: center;
-  }
-  .category-top h3 {
-    font-size: 17px;
-  }
-  .category-card > p {
-    font-size: 14px;
-    max-width: none;
-  }
-  .category-links a {
-    font-size: 14px;
   }
   .popular-grid {
     column-gap: 24px;
@@ -1761,32 +1469,6 @@ td:first-child {
   .suggestions {
     gap: 15px;
   }
-  .mortgage-preview {
-    padding: 20px;
-  }
-  .mortgage-top {
-    flex-wrap: wrap;
-    gap: 9px;
-    padding-bottom: 18px;
-    margin-bottom: 20px;
-  }
-  .mortgage-top h2 {
-    font-size: 16px;
-  }
-  .mortgage-top p {
-    font-size: 11px;
-  }
-  .mortgage-full-link {
-    max-width: 46px;
-    font-size: 11px;
-  }
-  .quick-fields {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 12px;
-  }
-  .quick-fields label {
-    font-size: 14px;
-  }
   .payment {
     font-size: 31px;
   }
@@ -1802,44 +1484,8 @@ td:first-child {
     height: 42px;
     width: 42px;
   }
-  .breakdown-legend {
-    font-size: 11px;
-    gap: 9px;
-  }
-  .estimate-note {
-    font-size: 11px;
-  }
   .home-content {
     padding-top: 30px;
-  }
-  .category-grid {
-    gap: 25px 0;
-    padding-bottom: 28px;
-  }
-  .category-card {
-    padding-inline: 15px;
-  }
-  .category-top {
-    flex-direction: column;
-    align-items: start;
-    gap: 11px;
-  }
-  .category-top h3 {
-    font-size: 16px;
-  }
-  .category-card > p {
-    font-size: 14px;
-    margin-top: 10px;
-    margin-bottom: 14px;
-  }
-  .category-links {
-    gap: 9px;
-  }
-  .category-links a {
-    font-size: 14px;
-  }
-  .popular-section {
-    padding: 30px 0;
   }
   .section-heading {
     gap: 18px;
@@ -1911,6 +1557,9 @@ td:first-child {
   }
   .page-content {
     padding-top: 12px;
+  }
+  .tool-page.page-content {
+    padding-top: 0;
   }
   .breadcrumbs {
     font-size: 12px;
@@ -2345,49 +1994,6 @@ td:first-child {
 .file-codec a {
   text-decoration: underline;
   color: var(--color-brand-text);
-}
-
-/* Language-aware shared layouts and explicit original-language references. */
-html[dir='rtl'] {
-  --font-sans: var(--font-arabic), 'Tahoma', sans-serif;
-}
-html[lang='hi'] {
-  --font-sans: var(--font-hindi), 'Nirmala UI', sans-serif;
-}
-html[dir='rtl'] h1,
-html[dir='rtl'] h2,
-html[dir='rtl'] h3,
-html[dir='rtl'] .eyebrow {
-  letter-spacing: normal;
-}
-html[dir='rtl'] .lucide-chevron-right,
-html[dir='rtl'] .lucide-chevron-left {
-  transform: scaleX(-1);
-}
-html[dir='rtl'] .formula-block,
-html[dir='rtl'] input[type='number'],
-html[dir='rtl'] input[type='time'] {
-  direction: ltr;
-  text-align: start;
-}
-.translation-notice {
-  border: 1px solid var(--color-line);
-  border-inline-start: 3px solid var(--color-brand);
-  border-radius: 6px;
-  padding: 16px 20px;
-  margin-bottom: 28px;
-  background: var(--color-surface);
-  font-size: 13px;
-  line-height: 1.7;
-}
-.translation-notice p {
-  margin-block: 4px 6px;
-  color: var(--color-muted);
-}
-.translation-notice a {
-  color: var(--color-brand-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .directory-guidance {

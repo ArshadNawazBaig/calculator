@@ -1,5 +1,5 @@
 import type {Mode} from './types';
-import type {Currency} from '@/lib/i18n/preferences';
+import type {Currency} from '@/lib/preferences';
 
 type CurrencyPolicy = {kind: 'selectable'} | {kind: 'fixed'; currency: Currency} | {kind: 'independent'} | {kind: 'none'};
 const fixedTools: Record<string, Currency> = {

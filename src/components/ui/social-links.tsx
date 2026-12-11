@@ -12,21 +12,20 @@ type SocialLinksProps = {
   headingId: string;
   contextHeadingId?: string;
   className?: string;
-  t: (text: string) => string;
 };
 
-export function SocialLinks({headingId, contextHeadingId, className, t}: SocialLinksProps) {
+export function SocialLinks({headingId, contextHeadingId, className}: SocialLinksProps) {
   const labelledBy = contextHeadingId ? `${headingId} ${contextHeadingId}` : headingId;
   return (
     <nav className={className ? `social-links ${className}` : 'social-links'} aria-labelledby={labelledBy}>
-      <strong id={headingId}>{t('Follow Finflo')}</strong>
+      <strong id={headingId}>Follow Finflo</strong>
       <ul>
         {socialAccounts.map(({name, href}) => (
           <li key={name}>
             <a href={href} target="_blank" rel="me noopener noreferrer">
               <SpriteIcon sprite={socialIcons} symbol={name.toLowerCase()} size={18}
                 viewBox="0 0 16 16" fill="currentColor" stroke="none"/>
-              {name}<span className="sr-only"> {t('(opens in a new tab)')}</span>
+              {name}<span className="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
         ))}

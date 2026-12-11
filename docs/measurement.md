@@ -1,8 +1,26 @@
 # Search and visitor measurement
 
-Updated November 17, 2026: public crawl checks and local analysis of supplied Search Console CSV exports are available. The latest available performance export covers October 17–November 13, before the November 15–17 content and language updates. Search Console/Bing account actions remain unavailable, and the sampled live pages do not load visitor analytics. Missing measurements are unknown, not zero. The [October search growth release](seo-growth-2026-10-22.md) records historical work; use the deployed revision and dated checks to establish current behavior.
+The November 2–29, 2026 Google Web Search export for finflo.org recorded 226 clicks and 141,164 impressions in 28 days. That is 8.1 clicks per day and a 0.16% CTR across all countries. The US country row contained 114 clicks and 53,337 impressions. The November 23–29 property total was 74 clicks. Use the dates and filters when comparing later exports.
 
-Run `npm run audit:search -- /path/to/export-folder` to analyze the seven standard CSV exports. The generated `test-results/search-console.json` stays outside version control. It preserves property/page/query aggregation differences, reports complete seven-day trends and flags possible export truncation. Compare exports with matching search type, dates and filters; the independent CSV tables do not provide joined page/query/device data.
+The current goal is at least **200 Google Web Search clicks per day**. An average of 200 over 28 days requires 5,600 clicks. The daily goal also requires each day to reach 200. Run `npm run audit:search -- /path/to/export-folder` on the seven standard English Search Console CSVs. The report at `test-results/search-console.json` shows both measures, the number of reported days at the goal, seven-day trends and landing-page group totals. A missing date makes the full-window verdict unknown. Use `--daily-click-goal N` to evaluate another goal.
+
+## Mortgage and health search coverage
+
+| Search intent | Landing page | What to measure after publication |
+| --- | --- | --- |
+| California home payments and Florida mortgages with PMI | `/mortgage/california`, `/mortgage/florida` | State and county queries, clicks to the complete payment breakdown |
+| Texas property tax and Georgia millage estimates | `/mortgage/texas`, `/mortgage/georgia` | Tax-specific queries reaching the property-tax estimator on each page |
+| Mortgage and property tax in the other 46 states | `/mortgage` and its state links | Newly indexed states, county terms and pages receiving their first clicks |
+| Adult BMI for women over 50 and BMI in pounds | `/bmi-calculator` | Queries about age, units and screening on the established URL |
+| BMR for weight planning and TDEE in kg | `/bmr-calculator`, `/tdee-calculator` | Resting-energy and maintenance-energy questions on their respective pages |
+| Navy body fat in inches and ideal weight by height | `/body-fat-calculator`, `/ideal-weight-calculator` | Measurement, formula and unit-specific queries |
+
+Use the unfiltered Web date chart for the site goal. For US acquisition, export the same dates with the country set to United States. For complete group trends, filter the Performance report by page using the regular expressions below, then export its date chart. The ordinary pages export only describes the returned rows and can be truncated. Use a single page filter to see its actual queries.
+
+- State mortgage directory and calculators: `^https://finflo\.org/mortgage(/[-a-z]+)?/?$`
+- Five existing health calculators: `^https://finflo\.org/(bmi|bmr|tdee|body-fat|ideal-weight)-calculator/?$`
+
+Record the first production release and recrawl dates. Compare the first complete 28-day post-release period with the preceding period under the same filters, and reference the sitewide chart for progress toward 200. Starting home prices use Zillow Research state median sale prices for single-family homes and condos, rounded to $1,000. Data Provided by Zillow Group. Mortgage rates come from the FHFA annual state file. To refresh the sale prices, rates and Census benchmarks, review the source periods in `scripts/import-mortgage-benchmarks.py`, run the importer, and verify all 50 states and the county boundary vintage before publication. [Zillow Research housing data](https://www.zillow.com/research/data/) · [FHFA National Mortgage Database](https://www.fhfa.gov/data/nmdb) · [Census ACS summary files](https://www.census.gov/programs-surveys/acs/data/summary-file.html).
 
 ## Search ownership and reporting
 
@@ -16,15 +34,15 @@ The 203-page keyword inventory and 46 researched query candidates are in [the se
 
 The supplied performance export establishes its own dated observations; it does not prove current sitemap submission, current indexing coverage, account ownership or the effect of an undeployed change. Live account access is still needed for URL Inspection and submission actions. [Google setup guidance](https://developers.google.com/search/docs/monitor-debug/search-console-start).
 
-## Current organic-search priorities
+## Earlier organic-search work
 
-Use the existing canonical pages for area, ratio, volume, salary and time duration as the first measured group. They have observed search exposure in the supplied export. Start with the questions those tools actually answer; do not infer a page/query relationship from separate CSV tables or assume that low CTR proves a title defect.
+The earlier group covers the existing canonical pages for area, ratio, volume, salary and time duration. They have observed search exposure in the supplied export. Start with the questions those tools actually answer; do not infer a page/query relationship from separate CSV tables or assume that low CTR proves a title defect.
 
-The area, ratio and volume pages received substantive improvements on November 15–17. Keep their current titles stable while gathering data after Google recrawls them. The next discovery changes give salary and time duration persistent, translated homepage links, and consolidate repeated salary guidance. Confirm the exact deployed revision before attributing any traffic change to this work.
+The area, ratio and volume pages received substantive improvements on November 15–17. Keep their current titles stable while gathering data after Google recrawls them. The next discovery changes give salary and time duration persistent homepage links, and consolidate repeated salary guidance. Confirm the exact deployed revision before attributing any traffic change to this work.
 
 For each deployment:
 
-1. Record the revision, deployment date and verified canonical URLs in an ignored `docs/validation/` report. Check the initial HTML for correct titles, descriptions, indexability, working tool links and reciprocal language alternatives.
+1. Record the revision, deployment date and verified canonical URLs in an ignored `docs/validation/` report. Check the initial HTML for correct titles, descriptions, indexability, working tool links and redirects from former language URLs.
 2. Inspect the changed URLs in Search Console and request indexing where needed. Record Google's last-crawl date; publication alone does not establish that Google has processed the changes.
 3. Review complete seven-day windows for crawl or usability regressions, then compare matching 28-day periods for the same pages, devices, countries and search type. Read clicks, impressions, CTR and position together. Record when a comparison still overlaps the old version.
 4. Export page-filtered queries for the priority pages before choosing the next content task. Improve a missing explanation, measurement example or tool workflow when the query and page reveal a real gap. Keep existing useful URLs and fragment links working.
@@ -36,7 +54,7 @@ Organic search and referral traffic are separate measurements. Search Console me
 
 The prepared option is Cloudflare Web Analytics: page visits and loading performance. It is disabled until the operator adds the actual public site token to `NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN` and rebuilds the site. Setting up this measurement does not require moving DNS. Create the Finflo site in Cloudflare, choose manual beacon installation, and copy only the site's 32-character token. Do not paste an account API token.
 
-When enabled, the application only loads the beacon on the canonical hostname in an indexable build, and skips visitors who send Do Not Track or Global Privacy Control. The privacy/cookies pages automatically disclose the provider in every supported language. The component passes no form values, calculation results, selected files or custom calculator events. Cloudflare describes this service as not using cookies or local storage to identify visitors; this is a provider statement, not a general legal-compliance certification. [Setup](https://developers.cloudflare.com/web-analytics/get-started/), [privacy information](https://developers.cloudflare.com/web-analytics/about/), [query-string handling](https://developers.cloudflare.com/web-analytics/faq/).
+When enabled, the application only loads the beacon on the canonical hostname in an indexable build, and skips visitors who send Do Not Track or Global Privacy Control. The privacy/cookies pages automatically disclose the provider. The component passes no form values, calculation results, selected files or custom calculator events. Cloudflare describes this service as not using cookies or local storage to identify visitors; this is a provider statement, not a general legal-compliance certification. [Setup](https://developers.cloudflare.com/web-analytics/get-started/), [privacy information](https://developers.cloudflare.com/web-analytics/about/), [query-string handling](https://developers.cloudflare.com/web-analytics/faq/).
 
 Before enabling, check the actual provider settings and applicable notice requirements. After deployment verify requests, disclosures, preview-host exclusion and privacy signals in a browser. Clear the variable and rebuild to disable it. There is no paid subscription, advertising service or custom engagement collection configured by this work.
 

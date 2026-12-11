@@ -1,7 +1,6 @@
 "use client";
 import {RecordCsvControls} from './record-csv-controls';
-import {currencyLabel} from '@/lib/i18n/preferences';
-import {useI18n} from "@/components/i18n/provider";
+import {currencyLabel} from '@/lib/preferences';
 import {Plus,Trash2} from 'lucide-react';
 import {Dropdown} from '@/components/ui/dropdown';
 import {Button} from '@/components/ui/button';
@@ -9,8 +8,7 @@ import {DatePicker} from '@/components/ui/date-picker';
 import type {Field} from '@/lib/calculators/types';
 
 export function RecordRows({field,value,onChange,id,disabled,currency}:{currency?:string;field:Field;value:string;onChange:(value:string)=>void;id:string;disabled:boolean}){
- const {t}=useI18n();
- const text=(label:string)=>currency?currencyLabel(label,currency,t):t(label);
+ const text=(label:string)=>currency?currencyLabel(label, currency):label;
 
   let rows:Record<string,string>[]=[];
   try{const parsed=JSON.parse(value);if(Array.isArray(parsed)&&parsed.length<=100&&parsed.every(row=>row&&typeof row==='object'&&!Array.isArray(row)&&Object.values(row).every(v=>['string','number','boolean'].includes(typeof v))))rows=parsed.map(row=>Object.fromEntries(Object.entries(row).map(([key,value])=>[key,typeof value==='boolean'?(value?'yes':'no'):String(value)])));}catch{/* Calculation validation explains invalid row data. */}
@@ -24,8 +22,8 @@ export function RecordRows({field,value,onChange,id,disabled,currency}:{currency
       return <div className="record-cell" key={column.key}>{column.type!=='date'&&<label id={`${inputId}-label`} htmlFor={inputId}>{text(column.label)}</label>}
         {column.type==='select'?<Dropdown {...controlProps} options={(column.options??[]).map(option=>({...option,label:text(option.label)}))}/>:column.type==='date'?<DatePicker {...controlProps} aria-labelledby={undefined} label={text(column.label)}/>:<input id={inputId} value={current} onChange={event=>update(index,column.key,event.target.value)} type={column.type||'text'} step="any" autoComplete="off"/>}
       </div>;
-    })}</div><Button type="button" variant="ghost" className="record-remove" aria-label={t("Remove row {count}",{count:index+1})} onClick={()=>onChange(JSON.stringify(rows.filter((_,i)=>i!==index)))}><Trash2 size={16} aria-hidden="true"/></Button></div>)}
-    <Button type="button" variant="secondary" disabled={rows.length>=100} onClick={()=>onChange(JSON.stringify([...rows,Object.fromEntries(columns.map(c=>[c.key,c.default??'']))]))}><Plus size={16} aria-hidden="true"/> {t("Add row")}</Button>
+    })}</div><Button type="button" variant="ghost" className="record-remove" aria-label={`Remove row ${index+1}`} onClick={()=>onChange(JSON.stringify(rows.filter((_,i)=>i!==index)))}><Trash2 size={16} aria-hidden="true"/></Button></div>)}
+    <Button type="button" variant="secondary" disabled={rows.length>=100} onClick={()=>onChange(JSON.stringify([...rows,Object.fromEntries(columns.map(c=>[c.key,c.default??'']))]))}><Plus size={16} aria-hidden="true"/> Add row</Button>
     {field.csv&&<RecordCsvControls key={value} field={field} disabled={disabled} onChange={onChange}/>}
   </fieldset>;
 }

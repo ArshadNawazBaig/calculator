@@ -28,15 +28,15 @@ test('pregnancy graphics and sharing metadata are available without JavaScript',
   await context.close();
 });
 
-test('the mobile graphic is localized, accessible and leaves the calculator usable', async ({page}) => {
+test('the mobile graphic is accessible and leaves the calculator usable', async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
-  await page.goto('/ar/pregnancy-calculator');
+  await page.goto('/pregnancy-calculator');
   const graphic = page.locator('[data-pregnancy-visual]');
-  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await expect(graphic).toContainText('مثال لدورة مدتها 28 يومًا');
-  await expect(graphic.getByRole('img')).toHaveAttribute('alt', /حامل/);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://finflo.org/ar/pregnancy-calculator');
-  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', /حامل/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(graphic).toContainText('A 28-day cycle example');
+  await expect(graphic.getByRole('img')).toHaveAttribute('alt', /pregnant/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://finflo.org/pregnancy-calculator');
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', /pregnant/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect((await new AxeBuilder({page}).include('[data-pregnancy-visual]').analyze()).violations).toEqual([]);
 

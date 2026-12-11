@@ -17,7 +17,7 @@ describe('Versioned CDC data and independently calculated percentiles',()=>{
     await expect(run('bmi-calculator','child',{ageMonths:'6.5'})).rejects.toThrow();
   });
   it('preserves percentile under equivalent US measurements',async()=>{
-    const metric=await run('bmi-calculator','child',{weight:'30',height:'135'});
+    const metric=await run('bmi-calculator','child',{units:'metric',weight:'30',height:'135'});
     const us=await run('bmi-calculator','child',{units:'us',weight:'66.13867865546327',height:'53.1496062992126'});
     expect(Number(us.metrics[1].value)).toBeCloseTo(Number(metric.metrics[1].value),9);
   });

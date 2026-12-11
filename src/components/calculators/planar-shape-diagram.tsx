@@ -1,5 +1,4 @@
 import {ContentIllustration} from '@/components/illustrations/content-illustration';
-import type {Dictionary} from '@/lib/i18n/config';
 import styles from './area-shapes.module.css';
 import type {Values} from '@/lib/calculators/types';
 
@@ -37,12 +36,12 @@ export function planarMeasurementNote(slug: string, mode: string, values: Values
   return undefined;
 }
 
-export function PlanarShapeDiagram({slug, mode, values = {}, compact = false, messages = {}}: {
-  slug: string; mode: string; values?: Values; compact?: boolean; messages?: Dictionary;
+export function PlanarShapeDiagram({slug, mode, values = {}, compact = false}: {
+  slug: string; mode: string; values?: Values; compact?: boolean;
 }) {
   const pair = mode === 'pair' ? values.pair?.split(',') || [] : [];
   const marks = ['h', 'A', 'B'].filter(mark => pair.includes(mark)).join('-') || 'plain';
   const variant = slug === 'circle-calculator' ? `circle-${values.known || 'radius'}`
     : slug === 'triangle-calculator' ? `triangle-${mode}` : `right-triangle-${marks}`;
-  return <ContentIllustration id={`planar-${variant}${compact ? '-compact' : ''}`} compact={compact} messages={messages} className={styles.diagram}/>;
+  return <ContentIllustration id={`planar-${variant}${compact ? '-compact' : ''}`} compact={compact} className={styles.diagram}/>;
 }

@@ -11,12 +11,8 @@ import sharp from 'sharp';
 const catalog = JSON.parse(await readFile('src/data/catalog.json', 'utf8'));
 const config = JSON.parse(await readFile('src/data/calculator-visual-themes.json', 'utf8'));
 const descriptions = JSON.parse(await readFile('scripts/illustrations/sources/calculator-symbols.json', 'utf8'));
-const translatedDescriptions = JSON.parse(await readFile('src/data/locales/calculator-symbols.json', 'utf8'));
 const iconDescriptions = new Map();
 for (const [description, names] of Object.entries(descriptions)) {
-  for (const locale of ['es', 'fr', 'de', 'pt', 'ar', 'hi', 'tl']) {
-    if (!translatedDescriptions[description]?.[locale]) throw new Error(`Missing ${locale} description for ${description}`);
-  }
   for (const name of names) {
     if (iconDescriptions.has(name)) throw new Error(`Duplicate description for ${name}`);
     iconDescriptions.set(name, description);

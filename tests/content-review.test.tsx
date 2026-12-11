@@ -4,8 +4,6 @@ import {WorkedExample} from '@/components/content/worked-example';
 import {catalog, definitions, definitionMap, noInitialExampleTools} from '@/lib/calculators/registry';
 import {calculate} from '@/lib/calculators/engine';
 import {defaults, type Values} from '@/lib/calculators/types';
-import {getContentDictionary} from '@/lib/i18n/content';
-import {locales} from '@/lib/i18n/config';
 
 // Expected values are independently evaluated examples published in the guide text.
 const cases: [string, string, Values, Record<string, number | string>][] = [
@@ -19,8 +17,8 @@ const cases: [string, string, Values, Record<string, number | string>][] = [
   ['debt-ratio-calculator', 'ratio', {income: '5000', housing: '1200', debt: '400'}, {'Total debt-to-income ratio': 32}],
   ['body-type-calculator', 'ratios', {waist: '80', hip: '100', height: '175', units: 'metric'}, {'Waist-to-hip ratio': 0.8, 'Waist-to-height ratio': 0.457142857142857}],
   ['bmr-calculator', 'energy', {weight: '70', height: '175', age: '30', sex: 'male', method: 'mifflin', units: 'metric'}, {'Estimated resting energy': 1648.75}],
-  ['tdee-calculator', 'energy', {weight: '65.125', height: '175', age: '30', activity: '1.2'}, {'Estimated resting energy': 1600, 'Estimated maintenance energy': 1920}],
-  ['tdee-calculator', 'energy', {weight: '65.125', height: '175', age: '30', activity: '1.55'}, {'Estimated resting energy': 1600, 'Estimated maintenance energy': 2480}],
+  ['tdee-calculator', 'energy', {units: 'metric', weight: '65.125', height: '175', age: '30', activity: '1.2'}, {'Estimated resting energy': 1600, 'Estimated maintenance energy': 1920}],
+  ['tdee-calculator', 'energy', {units: 'metric', weight: '65.125', height: '175', age: '30', activity: '1.55'}, {'Estimated resting energy': 1600, 'Estimated maintenance energy': 2480}],
   ['average-calculator', 'summary', {data: '10, 12, 14, 100'}, {'Mean': 34, 'Median': 13, 'Sum': 136}],
   ['standard-deviation-calculator', 'summary', {data: '2, 4, 6'}, {'Mean': 4, 'Sample variance': 4, 'Sample standard deviation': 2, 'Population standard deviation': 1.63299316185545}],
   ['confidence-interval-calculator', 'mean', {mean: '100', sd: '15', size: '100', confidence: '95', method: 'z'}, {'Lower bound': 97.0600540231899, 'Upper bound': 102.93994597681}],
@@ -71,16 +69,16 @@ describe('content review: readable server examples', () => {
     }
   });
 
-  it.each(locales.filter(locale => locale !== 'en'))('renders readable %s grade rows and preserves blank scores', async locale => {
+  it('renders readable grade rows and preserves blank scores', async () => {
     const mode = definitionMap.get('grade-calculator')!.modes[0];
     const result = await calculate('everyday', mode, defaults(mode));
-    const messages = await getContentDictionary(locale);
-    const html = renderToStaticMarkup(<WorkedExample mode={mode} result={result} currency="USD" messages={messages} locale={locale}/>);
+
+    const html = renderToStaticMarkup(<WorkedExample mode={mode} result={result} currency="USD"/>);
     expect(html).toContain('<table>');
-    expect(html).toContain(messages['Not entered']);
-    expect(html).toContain(messages['Homework']);
-    expect(html).not.toContain('Example result');
+    expect(html).toContain('Not entered');
+    expect(html).toContain('Homework');
+    expect(html).toContain('Example result');
     expect(html).not.toContain('&quot;score&quot;');
-    expect(html).not.toContain('Blank current scores are excluded');
+    expect(html).toContain('Blank current scores are excluded');
   });
 });

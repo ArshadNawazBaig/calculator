@@ -1,7 +1,5 @@
-import {isPublishedLocale} from '../../src/lib/i18n/config';
 import {test, expect, type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import {readFileSync} from 'node:fs';
 const pick = async (page: Page, id: string, option: string) => {
   await page.locator(`#${id}`).click();
   await page.getByRole('option', {name: option, exact: true}).click();
@@ -70,31 +68,4 @@ test('US design controls fit mobile and pass an accessibility check', async ({pa
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const audit = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   expect(audit.violations.map(v => v.id)).toEqual([]);
-});
-
-for (const locale of ['es','fr','de','pt','ar'] as const) test(`${locale}: design controls translate and county names stay intact`, async ({page}) => {
-  test.skip(!isPublishedLocale(locale), 'This translation is not published.');
-  const ui: Record<string,string> = JSON.parse(readFileSync(`src/data/locales/${locale}.json`, 'utf8'));
-  const content: Record<string,string> = JSON.parse(readFileSync(`src/data/locales/content/${locale}.json`, 'utf8'));
-  const t = (key: string) => ui[key] || content[key];
-  await page.setViewportSize({width: 390, height: 844});
-  await page.goto(`/${locale}/btu-calculator`);
-  await page.locator('#calculation-mode').getByRole('button', {name: t('US room and building heat transfer'), exact: true}).click();
-  await expect(page.locator('#us-design-state')).toContainText('Texas');
-  await pick(page, 'us-design-state', 'Alaska');
-  await pick(page, 'us-design-county', 'Fairbanks North Star');
-  await calculate(page);
-  await expect(page.locator('.primary-metric dt')).toHaveText(t('Steady heating load'));
-  await expect(page.locator('.primary-metric dd')).not.toBeEmpty();
-  await expect(page.locator('#calculation-table').getByRole('cell', {name: t('Opaque exterior walls'), exact: true})).toBeVisible();
-  await expect(page.locator('#calculation-table').getByRole('columnheader', {name: t('Assembly U-value (W/m²·K)'), exact: true})).toContainText('(W/m²·K)');
-  if (locale === 'es') {
-    const downloaded = page.waitForEvent('download');
-    await page.getByRole('button', {name: 'CSV', exact: true}).click();
-    const csv = readFileSync((await (await downloaded).path())!, 'utf8');
-    expect(csv).toContain(t('Opaque exterior walls'));
-    // CSV follows the displayed two-decimal precision: 110 ft² = 10.2193344 m².
-    expect(Number(csv.split(/\r?\n/)[1].split(',')[1].replaceAll('"', ''))).toBe(10.22);
-  }
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

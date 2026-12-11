@@ -49,8 +49,6 @@
 
 .actions a { min-width: 148px; gap: 12px; }
 .actions svg { flex-shrink: 0; }
-.actions:dir(rtl) svg { transform: rotate(180deg); }
-.page:dir(rtl) .code { letter-spacing: -.02em; padding-inline-end: .02em; }
 
 .popular {
   width: min(100%, 1120px);

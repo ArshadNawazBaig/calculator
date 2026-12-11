@@ -1,4 +1,3 @@
-import type {Dictionary} from "@/lib/i18n/config";
 import {toolListings,type ToolListing} from "@/lib/tool-listings";
 import type {ToolCategoryId} from "@/lib/site";
 
@@ -13,11 +12,11 @@ const index=toolListings.map(tool=>({
 }));
 
 /** Shared by live suggestions and the full results page. No calculation engines are loaded. */
-export function searchCalculators(query:string,category?:ToolCategoryId,messages:Dictionary={}):ToolListing[] {
+export function searchCalculators(query:string,category?:ToolCategoryId):ToolListing[] {
   const phrase=normalize(query);
   if(!phrase)return [];
   const terms=phrase.split(/\s+/);
-  return index.map(item=>{const title=messages[`tool.${item.tool.slug}`];return title?{...item,title:normalize(title),text:normalize(`${item.text} ${title} ${messages[item.tool.subcategory]||''}`)}:item;})
+  return index
     .filter(item=>(!category||item.tool.category===category)&&terms.every(term=>item.text.includes(term)))
     .map(item=>{
       const name=item.title.replace(/\s+calculator$/,"");

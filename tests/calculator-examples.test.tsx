@@ -8,8 +8,7 @@ import {calculatorExamples, exampleImage} from '@/lib/calculator-examples';
 import {calculate} from '@/lib/calculators/engine';
 import {catalog, definitionMap} from '@/lib/calculators/registry';
 import {defaults, type Values} from '@/lib/calculators/types';
-import {locales} from '@/lib/i18n/config';
-import {getContentDictionary} from '@/lib/i18n/content';
+
 import type {CategoryId} from '@/lib/site';
 
 describe('illustrated calculator examples', () => {
@@ -32,33 +31,17 @@ describe('illustrated calculator examples', () => {
     expect(renderToStaticMarkup(<CalculatorExample slug="volume-calculator"/>)).toBe('');
   });
 
-  it('has translated headings, inputs and row labels for every published version', async () => {
-    const missing: string[] = [];
-    await Promise.all(locales.filter(locale => locale !== 'en').map(async locale => {
-      const files = await Promise.all(['content/', ''].map(prefix => readFile(`src/data/locales/${prefix}${locale}.json`, 'utf8')));
-      const messages: Record<string, string> = Object.assign({}, ...files.map(file => JSON.parse(file)));
-      for (const [slug, example] of Object.entries(calculatorExamples)) {
-        const labels = [example.title, example.inputHeading, example.resultHeading,
-          ...(example.note ? [example.note] : []),
-          ...(example.given || []).map(given => given.label), ...example.rows.flatMap(row => row.label ? [row.label] : [])];
-        for (const label of labels) if (!messages[label]?.trim()) missing.push(`${locale}/${slug}: ${label}`);
-        if (messages[example.title] === example.title) missing.push(`${locale}/${slug}: ${example.title}`);
-      }
-    }));
-    expect(missing).toEqual([]);
-  });
-
-  it('keeps translated results, equations and table relationships in the initial HTML', async () => {
-    const html = renderToStaticMarkup(<CalculatorExample slug="surface-area-calculator" locale="de" messages={await getContentDictionary('de')} nested/>);
+  it('keeps results, equations and table relationships in the initial HTML', async () => {
+    const html = renderToStaticMarkup(<CalculatorExample slug="surface-area-calculator"   nested/>);
     expect(html).toContain('<h3 id="illustrated-example-title">');
     expect(html).toContain('<caption class="sr-only">');
     expect(html.match(/scope="col"/g)).toHaveLength(3);
     expect(html.match(/scope="row"/g)).toHaveLength(2);
     expect(html).toContain('2 × π × 3 × 5 + π × 3^2');
-    expect(html).toContain('122,52 cm²');
+    expect(html).toContain('122.52 cm²');
     expect(html).toContain('src="/illustrations/examples/surface-area-calculator.webp"');
     expect(html).toContain('loading="lazy"');
-    expect(html).not.toContain(calculatorExamples['surface-area-calculator'].title);
+    expect(html).toContain(calculatorExamples['surface-area-calculator'].title);
   });
 
   const engineCases: {slug: string; category: CategoryId; mode: string; inputs: Values[]; places: number}[] = [

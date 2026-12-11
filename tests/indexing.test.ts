@@ -1,17 +1,23 @@
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import {NextRequest} from 'next/server';
 import {proxy} from '@/proxy';
-import {locales, localizedPath} from '@/lib/i18n/config';
+import {blocked, definitionMap, isIndexableTool} from '@/lib/calculators/registry';
+import sitemap from '@/app/sitemap';
+import {generateMetadata as englishToolMetadata} from '@/app/[slug]/page';
+import {site} from '@/lib/site';
 
-afterEach(() => vi.unstubAllEnvs());
+vi.mock('@/lib/server/blog', () => ({getPublishedPostSitemapEntries: async () => []}));
+const originalIndexing = site.indexable;
+
+afterEach(() => {vi.unstubAllEnvs(); site.indexable = originalIndexing;});
 
 describe('production indexing', () => {
   it('redirects legacy 401K spelling to a published canonical URL without looping', () => {
     for (const prefix of ['', '/es', '/fr', '/de', '/pt', '/ar', '/hi', '/tl']) {
       const old = proxy(new NextRequest(`https://finflo.org${prefix}/401K-calculator?example=1`));
       expect(old.status).toBe(308);
-      expect(old.headers.get('location')).toBe(`https://finflo.org${prefix}/401k-calculator?example=1`);
-      const canonical = proxy(new NextRequest(`https://finflo.org${prefix}/401k-calculator`));
+      expect(old.headers.get('location')).toBe('https://finflo.org/401k-calculator?example=1');
+      const canonical = proxy(new NextRequest('https://finflo.org/401k-calculator'));
       expect(canonical.status).toBe(200);
       expect(canonical.headers.get('location')).toBeNull();
     }
@@ -44,39 +50,44 @@ describe('production indexing', () => {
     expect(proxy(new NextRequest('https://finflo.org/api/health')).status).toBe(200);
   });
 
-  it('serves the maintenance page in each requested language', () => {
+  it('serves the English maintenance page with retry instructions', () => {
     vi.stubEnv('MAINTENANCE_MODE', 'true');
-    for (const locale of locales) {
-      const response = proxy(new NextRequest(`https://finflo.org${localizedPath('/grade-calculator', locale)}`));
-      const maintenanceUrl = `https://finflo.org${localizedPath('/maintenance', locale)}`;
-      expect(response.status).toBe(503);
-      expect(response.headers.get('x-middleware-rewrite')).toBe(maintenanceUrl);
-      const maintenance = proxy(new NextRequest(maintenanceUrl));
-      expect(maintenance.status).toBe(503);
-      expect(maintenance.headers.get('x-middleware-rewrite')).toBeNull();
-      expect(maintenance.headers.get('Cache-Control')).toBe('no-store');
-    }
+    const maintenance = 'https://finflo.org/maintenance';
+    expect(proxy(new NextRequest('https://finflo.org/grade-calculator')).headers.get('x-middleware-rewrite')).toBe(maintenance);
+    const page = proxy(new NextRequest(maintenance));
+    expect(page.status).toBe(503);
+    expect(page.headers.get('x-middleware-rewrite')).toBeNull();
+    expect(page.headers.get('Cache-Control')).toBe('no-store');
   });
 
-  it('keeps published locale URLs intact, including query parameters', () => {
-    vi.stubEnv('NEXT_PUBLIC_INDEXABLE', 'true');
-    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://finflo.org');
-    for (const locale of locales) {
-      for (const path of ['/', '/grade-calculator', '/time/asia-karachi', '/unknown-route']) {
-        const response = proxy(new NextRequest(`https://finflo.org${localizedPath(path, locale)}?mode=points&term=a%2Bb&term=c`));
-        expect(response.status).toBe(200);
-        expect(response.headers.get('location')).toBeNull();
-        expect(response.headers.get('x-robots-tag')).toBeNull();
+  it('redirects old language URLs and preserves repeated and encoded query parameters', () => {
+    for (const prefix of ['en', 'es', 'fr', 'de', 'pt', 'ar', 'hi', 'tl']) {
+      for (const path of ['', '/time/asia-karachi', '/unknown-route']) {
+        const query = '?mode=points&term=a%2Bb&term=c';
+        const response = proxy(new NextRequest(`https://finflo.org/${prefix}${path}${query}`));
+        expect(response.status).toBe(308);
+        expect(response.headers.get('location')).toBe(`https://finflo.org${path || '/'}${query}`);
       }
     }
+    expect(proxy(new NextRequest('https://finflo.org/french')).headers.get('location')).toBeNull();
   });
 
-  it('serves the same published languages to users and crawlers and leaves APIs available', () => {
-    for (const userAgent of ['Mozilla/5.0', 'Googlebot', 'Mediapartners-Google']) {
-      const response = proxy(new NextRequest('https://finflo.org/tl/volume-calculator', {headers: {'user-agent': userAgent}}));
-      expect(response.status).toBe(200);
-      expect(response.headers.get('location')).toBeNull();
+  it('indexes the rendered real-estate directory and excludes blocked or unknown tools', async () => {
+    site.indexable = true;
+    const slug = 'real-estate-calculator';
+    expect(definitionMap.has(slug)).toBe(false);
+    expect(isIndexableTool(slug)).toBe(true);
+    expect(isIndexableTool('unknown-calculator')).toBe(false);
+    expect(isIndexableTool('weight-watchers-points-calculator')).toBe(false);
+    expect((await englishToolMetadata({params: Promise.resolve({slug})})).robots).toEqual({index: true, follow: true});
+    blocked[slug] = 'Temporarily unavailable';
+    try {
+      expect(isIndexableTool(slug)).toBe(false);
+      expect((await englishToolMetadata({params: Promise.resolve({slug})})).robots).toEqual({index: false, follow: true});
+      const entries = await sitemap();
+      expect(entries.some(entry => entry.url === site.url + `/${slug}`)).toBe(false);
+    } finally {
+      delete blocked[slug];
     }
-    expect(proxy(new NextRequest('https://finflo.org/api/health')).status).toBe(200);
   });
 });

@@ -55,6 +55,6 @@ export function simplifyExactRatio(first: string, second: string): Result {
   return {
     metrics: [metric('Simplified ratio', simplified)],
     explanation: 'Clear any fractional denominators using their least common multiple, then divide both whole-number terms by their greatest common factor. Both operations preserve the ratio. The breakdown shows the exact steps without decimal rounding.',
-    table: {headers: ['Step', 'Exact value'], rows, translateColumns: [0]},
+    table: {headers: ['Step', 'Exact value'], rows},
   };
 }

@@ -64,7 +64,6 @@
 .workspaceFeature>svg { color: var(--color-brand-text); margin-bottom: 16px; }
 .workspaceFeature h3 { font-size: 15px; font-weight: 600; line-height: 1.6; }
 .workspaceFeature p { color: var(--color-muted); font-size: 13px; line-height: 1.8; margin-top: 8px; }
-:global([dir='rtl']) .toolLink>svg,:global([dir='rtl']) .financeFeatureCopy>a>svg,:global([dir='rtl']) .workspaceCopy>a>svg { transform: scaleX(-1); }
 
 @media(max-width:1100px) {
   .healthGrid { grid-template-columns: 1fr; grid-template-areas: 'media' 'tools'; }

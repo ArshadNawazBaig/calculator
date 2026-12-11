@@ -1,11 +1,10 @@
 'use client';
-
 import {useEffect, useState, useTransition, type CSSProperties, type FormEvent} from 'react';
 import {useRouter} from 'next/navigation';
 import {Archive, ArrowUpRight, Check, FileText, Save, Send} from 'lucide-react';
 import Link from '@/components/document-link';
 import {BLOG_CATEGORIES, type BlogPost, type BlogPostInput, type BlogPostStatus} from '@/lib/blog/types';
-import {savePostAction} from '@/app/(en)/admin/actions';
+import {savePostAction} from '@/app/admin/actions';
 import {BlogMarkdown} from '@/components/blog/blog-markdown';
 import {Button} from '@/components/ui/button';
 import {Dropdown} from '@/components/ui/dropdown';

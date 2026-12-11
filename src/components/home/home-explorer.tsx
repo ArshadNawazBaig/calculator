@@ -1,9 +1,8 @@
 'use client';
 import { useState, type ReactNode } from 'react';
-import { useI18n } from '@/components/i18n/provider';
 import { useHydrated } from '@/lib/use-hydrated';
 import { SearchHero } from '@/components/content/search-hero';
-import Link from '@/components/i18n/link';
+import Link from '@/components/document-link';
 import { categorySlug } from '@/lib/catalog-paths';
 import type { HomeFeaturedTool } from '@/lib/home-featured';
 import { categoryHref, site, type ToolCategoryId } from '@/lib/site';
@@ -20,13 +19,12 @@ function FeaturedFilters({
   category: HomeCategory;
   onSelect: (value: HomeCategory) => void;
 }) {
-  const { t } = useI18n();
   const hydrated = useHydrated();
   return (
     <div
       className={`${tabStyles.tabs} ${styles.filters}`}
       role="group"
-      aria-label={t('Filter featured calculators')}
+      aria-label="Filter featured calculators"
     >
       {homeFilters.map((filter) => (
         <button
@@ -38,7 +36,7 @@ function FeaturedFilters({
           aria-controls="featured-calculators"
           onClick={() => onSelect(filter.id)}
         >
-          {t(filter.label)}
+          {filter.label}
         </button>
       ))}
     </div>
@@ -52,16 +50,15 @@ export function HomeExplorer({
   tools: Record<ToolCategoryId, HomeFeaturedTool[]>;
   children: ReactNode;
 }) {
-  const { t } = useI18n();
   const [category, setCategory] = useState<HomeCategory>('all');
   const collectionHref =
     category === 'all' ? '/calculators' : categoryHref(category);
   const collectionLabel =
     category === 'time'
-      ? t('Explore time tools')
+      ? 'Explore time tools'
       : category === 'spin-wheels'
-        ? t('Explore spin wheels')
-        : t('View all calculators');
+        ? 'Explore spin wheels'
+        : 'View all calculators';
   const groups = homeFilters.filter(
     (filter): filter is { id: ToolCategoryId; label: string } =>
       filter.id !== 'all' && (category === 'all' || filter.id === category),
@@ -71,38 +68,27 @@ export function HomeExplorer({
       <SearchHero
         id="home-title"
         eyebrow={site.websiteName}
-        title={t('Find your answer.')}
-        highlight={t('answer.')}
-        description={t(
-          'Free calculators for life’s big and small decisions. From your next home to your everyday numbers.',
-        )}
+        title="Find your answer."
+        highlight="answer."
+        description="Free calculators for life’s big and small decisions. From your next home to your everyday numbers."
         category={category === 'all' ? undefined : category}
         onClearCategory={() => setCategory('all')}
       />
-      {/* <nav
-        className={`container ${styles.jumpLinks}`}
-        aria-label={t('On this page')}
-      >
-        <span>{t('On this page')}</span>
-        <a href="#featured-title">{t('Calculators')}</a>
-        <a href="#how-it-works-title">{t('How it works')}</a>
-        <a href="#guides-title">{t('Guides')}</a>
-      </nav> */}
       <section
         className={`container ${styles.section}`}
         aria-labelledby="featured-title"
       >
         <SectionHeading
           id="featured-title"
-          eyebrow={t('Your everyday toolkit')}
-          title={t('Start with a calculator.')}
+          eyebrow="Your everyday toolkit"
+          title="Start with a calculator."
           link={{ href: collectionHref, label: collectionLabel }}
         />
         <FeaturedFilters category={category} onSelect={setCategory} />
         <div
           id="featured-calculators"
           className={styles.featuredLayout}
-          aria-label={t('Featured tools')}
+          aria-label="Featured tools"
         >
           <div className={styles.featuredGroups}>
             {groups.map((group) => {
@@ -113,7 +99,7 @@ export function HomeExplorer({
                 <section
                   key={group.id}
                   data-featured-group={group.id}
-                  aria-label={t(group.label)}
+                  aria-label={group.label}
                 >
                   <div className={styles.featuredSubgroups}>
                     {subcategories.map((subcategory) => {
@@ -139,7 +125,7 @@ export function HomeExplorer({
                             id={subgroupId}
                             className={styles.featuredSubheading}
                           >
-                            <Link href={subgroupHref}>{t(subcategory)}</Link>
+                            <Link href={subgroupHref}>{subcategory}</Link>
                           </h3>
                           <FeaturedToolGrid
                             tools={tools[group.id].filter(

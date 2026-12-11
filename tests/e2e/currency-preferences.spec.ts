@@ -1,4 +1,3 @@
-import {isPublishedLocale} from '../../src/lib/i18n/config';
 import {test,expect,type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {readFile} from 'node:fs/promises';
@@ -31,9 +30,9 @@ test('mobile inputs are visible before scrolling and currency opens with the key
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
-test('country suggests a currency, manual override persists across reloads and languages',async({page})=>{
+test('country suggests a currency, manual override persists across reloads',async({page})=>{
   await page.goto('/loan-calculator');
-  await page.getByRole('button',{name:'Language: English'}).click();
+  await page.getByRole('button',{name:'Country and currency'}).click();
   await page.locator('#preferred-country').click();
   await page.getByRole('option',{name:'Canada',exact:true}).click();
   await expect(page.locator('#preferred-currency')).toContainText('CAD');
@@ -43,25 +42,16 @@ test('country suggests a currency, manual override persists across reloads and l
   await expect(page.locator('label[for="loan-principal"]')).toContainText('EUR');
   await page.reload();
   await expect(page.locator('#calculator-currency')).toContainText('EUR');
-  await page.getByRole('button',{name:'Language: English'}).click();
-  if(isPublishedLocale('fr')){
-    await page.getByRole('link',{name:'Français',exact:true}).click();
-    await expect(page.locator('#calculator-currency')).toContainText('EUR');
-    await page.getByRole('button',{name:'Langue : Français'}).click();
-  }else{
-    await expect(page.getByRole('link',{name:'Français',exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'Country and currency'}).click();
+  {
     await expect(page.locator('#calculator-currency')).toContainText('EUR');
   }
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('finflo.preferences.v1')!))).toEqual({country:'CA',currency:'EUR'});
-  await page.getByRole('button',{name:isPublishedLocale('fr')?'Utiliser les valeurs par défaut de la langue':'Use language defaults'}).click();
+  await page.getByRole('button',{name:'Reset preferences'}).click();
   expect(await page.evaluate(()=>localStorage.getItem('finflo.preferences.v1'))).toBeNull();
-  if(isPublishedLocale('pt')){
-    await page.getByRole('link',{name:'Português',exact:true}).click();
-    await expect(page.locator('#calculator-currency')).toContainText('BRL');
-  }else{
-    await expect(page.getByRole('link',{name:'Português',exact:true})).toHaveCount(0);
+  {
     await page.keyboard.press('Escape');
-    await expect(page.locator('#calculator-currency')).toContainText(isPublishedLocale('fr')?'EUR':'USD');
+    await expect(page.locator('#calculator-currency')).toContainText('USD');
   }
 });
 
@@ -104,21 +94,19 @@ test('regional tools keep their rules and currencies despite preferences',async(
   await expect(page.locator('#calculator-currency')).toContainText('AED');
 });
 
-test('Arabic defaults and preference popovers work on small screens',async({page})=>{
-  test.skip(!isPublishedLocale('ar'), 'This translation is not published.');
+test('country and currency settings work on small screens',async({page})=>{
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
   await page.setViewportSize({width:360,height:800});
-  await page.goto('/ar/loan-calculator');
-  await expect(page.locator('#calculator-currency')).toContainText('AED');
-  await expect(page.locator('html')).toHaveAttribute('dir','rtl');
-  await page.getByRole('button',{name:'اللغة: العربية'}).click();
+  await page.goto('/loan-calculator');
+  await expect(page.locator('#calculator-currency')).toContainText('USD');
+  await expect(page.locator('html')).toHaveAttribute('lang','en');
+  await page.getByRole('button',{name:'Country and currency'}).click();
   await page.locator('#preferred-country').click();
-  await page.getByRole('option',{name:'المملكة العربية السعودية',exact:true}).click();
+  await page.getByRole('option',{name:'Saudi Arabia',exact:true}).click();
   await expect(page.locator('#preferred-currency')).toContainText('SAR');
   const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
   expect(audit.violations.map(v=>v.id)).toEqual([]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-  await page.screenshot({path:'/tmp/finflo-currency-arabic.png',caret:'initial'});
   expect(errors).toEqual([]);
 });
 
@@ -136,13 +124,12 @@ test('currency converter keeps its independently entered pair',async({page})=>{
   await page.goto('/currency-calculator');
   const inputs=page.locator('.calculator-form input[type="text"]');
   await inputs.nth(0).fill('GBP');await inputs.nth(1).fill('JPY');
-  await page.getByRole('button',{name:'Language: English'}).click();
+  await page.getByRole('button',{name:'Country and currency'}).click();
   await selectCurrency(page,'EUR','preferred-currency');
   await page.keyboard.press('Escape');
   await expect(inputs.nth(0)).toHaveValue('GBP');await expect(inputs.nth(1)).toHaveValue('JPY');
   await expect(page.locator('#calculator-currency')).toHaveCount(0);
 });
-
 
 test('early input waits for hydration and produces the entered amount',async({page})=>{
   let release!:()=>void;const scriptsReady=new Promise<void>(resolve=>{release=resolve;});
@@ -150,7 +137,10 @@ test('early input waits for hydration and produces the entered amount',async({pa
   try{
     await page.goto('/loan-calculator',{waitUntil:'domcontentloaded'});
     await expect(page.locator('#loan-principal')).toBeDisabled();
+    await page.locator('[data-calculator-currency] summary').click();
+    await expect(page.locator('#calculator-currency')).toBeDisabled();
     release();
+    await expect(page.locator('#calculator-currency')).toBeEnabled();
     await page.locator('#loan-principal').fill('1000');
     await page.locator('#loan-rate').fill('0');await page.locator('#loan-years').fill('1');
     await page.getByRole('button',{name:'Calculate',exact:true}).click();

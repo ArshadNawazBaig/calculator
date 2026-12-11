@@ -41,10 +41,11 @@ describe('calculator opening examples match their stated purpose', () => {
 
   it.each(['calorie-calculator', 'tdee-calculator', 'macro-calculator', 'carbohydrate-calculator', 'fat-intake-calculator', 'protein-calculator'])('%s opens with activity-adjusted maintenance and preserves the resting-only option', async slug => {
     const mode = definitionMap.get(slug)!.modes.find(mode => ['tdee', 'macro-energy'].includes(mode.algorithm))!;
-    const {values} = await run(slug, mode);
+    const measurements = {units: 'metric', weight: '70', height: '175'};
+    const {values} = await run(slug, mode, measurements);
     expect(defaults(mode).activity).toBe('1.2');
     expect(values['Estimated maintenance energy']).toBeCloseTo(1978.5, 8);
-    const resting = await run(slug, mode, {activity: '1'});
+    const resting = await run(slug, mode, {...measurements, activity: '1'});
     expect(resting.values['Estimated maintenance energy']).toBeCloseTo(1648.75, 8);
   });
 
@@ -54,7 +55,7 @@ describe('calculator opening examples match their stated purpose', () => {
     ['katch', 'male', 1579.6], ['katch', 'female', 1579.6],
   ])('retains the documented %s resting equation using the %s coefficient', async (method, sex, expected) => {
     const mode = definitionMap.get('bmr-calculator')!.modes[0];
-    const {values} = await run('bmr-calculator', mode, {method: String(method), sex: String(sex)});
+    const {values} = await run('bmr-calculator', mode, {units: 'metric', weight: '70', height: '175', method: String(method), sex: String(sex)});
     expect(values['Estimated resting energy']).toBeCloseTo(Number(expected), 8);
     expect(mode.fields.some(field => field.key === 'activity')).toBe(false);
   });

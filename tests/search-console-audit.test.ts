@@ -46,10 +46,9 @@ describe('Search Console CSV audit', () => {
     expect(report.trend.current7Days).toMatchObject({start: '2026-10-08', end: '2026-10-14', impressionsPerDay: 200, clicksPerDay: 3});
     expect(report.trend.previous7Days).toMatchObject({start: '2026-10-01', end: '2026-10-07', impressionsPerDay: 100, clicksPerDay: 1});
     expect(report.trend.changes).toMatchObject({impressionsPercent: 100, clicksPercent: 200, ctrPercentagePoints: 0.5});
-    expect(report.targets.requiredCtrPercent).toBeCloseTo(5 / 3);
-    expect(report.targets.impressionsGrowthMultiple).toBe(150);
-    expect(report.targets.clicksGrowthMultiple).toBeCloseTo(500 / 3);
-    expect(report.targets.clicksPer30DaysAt500PerDay).toBe(15_000);
+    expect(report.targets.requiredCtrPercentAtBaselineImpressions).toBeCloseTo(200 / 150 * 100);
+    expect(report.targets.clicksGrowthMultiple).toBeCloseTo(200 / 3);
+    expect(report.targets).toMatchObject({clicksPerDay: 200, clicksPer28Days: 5600, met28DayAverage: null, metEveryDay: null});
     expect(report.prioritization.pages[0]).toMatchObject({label: 'https://finflo.org/area-calculator', reviewScore: 200});
   });
 
@@ -59,12 +58,24 @@ describe('Search Console CSV audit', () => {
     let report = analyzeSearchConsole(tables);
     expect(report.trend.current7Days).toMatchObject({complete: false, reportedDays: 6, impressionsPerDay: null});
     expect(report.trend.changes).toBeNull();
-    expect(report.targets.impressionsGrowthMultiple).toBeNull();
+    expect(report.targets.requiredCtrPercentAtBaselineImpressions).toBeNull();
     tables.chart = Array.from({length: 14}, (_, index) => row('Date', `2026-10-${String(index + 1).padStart(2, '0')}`, 0, 0, null));
     report = analyzeSearchConsole(tables);
     expect(report.baseline.ctrPercent).toBeNull();
     expect(report.trend.changes?.impressionsPercent).toBeNull();
     expect(report.targets.clicksGrowthMultiple).toBeNull();
+  });
+
+  it('distinguishes a 200-click average from reaching it every day and groups only canonical landing pages', () => {
+    const tables = fixture();
+    tables.chart = Array.from({length: 28}, (_, i) => row('Date', '2026-10-' + String(i + 1).padStart(2, '0'), i === 0 ? 199 : i === 1 ? 201 : 200, 2000, 5));
+    tables.pages = ['/mortgage/florida','/mortgage','/bmi-calculator','/es/bmi-calculator','/mortgage-calculator'].map(path => row('Top pages', 'https://finflo.org' + path, 2, 30, 4));
+    const report = analyzeSearchConsole(tables);
+    expect(report.targets).toMatchObject({daysAtOrAboveGoal: 27, metEveryDay: false, met28DayAverage: true});
+    expect(report.landingPageGroups.stateMortgage.clicks).toBe(4);
+    expect(report.landingPageGroups.healthSuite.clicks).toBe(2);
+    expect(analyzeSearchConsole(tables, 199).targets.metEveryDay).toBe(true);
+    expect(() => analyzeSearchConsole(tables, 0)).toThrow('positive whole number');
   });
 
   it('rejects duplicate or invalid dates and invalid counts instead of silently altering totals', () => {

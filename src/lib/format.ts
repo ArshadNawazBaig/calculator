@@ -1,8 +1,6 @@
 // Reuse formatters across long result tables instead of creating one per cell.
 const formatters=new Map<string,Intl.NumberFormat>();
 function formatter(currency:string|undefined,digits:number|undefined,locale='en-US',scientific=false,useGrouping=true){
- // Make Arabic digits consistent across server and browser CLDR versions.
- if(locale==='ar')locale='ar-u-nu-arab';
  const key=locale+':'+(currency||'number')+':'+digits+':'+scientific+':'+useGrouping;
  let value=formatters.get(key);
  if(!value){value=new Intl.NumberFormat(locale,currency?{style:'currency',currency,minimumFractionDigits:digits,maximumFractionDigits:digits}:{maximumFractionDigits:digits,notation:scientific?'scientific':'standard',useGrouping});if(formatters.size>100)formatters.clear();formatters.set(key,value);}

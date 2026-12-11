@@ -2,7 +2,7 @@ import {describe,expect,it,vi} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
 
 vi.mock('next/navigation',()=>({useRouter:()=>({replace:vi.fn()})}));
-vi.mock('@/app/(en)/admin/actions',()=>({savePostAction:vi.fn()}));
+vi.mock('@/app/admin/actions',()=>({savePostAction:vi.fn()}));
 vi.mock('better-auth/react',()=>({createAuthClient:()=>({signIn:{email:vi.fn()},signOut:vi.fn()})}));
 import {AdminSignIn} from '@/components/admin/auth-controls';
 import {PostEditor} from '@/components/admin/post-editor';

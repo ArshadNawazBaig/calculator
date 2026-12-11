@@ -1,9 +1,9 @@
 import {describe, expect, it} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {isValidElement, type ReactNode} from 'react';
-import EnglishToolPage from '@/app/(en)/[slug]/page';
+import EnglishToolPage from '@/app/[slug]/page';
 import {AdultBmiScreening} from '@/components/content/adult-bmi-screening';
-import {CalculatorArticle} from '@/components/i18n/calculator-article';
+
 import {calculate} from '@/lib/calculators/engine';
 import {formatMetric} from '@/lib/calculators/format-metric';
 import {definitionMap} from '@/lib/calculators/registry';
@@ -51,21 +51,12 @@ describe('adult BMI screening interpretation', () => {
     expect(html).toContain('www.cdc.gov/bmi/child-teen-calculator/bmi-categories.html');
   });
 
-  it('publishes this workflow on the interpretation page without duplicating it across BMI tools', () => {
-    for (const slug of ['overweight-calculator', 'bmi-calculator']) {
-      const html = renderToStaticMarkup(<CalculatorArticle definition={definitionMap.get(slug)!} initial={null} currency="USD" messages={{}} locale="en"/>);
-      expect(html.includes('id="adult-screening-guide"')).toBe(slug === 'overweight-calculator');
-    }
-  });
-
   it('includes the workflow in the actual published English route', async () => {
     function screeningSections(node: ReactNode): number {
       if (Array.isArray(node)) return node.reduce<number>((count, child) => count + screeningSections(child), 0);
       if (!isValidElement<{children?: ReactNode}>(node)) return 0;
       return Number(node.type === AdultBmiScreening) + screeningSections(node.props.children);
     }
-    // The English route has its own article template, separate from the
-    // localized CalculatorArticle. Exercise its returned server-component tree.
     for (const slug of ['overweight-calculator', 'bmi-calculator']) {
       const page = await EnglishToolPage({params: Promise.resolve({slug})});
       expect(screeningSections(page)).toBe(slug === 'overweight-calculator' ? 1 : 0);

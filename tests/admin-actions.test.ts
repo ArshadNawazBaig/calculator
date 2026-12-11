@@ -8,7 +8,7 @@ vi.mock('@/lib/server/auth', async () => ({requireSuperAdmin: mocks.authorize, A
 vi.mock('@/lib/server/blog', async importOriginal => ({...await importOriginal<typeof import('@/lib/server/blog')>(), saveBlogPost: mocks.save}));
 import {AuthError} from '@/lib/server/auth-core';
 import {BlogValidationError, BlogConflictError} from '@/lib/server/blog';
-import {savePostAction} from '@/app/(en)/admin/actions';
+import {savePostAction} from '@/app/admin/actions';
 
 const input: SaveBlogPostInput = {slug: 'worked-example', title: 'Worked example', excerpt: 'A useful summary.', content: 'An original explanation.', category: 'Math', coverImageUrl: null, coverImageAlt: '', seoTitle: '', seoDescription: ''};
 const post: BlogPost = {...input, id: 'd84cb84c-512f-4bf1-8791-ffb635c63691', status: 'draft', authorId: 'author', authorName: 'Test author', publishedAt: null, createdAt: '2026-11-09T00:00:00.000Z', updatedAt: '2026-11-09T00:00:00.000Z', version: 1};

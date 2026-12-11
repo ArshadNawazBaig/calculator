@@ -13084,7 +13084,7 @@
       {
         "title": "Selecting the correct US tax worksheet",
         "paragraphs": [
-          "Start with the tax year and the specific income, deduction, or credit question you need to model. The calculator contains separate supported branches, so a result from one worksheet should not be assumed to represent an entire return. Review eligibility and limitation notes beside the selected mode. Changing the website language or currency does not convert these US federal rules into another country's tax system."
+          "Start with the tax year and the specific income, deduction, or credit question you need to model. The calculator contains separate supported branches, so a result from one worksheet should not be assumed to represent an entire return. Review eligibility and limitation notes beside the selected mode. Changing the currency does not convert these US federal rules into another country's tax system."
         ]
       },
       {
@@ -13877,7 +13877,7 @@
     "seoTitle": "Currency Calculator: Exchange Rates & Conversion"
   },
   "bmi-calculator": {
-    "description": "Calculate adult BMI or CDC BMI-for-age percentiles for ages 2 to under 20, with the screening limits of each method explained.",
+    "description": "Calculate adult BMI with pounds and inches or metric units. See how to interpret BMI after age 50, or use CDC BMI-for-age percentiles for ages 2–19.",
     "faqs": [
       {
         "question": "How do I calculate BMI manually?",
@@ -13997,9 +13997,21 @@
             "href": "/body-fat-calculator"
           }
         ]
+      },
+      {
+        "title": "Reading BMI for women over 50",
+        "paragraphs": [
+          "At 140 lb and 5 ft 6 in, enter 140 for weight and 66 for height. The adult BMI is about 22.60. A 55-year-old woman and a 35-year-old man with those measurements get the same result. CDC uses the same adult screening categories from age 20. Changes in muscle and fat can matter even when BMI stays the same."
+        ],
+        "links": [
+          {
+            "label": "CDC adult BMI categories",
+            "href": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html"
+          }
+        ]
       }
     ],
-    "seoTitle": "BMI Calculator: Adult BMI & Child Percentiles"
+    "seoTitle": "BMI Calculator for Adults and Children | Pounds or Kilograms"
   },
   "anorexic-bmi-calculator": {
     "description": "Understand adult BMI and why it cannot diagnose anorexia, assess an eating disorder or establish an underweight target.",
@@ -14214,7 +14226,7 @@
     "seoTitle": "Overweight Calculator: Adult BMI Screening Categories"
   },
   "bmr-calculator": {
-    "description": "Estimate adult resting energy expenditure using the available equations, and convert food energy between kilocalories and kilojoules.",
+    "description": "Estimate resting calories with Mifflin–St Jeor or two other adult BMR equations. Enter pounds and inches or kilograms and centimeters, then compare BMR with TDEE.",
     "faqs": [
       {
         "question": "Is BMR the number of calories I should eat?",
@@ -14262,7 +14274,7 @@
           "The table shows each contribution rather than implying the decimal result is a precise measurement of metabolism. A predictive equation can produce many digits even when the biological estimate is uncertain."
         ],
         "table": {
-          "caption": "Mifflin–St Jeor arithmetic for the initial male example",
+          "caption": "Mifflin–St Jeor arithmetic for the 70 kg male example",
           "headers": [
             "Equation term",
             "Contribution"
@@ -14333,9 +14345,21 @@
           "This implementation accepts adult energy inputs from age 20. It is not a model for children, pregnancy, breastfeeding or individualized medical nutrition care. A clinical measurement of resting expenditure is a different procedure from applying a population equation.",
           "Do not interpret the result as a universal minimum, maximum or daily eating target. For a transparent maintenance scenario, carry the resting estimate into an activity-adjusted calculation and keep the added assumption visible."
         ]
+      },
+      {
+        "title": "Using BMR when planning a weight change",
+        "paragraphs": [
+          "For a 50-year-old woman who is 5 ft 5 in and weighs 150 lb, Mifflin–St Jeor estimates about 1,301 kcal per day at rest. Walking, work and other daily activity use additional energy. To estimate maintenance, use the TDEE calculator with the same inputs. For an adult weight-change timeline, the NIDDK Body Weight Planner also accounts for changes in energy needs over time."
+        ],
+        "links": [
+          {
+            "label": "NIDDK Body Weight Planner",
+            "href": "https://www.niddk.nih.gov/bwp"
+          }
+        ]
       }
     ],
-    "seoTitle": "BMR Calculator: Estimate Adult Resting Energy"
+    "seoTitle": "BMR Calculator in Pounds or Kilograms | Resting Calories"
   },
   "calorie-calculator": {
     "description": "Estimate daily maintenance calories with Mifflin–St Jeor, Harris–Benedict or Katch–McArdle. Compare activity assumptions and convert kcal to kJ.",
@@ -14651,7 +14675,7 @@
     ]
   },
   "tdee-calculator": {
-    "description": "Estimate total daily energy expenditure by combining an adult resting-energy equation with your selected activity factor.",
+    "description": "Estimate adult maintenance calories using weight in pounds or kg, height, age and activity. Compare TDEE across activity levels with the same measurements.",
     "faqs": [
       {
         "question": "How is TDEE different from BMR?",
@@ -14764,9 +14788,21 @@
             "href": "/calorie-calculator"
           }
         ]
+      },
+      {
+        "title": "Calculating TDEE in kilograms and centimeters",
+        "paragraphs": [
+          "Choose Metric and enter 70 kg, 175 cm and age 30. With the male Mifflin–St Jeor equation, resting energy is about 1,649 kcal/day. At a sedentary factor of 1.2, estimated TDEE is 1,979 kcal/day. At 1.55 the same measurements give 2,556 kcal/day. Changing the unit selector converts the measurements you already entered."
+        ],
+        "links": [
+          {
+            "label": "Mifflin–St Jeor resting energy study",
+            "href": "https://pubmed.ncbi.nlm.nih.gov/2305711/"
+          }
+        ]
       }
     ],
-    "seoTitle": "TDEE Calculator: Estimate Daily Energy Expenditure"
+    "seoTitle": "TDEE Calculator in lb or kg | Daily Maintenance Calories"
   },
   "macro-calculator": {
     "description": "Convert a daily energy target into protein, carbohydrate and fat grams, or explore adult reference ranges from body measurements.",
@@ -15211,7 +15247,7 @@
     "seoTitle": "Protein Calculator: Daily Grams from Weight or Energy"
   },
   "body-fat-calculator": {
-    "description": "Estimate body-fat percentage using historical circumference equations or the age- and sex-adjusted BMI study model.",
+    "description": "Estimate body-fat percentage from tape measurements in inches or centimeters. See fat and lean mass in your selected units and compare the BMI-based method.",
     "faqs": [
       {
         "question": "Is BMI the same as body-fat percentage?",
@@ -15319,9 +15355,21 @@
             "href": "/lean-body-mass-calculator"
           }
         ]
+      },
+      {
+        "title": "A tape-measure example in inches",
+        "paragraphs": [
+          "Using the historical male circumference equation, a height of 70 in, abdomen of 36 in and neck of 16 in give about 19.4% estimated body fat. At 180 lb, that corresponds to about 35 lb of estimated fat mass. Weight changes the mass result. Height and circumferences determine the percentage in this method."
+        ],
+        "links": [
+          {
+            "label": "Compare the BMI-based body fat estimate",
+            "href": "/body-fat-calculator#mode-bmi-estimate"
+          }
+        ]
       }
     ],
-    "seoTitle": "Body Fat Calculator: Circumference & BMI Estimates"
+    "seoTitle": "Body Fat Calculator | US Navy Tape Method in Inches or cm"
   },
   "army-body-fat-calculator": {
     "description": "Compare the 2026 Army waist-to-height threshold using recorded measurements, or explore the historical 2023 body-fat equation.",
@@ -15693,7 +15741,7 @@
     "seoTitle": "Body Surface Area Calculator: Compare BSA Equations"
   },
   "ideal-weight-calculator": {
-    "description": "Compare historical adult reference-weight equations or use CDC child BMI-for-age references without setting a personal target weight.",
+    "description": "Enter height in inches or centimeters and compare Devine, Robinson, Miller and Hamwi estimates in pounds or kg. See why their reference weights differ.",
     "faqs": [
       {
         "question": "Which ideal-weight formula is the correct one?",
@@ -15777,7 +15825,7 @@
         "title": "Use the child mode for a different question",
         "paragraphs": [
           "Child & teen BMI-for-age is a separate calculation for ages 2 to under 20. It uses height, weight, completed age and the sex-specific CDC reference to report a percentile. It does not adapt the four adult equations to children.",
-          "For example, the initial male-reference input of 30 kg, 135 cm and age 9 years 6 months gives BMI about 16.46 and percentile about 51.35. These compare growth measurements with a reference; they are not suggested weight changes."
+          "For example, a metric male-reference input of 30 kg, 135 cm and age 9 years 6 months gives BMI about 16.46 and percentile about 51.35. These compare growth measurements with a reference; they are not suggested weight changes."
         ],
         "links": [
           {
@@ -15802,9 +15850,21 @@
             "href": "/healthy-weight-calculator"
           }
         ]
+      },
+      {
+        "title": "Comparing formula results for a 5 ft 5 in adult",
+        "paragraphs": [
+          "Enter 65 inches and choose the female equation. The Devine estimate is 45.5 kg plus 2.3 kg for each of the five inches above 5 ft, which gives 57 kg, about 126 lb. The other three formulas use different starting values and increments. All four describe historical references with limited inputs. A personal health assessment also considers body composition and medical history."
+        ],
+        "links": [
+          {
+            "label": "Published comparison of reference-weight equations",
+            "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4841935/"
+          }
+        ]
       }
     ],
-    "seoTitle": "Ideal Weight Calculator: Historical Reference Equations"
+    "seoTitle": "Ideal Weight Calculator by Height | Compare Four Formulas"
   },
   "healthy-weight-calculator": {
     "description": "Explore the adult BMI-based reference weight interval for a height, including the exclusive upper boundary and screening limitations.",

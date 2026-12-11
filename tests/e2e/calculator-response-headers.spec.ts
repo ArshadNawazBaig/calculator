@@ -3,7 +3,7 @@ import {expect, test} from '@playwright/test';
 test('serves consistent page headers while allowing public social images', async ({request}) => {
   for (const [path, status] of [
     ['/area-calculator', 200],
-    ['/fr/mortgage-calculator', 200],
+    ['/fr/mortgage-calculator', 308],
     ['/401K-calculator', 308],
     ['/calculator-response-header-404', 404],
   ] as const) {
@@ -15,10 +15,10 @@ test('serves consistent page headers while allowing public social images', async
     expect(headers['cross-origin-opener-policy'], path).toBe('same-origin');
     expect(headers['cross-origin-resource-policy'], path).toBe('same-origin');
   }
-  // Next.js sends configuration redirects before it renders a document.
+  // The proxy sends legacy redirects before it renders a document.
   const legacy = await request.get('/en/mortgage-calculator', {maxRedirects: 0});
   expect(legacy.status()).toBe(308);
-  expect(legacy.headers().location).toBe('/mortgage-calculator');
+  expect(new URL(legacy.headers().location, legacy.url()).pathname).toBe('/mortgage-calculator');
   const canonical = await request.get('/en/mortgage-calculator');
   expect(canonical.ok()).toBe(true);
   expect(canonical.headers()['x-frame-options']).toBe('DENY');

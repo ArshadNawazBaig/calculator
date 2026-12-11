@@ -3,7 +3,7 @@ import {expect, test} from '@playwright/test';
 test('back to top stays reachable and keeps the current link', async ({page}) => {
   for (const [width, path, label] of [
     [1280, '/percent-calculator', 'Back to top'],
-    [320, '/ar/percent-calculator', 'العودة إلى أعلى الصفحة'],
+    [320, '/percent-calculator', 'Back to top'],
   ] as const) {
     await page.setViewportSize({width, height: 720});
     await page.emulateMedia({reducedMotion: width === 320 ? 'reduce' : 'no-preference'});

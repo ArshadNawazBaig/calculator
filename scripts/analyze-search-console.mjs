@@ -124,7 +124,8 @@ function localeOf(url) {
 }
 
 /** Tables remain separate: the export does not establish any page/query/device joins. */
-export function analyzeSearchConsole(tables) {
+export function analyzeSearchConsole(tables, dailyClickGoal = 200) {
+  if (!Number.isSafeInteger(dailyClickGoal) || dailyClickGoal < 1) throw new Error('Daily click goal must be a positive whole number.');
   const metrics = Object.fromEntries(Object.entries(files).filter(([name]) => name !== 'filters').map(([name, [filename, key]]) => [name, metricRows(tables[name] ?? [], key, filename)]));
   const chart = metrics.chart.sort((a, b) => a.label.localeCompare(b.label));
   if (!chart.length) throw new Error('Chart.csv must contain at least one date.');
@@ -133,6 +134,11 @@ export function analyzeSearchConsole(tables) {
   const start = dateValue(chart[0].label), end = dateValue(chart.at(-1).label);
   const baseline = windowSummary(chart, end, (end - start) / DAY + 1);
   const current = windowSummary(chart, end, 7), previous = windowSummary(chart, end - 7 * DAY, 7);
+  const last28 = windowSummary(chart, end, 28);
+  const last28Rows = chart.filter(row => row.label >= last28.start);
+  const pagePath = label => {try {return new URL(label).pathname.replace(/\/$/, '');} catch {return '';}};
+  const statePages = metrics.pages.filter(row => /^\/mortgage(?:\/[a-z-]+)?$/.test(pagePath(row.label)));
+  const healthPages = metrics.pages.filter(row => /^\/(bmi|bmr|tdee|body-fat|ideal-weight)-calculator$/.test(pagePath(row.label)));
   const pageTotals = totals(metrics.pages), queryTotals = totals(metrics.queries);
   const locales = [...new Set(metrics.pages.map(row => localeOf(row.label)))].map(locale => ({locale, ...totals(metrics.pages.filter(row => localeOf(row.label) === locale))}));
   const warnings = [
@@ -169,17 +175,20 @@ export function analyzeSearchConsole(tables) {
     topQueries: byImpressions(metrics.queries).slice(0, 30),
     devices: byImpressions(metrics.devices), countries: byImpressions(metrics.countries),
     locales: locales.sort((a, b) => b.impressions - a.impressions),
-    localeMethod: 'URL-prefix classification for the existing en/es/fr/de/pt/ar/hi/tl routes; URLs without one of these prefixes are English. This describes historical URL exposure, not current publication status.',
+    localeMethod: 'URL-prefix classification for the historical en/es/fr/de/pt/ar/hi/tl routes; URLs without one of these prefixes are English. This describes historical URL exposure, not current publication status.',
     searchAppearance: metrics.appearance,
+    landingPageGroups: {
+      stateMortgage: totals(statePages), healthSuite: totals(healthPages),
+      coverage: 'Only rows returned in Pages.csv are included. Use a page-filtered export for each group and a separate US-filtered export for country-specific results.',
+    },
     targets: {
-      explanation: 'Arithmetic scenarios, not predictions. Growth multiples use the latest complete seven-day window.',
-      impressionsPerDay: 30_000, clicksPerDay: 500, requiredCtrPercent: 500 / 30_000 * 100,
-      clicksPerDayAtBaselineCtr: baseline.ctrPercent === null ? null : 30_000 * baseline.ctrPercent / 100,
-      impressionsGrowthMultiple: current.impressionsPerDay ? 30_000 / current.impressionsPerDay : null,
-      clicksGrowthMultiple: current.clicksPerDay ? 500 / current.clicksPerDay : null,
-      clicksPer30DaysAt500PerDay: 15_000,
-      visitsPerDayForOneMillionPer30Days: 1_000_000 / 30,
-      distinction: 'Search clicks and website visits are different metrics. 500 clicks/day equals 15,000 clicks in 30 days; one million monthly visits is a separate target.',
+      clicksPerDay: dailyClickGoal, clicksPer28Days: dailyClickGoal * 28, latest28Days: last28,
+      daysAtOrAboveGoal: last28Rows.filter(row => row.clicks >= dailyClickGoal).length,
+      metEveryDay: last28.complete ? last28Rows.every(row => row.clicks >= dailyClickGoal) : null,
+      met28DayAverage: last28.complete ? last28.clicks >= dailyClickGoal * 28 : null,
+      clicksGrowthMultiple: current.clicksPerDay ? dailyClickGoal / current.clicksPerDay : null,
+      requiredCtrPercentAtBaselineImpressions: baseline.impressionsPerDay ? dailyClickGoal / baseline.impressionsPerDay * 100 : null,
+      explanation: 'Goal status uses the last 28 calendar days in Chart.csv with the export filters applied. Growth multiple uses the latest seven complete reporting dates. The CTR scenario holds impressions constant.',
     },
     warnings,
     methodologySources: [
@@ -191,12 +200,14 @@ export function analyzeSearchConsole(tables) {
 
 async function run(args) {
   if (args.includes('--help') || args.includes('-h')) {
-    console.log('Usage: npm run audit:search -- <export-folder> [--output <report.json>]\nReads the seven standard Search Console CSV exports. Default output: test-results/search-console.json');
+    console.log('Usage: npm run audit:search -- <export-folder> [--daily-click-goal 200] [--output <report.json>]\nReads the seven standard Search Console CSV exports. Default output: test-results/search-console.json');
     return;
   }
-  let folder, output = 'test-results/search-console.json';
+  let folder, dailyClickGoal = 200, output = 'test-results/search-console.json';
   for (let i = 0; i < args.length; i++) {
-    if (args[i] === '--output') {
+    if (args[i] === '--daily-click-goal') {
+      dailyClickGoal = Number(args[++i]);
+    } else if (args[i] === '--output') {
       if (!args[i + 1] || args[i + 1].startsWith('--')) throw new Error('--output requires a file path.');
       output = args[++i];
     } else if (args[i].startsWith('-')) throw new Error(`Unknown option: ${args[i]}`);
@@ -211,12 +222,12 @@ async function run(args) {
     const rows = parseCsv(text, required);
     return [key, rows];
   }));
-  const report = analyzeSearchConsole(Object.fromEntries(loaded));
+  const report = analyzeSearchConsole(Object.fromEntries(loaded), dailyClickGoal);
   const outputPath = resolve(output);
   if (Object.values(files).some(([filename]) => outputPath === resolve(folder, filename))) throw new Error('The report output cannot overwrite a source CSV.');
   await mkdir(dirname(outputPath), {recursive: true});
   await writeFile(outputPath, JSON.stringify(report, null, 2) + '\n');
-  console.log(JSON.stringify({output: outputPath, baseline: report.baseline, latest7Days: report.trend.current7Days, targetCtrPercent: report.targets.requiredCtrPercent, priorityPages: report.prioritization.pages.slice(0, 5).map(row => row.label)}, null, 2));
+  console.log(JSON.stringify({output: outputPath, baseline: report.baseline, latest7Days: report.trend.current7Days, dailyClickGoal: report.targets.clicksPerDay, daysAtOrAboveGoal: report.targets.daysAtOrAboveGoal, priorityPages: report.prioritization.pages.slice(0, 5).map(row => row.label)}, null, 2));
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

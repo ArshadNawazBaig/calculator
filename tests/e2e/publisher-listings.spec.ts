@@ -1,6 +1,6 @@
 import {expect, test} from '@playwright/test';
 
-for (const path of ['/', '/ar/about']) {
+for (const path of ['/', '/about']) {
   test(`logo scrolling loops and pauses for keyboard navigation on ${path}`, async ({page}) => {
     await page.emulateMedia({reducedMotion: 'no-preference'});
     await page.goto(`${path}#publisher-listings-title`);

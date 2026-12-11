@@ -7,9 +7,9 @@ test('worked figures and their numbers are readable on mobile without JavaScript
   try {
     for (const [path, slug, result] of [
       ['/mortgage-calculator', 'mortgage-calculator', '$1,550'],
-      ['/de/surface-area-calculator', 'surface-area-calculator', '122,52 cm²'],
-      ['/ar/tile-calculator', 'tile-calculator', '١٢'],
-      ['/es/real-estate-calculator', 'real-estate-calculator', '240'],
+      ['/surface-area-calculator', 'surface-area-calculator', '122.52 cm²'],
+      ['/tile-calculator', 'tile-calculator', '12'],
+      ['/real-estate-calculator', 'real-estate-calculator', '240'],
     ]) {
       await page.goto(path);
       const figure = page.locator(`[data-calculator-example="${slug}"]`);
@@ -33,13 +33,13 @@ test('worked figures and their numbers are readable on mobile without JavaScript
   }
 });
 
-test('the localized example table is keyboard accessible and has no detected accessibility violations', async ({page}) => {
-  await page.goto('/ar/bmi-calculator');
+test('the example table is keyboard accessible and has no detected accessibility violations', async ({page}) => {
+  await page.goto('/bmi-calculator');
   const scope = '[data-calculator-example="bmi-calculator"]';
   const region = page.locator(scope).getByRole('region');
   await region.focus();
   await expect(region).toBeFocused();
-  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   const results = await new AxeBuilder({page}).include(scope).analyze();
   expect(results.violations).toEqual([]);
 });

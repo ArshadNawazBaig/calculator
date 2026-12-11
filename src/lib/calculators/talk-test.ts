@@ -17,7 +17,7 @@ export function runTalkTest(values: Values): Result {
   };
   if (!Object.hasOwn(indications, values.speech)) throw Error('Choose a supported talk-test response.');
   return {
-    metrics: [{label: 'Talk-test indication', value: indications[values.speech], translateValue: true}],
+    metrics: [{label: 'Talk-test indication', value: indications[values.speech]}],
     notes: [
       values.speech === 'unsure'
         ? 'Neither reference pattern was selected. This response does not establish an intensity level.'

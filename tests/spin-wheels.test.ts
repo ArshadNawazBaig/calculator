@@ -3,8 +3,6 @@ import {landingRotation, MAX_ENTRIES, numberEntries, parseWheelEntries, pickInde
 import {colorForEntry, spinWheels, wheelHref} from '@/lib/spin-wheels/catalog';
 import {wheelGuides} from '@/lib/spin-wheels/guides';
 import {searchCalculators} from '@/lib/calculator-search';
-import {localizedPath} from '@/lib/i18n/config';
-import es from '@/data/locales/es.json';
 
 describe('wheel entries and selection', () => {
   it('trims empty lines while keeping duplicate entries and their separate chances', () => {
@@ -69,14 +67,12 @@ describe('wheel entries and selection', () => {
 });
 
 describe('wheel discovery and content', () => {
-  it('finds each wheel by its title and keeps canonical links working from other languages', () => {
+  it('finds each wheel by its title and links to its canonical page', () => {
     for (const wheel of spinWheels) {
       const result = searchCalculators(wheel.title, 'spin-wheels')[0];
       expect(result.slug).toBe(wheel.slug);
       expect(result.href).toBe(wheelHref(wheel.slug));
-      expect(localizedPath(result.href!, 'ar')).toBe(`/ar${result.href}`);
     }
-    expect(searchCalculators('ruleta de nombres', undefined, es)[0].slug).toBe('wheel-of-names');
     expect(searchCalculators('wheel', 'finance')).toEqual([]);
     expect(searchCalculators('1-100', 'spin-wheels').map(tool => tool.slug)).toContain('number-picker-wheel');
   });

@@ -5,17 +5,17 @@ import {resolve, dirname} from 'node:path';
 // Structural inventory, not a Google quality score or a minimum-word-count rule.
 const output = process.env.CONTENT_OUTPUT || 'docs/validation/content-inventory.json';
 const readJSON = async path => JSON.parse(await readFile(path, 'utf8'));
-const [copy, directories, translatedPaths] = await Promise.all([
+const [copy, directories] = await Promise.all([
   readJSON('src/data/calculator-content.json'),
   readJSON('src/data/directory-content.json'),
-  readJSON('src/data/locales/translated-pages.json'),
 ]);
 const server = await createServer({configFile: false, server: {middlewareMode: true}, resolve: {alias: {'@': resolve('src')}}});
 const issues = [], pages = [], descriptions = new Map(), titles = new Map();
 try {
   const {definitions, catalog, isIndexableTool, noInitialExampleTools} = await server.ssrLoadModule('/src/lib/calculators/registry.ts');
   const {guides} = await server.ssrLoadModule('/src/data/guides.ts');
-  const paths = [...new Set([...translatedPaths, ...Object.keys(guides).map(slug=>`/guides/${slug}`)])];
+  const {getPublicPagePaths} = await server.ssrLoadModule('/src/lib/public-paths.ts');
+  const paths = getPublicPagePaths();
   const {information} = await server.ssrLoadModule('/src/data/information.ts');
   const {zones, zoneHref, timeTools} = await server.ssrLoadModule('/src/lib/time/catalog.ts');
   const {spinWheels, wheelHref} = await server.ssrLoadModule('/src/lib/spin-wheels/catalog.ts');
@@ -24,6 +24,9 @@ try {
   const byPath = new Map(definitions.map(definition => [`/${definition.slug}`, definition]));
   const clocks = new Map(zones.map(zone => [zoneHref(zone), zone]));
   const wheels = new Map(spinWheels.map(wheel => [wheelHref(wheel.slug), wheel]));
+  const {mortgageStates, stateMortgagePath} = await server.ssrLoadModule('/src/lib/mortgage-states.ts');
+  const mortgagePages = new Map(mortgageStates.map(state => [stateMortgagePath(state), state]));
+  const countyBenchmarks = await readJSON('src/data/mortgage-counties.json');
   const seenParagraphs = new Map();
 
   for (const path of paths) {
@@ -51,6 +54,13 @@ try {
       page = {path, kind: 'calculator', title: tool.title, modes: definition.modes.map(mode => mode.title), modeIds: definition.modes.map(mode => mode.id),
         guideSections: entry?.sections.length || 0, faqs: entry?.faqs.length || 0,
         references: definition.sources.length, fixedWorkedExample: !noInitialExampleTools.has(definition.slug)};
+    } else if (mortgagePages.has(path)) {
+      const state = mortgagePages.get(path), counties = countyBenchmarks[state.code];
+      if (!counties?.length || !state.homeValue || !state.interestRate) issues.push(path + ': missing local benchmarks');
+      page = {path, kind: 'state-mortgage', title: state.name + ' mortgage calculator', counties: counties.length};
+    } else if (path === '/mortgage') {
+      if (mortgagePages.size !== 50) issues.push(path + ': incomplete state directory');
+      page = {path, kind: 'mortgage-directory', states: mortgagePages.size};
     } else if (clock) {
       page = {path, kind: 'regional-clock', zone: clock.id, aliases: clock.aliases,
         value: 'Live local date, time, UTC offset and upcoming offset change; aliases resolve to this entry.'};
@@ -95,9 +105,9 @@ try {
   for (const path of byPath.keys()) if (!paths.includes(path)) issues.push(`${path}: implemented calculator missing from route inventory`);
   const counts = Object.fromEntries([...new Set(pages.map(page => page.kind))].map(kind => [kind, pages.filter(page => page.kind === kind).length]));
   const report = {checkedAt: new Date().toISOString(),
-    scope: 'English source routes and their shared templates. Translation coverage and rendered URLs are checked separately.',
+    scope: 'English source routes and their shared templates.',
     criteria: ['Completes the stated task', 'Explains assumptions and interpretation', 'Matches implemented functionality', 'Offers readable examples', 'Uses relevant sources and links'],
-    limitations: ['This inventory does not classify pages on behalf of Google or predict rankings.', 'No word-count threshold is used. Interactive tool value and original guidance must be assessed together.', 'The content review does not replace specialist review or an independent native-language review.'],
+    limitations: ['This inventory does not classify pages on behalf of Google or predict rankings.', 'No word-count threshold is used. Interactive tool value and original guidance must be assessed together.', 'The content review does not replace specialist review.'],
     counts, sourceRoutes: paths.length, calculatorModes: definitions.reduce((sum, definition) => sum + definition.modes.length, 0),
     issues, pages};
   await mkdir(dirname(output), {recursive: true});

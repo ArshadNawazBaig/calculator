@@ -4,13 +4,12 @@ import {describe, expect, it} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
 import sharp from 'sharp';
 import illustrations from '@/data/illustrations.json';
-import runtimeKeys from '@/data/locales/runtime-keys.json';
+
 import {GeometryDiagram, GeometryModePicker} from '@/components/calculators/geometry-controls';
 import {MaterialMeasurementDiagram, materialMeasurement} from '@/components/calculators/material-measurement-diagram';
 import {definitionMap} from '@/lib/calculators/registry';
 import {defaults, type Mode, type Values} from '@/lib/calculators/types';
-import {calculatorMessages, getContentDictionary} from '@/lib/i18n/content';
-import {locales, translator} from '@/lib/i18n/config';
+
 import {AreaShapeDiagram as AreaSource} from '../scripts/illustrations/sources/area';
 import {SolidShapeDiagram as SolidSource} from '../scripts/illustrations/sources/solid';
 import {PlanarShapeDiagram as PlanarSource} from '../scripts/illustrations/sources/planar';
@@ -119,52 +118,4 @@ describe('generated content illustrations', () => {
     }
   });
 
-  it('includes manifest alternatives in the client message bundles', () => {
-    for (const asset of Object.values(assets).filter(asset => asset.alt)) {
-      expect(runtimeKeys.math, asset.alt).toContain(asset.alt);
-      expect(runtimeKeys.everyday, asset.alt).toContain(asset.alt);
-    }
-  });
-
-  it.each(locales.filter(locale => locale !== 'en'))('renders localized alternatives from the actual %s calculator bundles', async locale => {
-    const dictionary = await getContentDictionary(locale);
-    const full = translator(dictionary);
-    const checked = new Set<string>();
-    for (const item of geometryCases) {
-      const original = originalDescription(item);
-      if (checked.has(original)) continue;
-      checked.add(original);
-      const expected = full(original);
-      expect(expected, `${locale}: ${original}`).not.toBe(original);
-      expect(expected).not.toMatch(/\{\w+\}/);
-      const messages = calculatorMessages(dictionary, {slug: item.slug, category: 'math'});
-      expectImage(renderToStaticMarkup(<GeometryDiagram {...item} mode={item.mode.id} messages={messages}/>), expected);
-    }
-    for (const item of materialCases) {
-      const measurement = materialMeasurement(item);
-      if (!measurement || checked.has(measurement.description)) continue;
-      checked.add(measurement.description);
-      const expected = full(measurement.description);
-      expect(expected, `${locale}: ${measurement.description}`).not.toBe(measurement.description);
-      expect(expected).not.toMatch(/\{\w+\}/);
-      const messages = calculatorMessages(dictionary, {slug: item.slug, category: 'everyday'});
-      expectImage(renderToStaticMarkup(<MaterialMeasurementDiagram {...item} messages={messages}/>), expected);
-    }
-  }, 20_000);
-
-  it('retains mathematical variable names in the corrected alternative text', async () => {
-    for (const locale of ['es', 'fr', 'de', 'pt'] as const) {
-      const t = translator(await getContentDictionary(locale));
-      const triangle = t('Triangle with angles A and B marked and side a opposite angle A');
-      for (const symbol of ['A', 'B', 'a']) expect(triangle.match(/(?<!\p{L})[a-zA-Z](?!\p{L})/gu), locale).toContain(symbol);
-    }
-    for (const locale of ['es', 'fr', 'pt'] as const) {
-      const t = translator(await getContentDictionary(locale));
-      expect(t('Roof slope angle θ above the horizontal footprint')).toContain('θ');
-    }
-    const ar = translator(await getContentDictionary('ar'));
-    expect(ar('Circular floor with diameter d through its center')).toContain(' d ');
-    const de = translator(await getContentDictionary('de'));
-    expect(de('Ellipse with semi-axis a from center to the right edge and semi-axis b from center to the top')).toContain('Halbachse a');
-  });
 });

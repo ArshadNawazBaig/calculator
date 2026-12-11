@@ -52,13 +52,10 @@ async function visit(name,requireFrom){
  if(pkg.name!=='next')for(const dependency of Object.keys(pkg.dependencies||{}))await visit(dependency,createRequire(file));
 }
 for(const name of Object.keys(packageJson.dependencies))await visit(name,required);
-const fonts=[['Manrope','manrope'],['Noto Sans Arabic','notosansarabic'],['Noto Sans Devanagari','notosansdevanagari']];
-const fontEvidence=[];
-for(const [name,directory] of fonts){
- const url=`https://raw.githubusercontent.com/google/fonts/main/ofl/${directory}/OFL.txt`;const response=await fetch(url,{signal:AbortSignal.timeout(30000)});if(!response.ok)throw Error(`${url}: ${response.status}`);const license=await response.text();if(!license.includes('SIL OPEN FONT LICENSE Version 1.1'))throw Error('Unexpected font license');
- await addText(`${name} — Google Fonts OFL.txt\nSource: ${url}`,license);
- fontEvidence.push({name,url,sha256:createHash('sha256').update(license).digest('hex')});
-}
+const fontUrl = 'https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/OFL.txt';
+const fontLicense = await fs.readFile(path.join(root, 'src/assets/fonts/manrope-OFL.txt'), 'utf8');
+await addText(`Manrope — Google Fonts OFL.txt\nSource: ${fontUrl}`, fontLicense);
+const fontEvidence = [{name: 'Manrope', url: fontUrl, sha256: createHash('sha256').update(fontLicense).digest('hex')}];
 const sorted=[...packages.values()].sort((a,b)=>`${a.name}@${a.version}`.localeCompare(`${b.name}@${b.version}`));
 let output=`Finflo — selected third-party software and font notices\nPrepared ${prepared} (Asia/Karachi)\n\nThis collection preserves the supplied license and attribution texts for Finflo's\ndirect application libraries, their installed runtime dependencies (apart from\nNext.js's separate server/build and vendored dependencies), and configured font\nfamilies. Inclusion does not mean every component is delivered to every visitor.\nThe package versions below describe this release's installed dependency set.\nSeparate third-party source datasets and trademarks retain their own terms; this\nfile does not grant rights to them or imply endorsement of Finflo.\n\nLibrary versions and declared licenses:\n`;
 for(const pkg of sorted)output+=`- ${pkg.name}@${pkg.version}: ${typeof pkg.license==='string'?pkg.license:JSON.stringify(pkg.license)}\n`;
@@ -67,4 +64,4 @@ for(const group of groups.values())output+=`\n${'='.repeat(72)}\n${group.labels.
 await fs.writeFile(path.join(root,'public/third-party-notices.txt'),output);
 await fs.mkdir(path.dirname(evidenceOutput),{recursive:true});
 await fs.writeFile(evidenceOutput,JSON.stringify({prepared,packages:sorted,fonts:fontEvidence,groups:groups.size,bytes:Buffer.byteLength(output)},null,2)+'\n');
-console.log(JSON.stringify({packages:sorted.length,fonts:fonts.length,uniqueNotices:groups.size,bytes:Buffer.byteLength(output)}));
+console.log(JSON.stringify({packages:sorted.length,fonts:fontEvidence.length,uniqueNotices:groups.size,bytes:Buffer.byteLength(output)}));

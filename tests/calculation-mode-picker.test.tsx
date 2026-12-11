@@ -3,7 +3,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {readFileSync} from 'node:fs';
 import {CalculationModePicker} from '@/components/calculators/calculation-mode-picker';
 import {calculationAlgorithmIcons, calculationModeIconName} from '@/components/calculators/calculation-mode-icon';
-import {TranslationMessages} from '@/components/i18n/provider';
+
 import {catalog, definitions} from '@/lib/calculators/registry';
 import {geometryTools} from '@/lib/calculators/geometry-tools';
 
@@ -59,21 +59,4 @@ describe('visible calculator mode choices', () => {
     expect(html).toContain('What would you like to calculate?');
   });
 
-  it('translates the visible option labels while keeping stable mode IDs and icons', () => {
-    const definition = visualDefinitions.find(item => item.slug === 'retirement-calculator')!;
-    const messages = {
-      'What would you like to calculate?': 'Que souhaitez-vous calculer ?',
-      'Retirement savings target': 'Objectif d’épargne retraite',
-      'Monthly savings needed': 'Épargne mensuelle nécessaire',
-      'Withdrawal amount': 'Montant du retrait',
-      'How long will it last?': 'Combien de temps cela durera-t-il ?',
-      'Salary growth & income-based retirement': 'Croissance du salaire et retraite selon le revenu',
-    };
-    const html = renderToStaticMarkup(<TranslationMessages messages={messages}><CalculationModePicker slug={definition.slug}
-      modes={definition.modes} selected="save" disabled={false} onChange={() => {}} category="finance"/></TranslationMessages>);
-    for (const translated of Object.values(messages)) expect(html).toContain(renderToStaticMarkup(<>{translated}</>));
-    for (const mode of definition.modes) expect(html).toContain(`data-mode-choice="${mode.id}"`);
-    expect(html).toContain('data-mode-icon="PiggyBank"');
-    expect(html).not.toContain('Monthly savings needed');
-  });
 });

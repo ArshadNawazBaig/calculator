@@ -3,7 +3,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {dirname} from 'node:path';
 const base=process.env.TEST_URL||'http://127.0.0.1:3100';
 const output=process.env.LAB_OUTPUT||'docs/validation/lab-performance.json';
-const paths=process.env.LAB_PATHS?.split(',').map(path=>path.trim()).filter(Boolean)||['/','/mortgage-calculator','/compound-interest-calculator','/bmi-calculator','/es/bmi-calculator','/ar/percent-calculator','/hi/privacy','/calculators'];
+const paths=process.env.LAB_PATHS?.split(',').map(path=>path.trim()).filter(Boolean)||['/','/mortgage-calculator','/compound-interest-calculator','/bmi-calculator','/percent-calculator','/privacy','/calculators'];
 const runs=Number(process.env.LAB_RUNS||1);
 if(!Number.isInteger(runs)||runs<1||runs>10)throw new Error('LAB_RUNS must be an integer from 1 to 10.');
 const browser=await chromium.launch({headless:true});

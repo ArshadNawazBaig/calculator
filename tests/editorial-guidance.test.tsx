@@ -6,33 +6,32 @@ import {catalog, definitions, definitionMap} from '@/lib/calculators/registry';
 import {categorySlug} from '@/lib/catalog-paths';
 import {categories} from '@/lib/site';
 import content from '@/data/calculator-content.json';
-import {getContentDictionary} from '@/lib/i18n/content';
-import {locales, localizedPath, publishedPageLocales} from '@/lib/i18n/config';
+
 import {guides, guideCalculators} from '@/data/guides';
 import {RelatedGuides} from '@/components/content/related-guides';
-import {formatExampleResult} from '@/lib/i18n/example-number';
+import {formatExampleResult} from '@/lib/example-number';
 
 describe('server-rendered editorial guidance', () => {
-  it('localizes grouped amounts and decimal precision without changing input syntax', () => {
-    expect(formatExampleResult('1,438.92', 'es')).toBe('1.438,92');
-    expect(formatExampleResult('21.60', 'ar')).toBe('٢١٫٦٠');
-    expect(formatExampleResult('90,071,992,547,409,931.25', 'en')).toBe('90,071,992,547,409,931.25');
-    expect(formatExampleResult('2026-11-26', 'de')).toBe('2026-11-26');
-    expect(formatExampleResult('1, 2, 3', 'fr')).toBe('1, 2, 3');
+  it('formats grouped amounts and decimal precision without changing input syntax', () => {
+    expect(formatExampleResult('1,438.92')).toBe('1,438.92');
+    expect(formatExampleResult('21.60')).toBe('21.60');
+    expect(formatExampleResult('90,071,992,547,409,931.25')).toBe('90,071,992,547,409,931.25');
+    expect(formatExampleResult('2026-11-26')).toBe('2026-11-26');
+    expect(formatExampleResult('1, 2, 3')).toBe('1, 2, 3');
   });
 
-  it.each(locales)('prints matching results in the %s explanation and worked table', async locale => {
+  it('prints matching results in the explanation and worked table', async () => {
     const examples = [
       ['mortgage-calculator', '1,738.92'],
       ['401k-calculator', '29,339.71'],
       ['bmi-calculator', '22.86'],
     ] as const;
-    const messages = await getContentDictionary(locale);
+
     for (const [slug, amount] of examples) {
       const paragraph = content[slug].sections[1].paragraphs[0];
-      const printed = formatExampleResult(amount, locale);
-      expect(messages[paragraph] ?? paragraph, `${locale}/${slug}`).toContain(printed);
-      const html = renderToStaticMarkup(<CalculatorGuidance slug={slug} locale={locale} messages={messages}/>);
+      const printed = formatExampleResult(amount);
+      expect(paragraph, `${slug}`).toContain(printed);
+      const html = renderToStaticMarkup(<CalculatorGuidance slug={slug}/>);
       expect(html).toContain(`<bdi dir="ltr">${printed}</bdi>`);
     }
   });
@@ -105,16 +104,16 @@ describe('server-rendered editorial guidance', () => {
     const paths = new Set(['/calculators', ...categories.map(c => `/calculators/${c.id}`), ...catalog.map(tool => `/calculators/${tool.category}/${categorySlug(tool.subcategory)}`)]);
     expect(Object.keys(directoryContent).sort()).toEqual([...paths].sort());
     for (const path of paths) {
-      const html = renderToStaticMarkup(<DirectoryGuidance path={path} locale="tl"/>);
+      const html = renderToStaticMarkup(<DirectoryGuidance path={path}/>);
       expect(html).toContain('<h2>');
       for (const section of directoryContent[path].sections) for (const link of section.links) {
-        expect(html).toContain(`href="${localizedPath(link.href, 'tl')}"`);
+        expect(html).toContain(`href="${link.href}"`);
         expect(link.href.startsWith('/guides') || link.href === '/methodology' || definitions.some(d => link.href === `/${d.slug}`)).toBe(true);
       }
     }
   });
 
-  it('makes directory guides reachable in every published language', () => {
+  it('makes directory guides reachable', () => {
     const linkedGuides = new Set<string>();
     for (const [path, entry] of Object.entries(directoryContent)) {
       if (!entry.guides?.length) continue;
@@ -130,11 +129,7 @@ describe('server-rendered editorial guidance', () => {
           expect(html, calculator).toContain(`href="/guides/${slug}"`);
         }
       }
-      for (const locale of locales.filter(locale => locale !== 'en')) {
-        const translated = renderToStaticMarkup(<DirectoryGuidance path={path} locale={locale}/>);
-        expect(translated, `${locale}${path}`).toContain('data-directory-guides');
-        for (const slug of entry.guides) expect(translated, `${locale}${path}`).toContain(`href="${localizedPath(`/guides/${slug}`, locale)}"`);
-      }
+
     }
     expect([...linkedGuides].sort()).toEqual([
       'compare-loan-offers-apr-fees',
@@ -144,20 +139,4 @@ describe('server-rendered editorial guidance', () => {
     ]);
   });
 
-  it('renders published calculator guidance and existing directory translations without English fallback', async () => {
-    const entry = content['mortgage-calculator'].sections[0];
-    const dictionaries = await Promise.all(locales.filter(locale => locale !== 'en').map(async locale => ({locale, messages: await getContentDictionary(locale)})));
-    for (const {locale, messages} of dictionaries) {
-      // New English guidance is reviewed before any draft language is published.
-      if (publishedPageLocales('/mortgage-calculator').includes(locale)) {
-        const html = renderToStaticMarkup(<CalculatorGuidance slug="mortgage-calculator" messages={messages}/>);
-        expect(messages[entry.title], locale).toBeTruthy();
-        expect(messages[entry.paragraphs[0]], locale).toBeTruthy();
-        expect(html, locale).not.toContain(entry.title);
-        expect(html, locale).not.toContain(entry.paragraphs[0]);
-      }
-      const directory = renderToStaticMarkup(<DirectoryGuidance path="/calculators/finance" locale={locale} messages={messages}/>);
-      expect(directory).not.toContain(directoryContent['/calculators/finance'].sections[0].title);
-    }
-  }, 20_000);
 });

@@ -1,9 +1,7 @@
 'use client';
 import {useState} from 'react';
 import {useHydrated} from '@/lib/use-hydrated';
-import {useI18n} from '@/components/i18n/provider';
-import {languages} from '@/lib/i18n/config';
-import copy from '@/data/locales/learning-demos.json';
+import copy from '@/data/learning-demos.json';
 import {SectionHeading} from './section-heading';
 import explanation from '@/components/content/explanation.module.css';
 import home from './home.module.css';
@@ -11,11 +9,11 @@ import styles from './percentage-demo.module.css';
 
 export function PercentageDemo() {
   const hydrated = useHydrated();
-  const {locale,t} = useI18n(), text = copy[locale], [rate,setRate] = useState(20);
+  const text = copy, [rate,setRate] = useState(20);
   const values = [100,100 * (1+rate/100),100 * (1+rate/100) * (1-rate/100)];
-  const number = new Intl.NumberFormat(languages[locale].tag,{maximumFractionDigits:2});
+  const number = new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
   return <section className={`container ${home.section}`} aria-labelledby="percentage-demo-title">
-    <SectionHeading id="percentage-demo-title" eyebrow={t('Look beyond the result')} title={text.title} description={text.note}/>
+    <SectionHeading id="percentage-demo-title" eyebrow="Look beyond the result" title={text.title} description={text.note}/>
     <div className={styles.demo}>
       <div className={styles.controls}>
         <label htmlFor="percentage-demo-rate"><span>{text.rate}</span><strong>{number.format(rate)}</strong></label>

@@ -2,7 +2,6 @@
 import {useId, useSyncExternalStore} from 'react';
 import {Check, Monitor, Moon, Sun} from 'lucide-react';
 import {HeaderPopover} from './header-popover';
-import {useI18n} from '@/components/i18n/provider';
 import {applyTheme, parseTheme, themeChangeEvent, themeStorageKey, type ThemePreference} from '@/lib/theme';
 import styles from './theme-selector.module.css';
 import header from './header.module.css';
@@ -19,7 +18,7 @@ function subscribe(listener: () => void) {
   };
   // Another tab may change storage between the bootstrap and hydration.
   let initial = getSnapshot();
-  try { initial = parseTheme(window.localStorage.getItem(themeStorageKey)); } catch {}
+  try { initial = parseTheme(window.localStorage.getItem(themeStorageKey))} catch {}
   applyTheme(initial);
   window.addEventListener(themeChangeEvent, listener);
   window.addEventListener('storage', syncStorage);
@@ -40,19 +39,18 @@ function selectTheme(theme: ThemePreference) {
 }
 
 export function ThemeSelector() {
-  const {t} = useI18n();
   const groupId = useId();
   const preference = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const ActiveIcon = preference === 'system' ? Monitor : preference === 'light' ? Sun : Moon;
-  const themeLabel = t(preference === 'system' ? 'System' : preference === 'light' ? 'Light' : 'Dark');
-  return <HeaderPopover label={t('Appearance')} description={themeLabel} trigger={<ActiveIcon size={18} aria-hidden="true"/>}
-    triggerClassName={`${header.utilityTrigger} ${header.iconTrigger}`} dialogLabel={t('Appearance')} dialogClassName={styles.dialog} popoverClassName={styles.popover}>
-        <h2>{t('Appearance')}</h2>
-        <div role="radiogroup" aria-label={t('Color theme')} className={styles.options}>
+  const themeLabel = preference === 'system' ? 'System' : preference === 'light' ? 'Light' : 'Dark';
+  return <HeaderPopover label="Appearance" description={themeLabel} trigger={<ActiveIcon size={18} aria-hidden="true"/>}
+    triggerClassName={`${header.utilityTrigger} ${header.iconTrigger}`} dialogLabel="Appearance" dialogClassName={styles.dialog} popoverClassName={styles.popover}>
+        <h2>Appearance</h2>
+        <div role="radiogroup" aria-label="Color theme" className={styles.options}>
           {([
-            {value: 'system', label: t('System'), Icon: Monitor},
-            {value: 'light', label: t('Light'), Icon: Sun},
-            {value: 'dark', label: t('Dark'), Icon: Moon},
+            {value: 'system', label: 'System', Icon: Monitor},
+            {value: 'light', label: 'Light', Icon: Sun},
+            {value: 'dark', label: 'Dark', Icon: Moon},
           ] as const).map(({value, label, Icon}) => <label key={value} className={styles.option}>
             <input type="radio" name={groupId} value={value} checked={preference === value} onChange={() => selectTheme(value)}/>
             <Icon size={18} aria-hidden="true"/>
@@ -60,6 +58,6 @@ export function ThemeSelector() {
             {preference === value && <Check size={17} aria-hidden="true"/>}
           </label>)}
         </div>
-        <p>{t('System follows your device settings.')}</p>
+        <p>System follows your device settings.</p>
   </HeaderPopover>;
 }

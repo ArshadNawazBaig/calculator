@@ -1,4 +1,4 @@
-import type {Locale} from '@/lib/i18n/config';
+import faq from '@/data/faq.json';
 
 export type FaqContent = {
   title: string;
@@ -19,17 +19,4 @@ export type FaqContent = {
   }[];
 };
 
-const content = {
-  en: () => import('@/data/faq/en.json'),
-  es: () => import('@/data/faq/es.json'),
-  fr: () => import('@/data/faq/fr.json'),
-  de: () => import('@/data/faq/de.json'),
-  pt: () => import('@/data/faq/pt.json'),
-  ar: () => import('@/data/faq/ar.json'),
-  hi: () => import('@/data/faq/hi.json'),
-  tl: () => import('@/data/faq/tl.json'),
-};
-
-export async function getFaqContent(locale: Locale): Promise<FaqContent> {
-  return (await content[locale]()).default;
-}
+export const faqContent: FaqContent = faq;
