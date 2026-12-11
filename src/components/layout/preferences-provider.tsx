@@ -1,7 +1,7 @@
 'use client';
 import {createContext, useContext, useMemo, useSyncExternalStore, type ReactNode} from 'react';
 import {I18nProvider} from 'react-aria/I18nProvider';
-import {countryCurrencies, parsePreferences, preferenceKey, resolvePreferences, type Country, type Currency, type Preferences} from '@/lib/preferences';
+import {defaultCurrency, preferredCurrency, preferenceKey, type Currency} from '@/lib/preferences';
 
 const changeEvent = 'finflo-preferences-change';
 let memory: string | null = null;
@@ -19,31 +19,21 @@ function getSnapshot() {
   return memory;
 }
 const getServerSnapshot = () => null;
-function save(preferences: Preferences | null) {
-  memory = preferences ? JSON.stringify(preferences) : null;
+function setCurrency(currency: Currency) {
+  memory = currency === defaultCurrency ? null : JSON.stringify({currency});
   try {
     if (memory) window.localStorage.setItem(preferenceKey, memory);
     else window.localStorage.removeItem(preferenceKey);
   } catch {storageFailed = true;}
   window.dispatchEvent(new Event(changeEvent));
 }
-type PreferenceContext = {
-  country: Country; currency: Currency; custom: boolean;
-  setCountry: (country: Country) => void; setCurrency: (currency: Currency) => void; reset: () => void;
-};
-const Context = createContext<PreferenceContext>({country: 'US', currency: 'USD', custom: false, setCountry: () => {}, setCurrency: () => {}, reset: () => {}});
+const Context = createContext<{currency: Currency; setCurrency: (currency: Currency) => void}>({
+  currency: defaultCurrency, setCurrency: () => {},
+});
 
 export function PreferencesProvider({children}: {children: ReactNode}) {
   const raw = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  const value = useMemo(() => {
-    const saved = parsePreferences(raw);
-    const selected = resolvePreferences(saved);
-    return {...selected, custom: Boolean(saved.country || saved.currency),
-      setCountry: (country: Country) => save({country, currency: countryCurrencies[country]}),
-      setCurrency: (currency: Currency) => save({country: selected.country, currency}),
-      reset: () => save(null),
-    };
-  }, [raw]);
+  const value = useMemo(() => ({currency: preferredCurrency(raw), setCurrency}), [raw]);
   return <I18nProvider locale="en-US-u-ca-gregory"><Context.Provider value={value}>{children}</Context.Provider></I18nProvider>;
 }
 export const usePreferences = () => useContext(Context);

@@ -2,9 +2,10 @@ import {test,expect,type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {readFile} from 'node:fs/promises';
 
-async function selectCurrency(page:Page,code:string,id='calculator-currency') {
-  if (id === 'calculator-currency' && await page.locator('[data-calculator-currency]').getAttribute('open') === null) await page.locator('[data-calculator-currency] summary').click();
-  await page.locator('#'+id).click();
+async function selectCurrency(page:Page, code:string) {
+  const disclosure = page.locator('[data-calculator-currency]');
+  if (await disclosure.getAttribute('open') === null) await disclosure.locator('summary').click();
+  await page.locator('#calculator-currency').click();
   await page.getByRole('option',{name:new RegExp('^'+code+' ·')}).click();
 }
 
@@ -12,7 +13,7 @@ test('mobile inputs are visible before scrolling and currency opens with the key
   await page.setViewportSize({width:390,height:844});
   await page.goto('/compound-interest-calculator');
   const currency = page.locator('[data-calculator-currency]');
-  await expect(currency.locator('summary')).toContainText('Currency: USD');
+  await expect(currency.locator('summary')).toContainText('Currency: $ (USD)');
   await expect(page.locator('#calculator-currency')).not.toBeVisible();
   await expect(page.locator('#calculation-mode')).toBeVisible();
   const input = page.locator('#growth-initial');
@@ -30,29 +31,23 @@ test('mobile inputs are visible before scrolling and currency opens with the key
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
-test('country suggests a currency, manual override persists across reloads',async({page})=>{
+test('legacy country settings default to dollars and selecting USD clears the saved currency',async({page})=>{
+  await page.goto('/');
+  await page.evaluate(()=>localStorage.setItem('finflo.preferences.v1', JSON.stringify({country:'CA'})));
   await page.goto('/loan-calculator');
-  await page.getByRole('button',{name:'Country and currency'}).click();
-  await page.locator('#preferred-country').click();
-  await page.getByRole('option',{name:'Canada',exact:true}).click();
-  await expect(page.locator('#preferred-currency')).toContainText('CAD');
-  await selectCurrency(page,'EUR','preferred-currency');
-  await page.keyboard.press('Escape');
-  await expect(page.locator('#calculator-currency')).toContainText('EUR');
-  await expect(page.locator('label[for="loan-principal"]')).toContainText('EUR');
+  const unit = page.locator('label[for="loan-principal"] span');
+  await expect(page.locator('#loan-principal')).toBeEnabled();
+  await expect(unit).toHaveText('$');
+  await selectCurrency(page,'EUR');
+  await expect(unit).toHaveText('EUR');
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('finflo.preferences.v1')!))).toEqual({currency:'EUR'});
   await page.reload();
-  await expect(page.locator('#calculator-currency')).toContainText('EUR');
-  await page.getByRole('button',{name:'Country and currency'}).click();
-  {
-    await expect(page.locator('#calculator-currency')).toContainText('EUR');
-  }
-  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('finflo.preferences.v1')!))).toEqual({country:'CA',currency:'EUR'});
-  await page.getByRole('button',{name:'Reset preferences'}).click();
+  await expect(unit).toHaveText('EUR');
+  await selectCurrency(page,'USD');
+  await expect(unit).toHaveText('$');
   expect(await page.evaluate(()=>localStorage.getItem('finflo.preferences.v1'))).toBeNull();
-  {
-    await page.keyboard.press('Escape');
-    await expect(page.locator('#calculator-currency')).toContainText('USD');
-  }
+  await page.reload();
+  await expect(page.locator('[data-calculator-currency] summary')).toContainText('$ (USD)');
 });
 
 test('currency changes preserve inputs and calculations and label table and CSV currency',async({page})=>{
@@ -62,6 +57,7 @@ test('currency changes preserve inputs and calculations and label table and CSV 
   await page.locator('#loan-years').fill('1');
   await page.getByRole('button',{name:'Calculate',exact:true}).click();
   await expect(page.locator('.primary-metric dd')).toHaveText('$83.33');
+  await expect(page.getByRole('columnheader',{name:'Payment amount ($)',exact:true})).toBeVisible();
   await selectCurrency(page,'EUR');
   await expect(page.locator('#loan-principal')).toHaveValue('1000');
   await expect(page.locator('.primary-metric dd')).toHaveText('€83.33');
@@ -81,29 +77,28 @@ test('currency changes preserve inputs and calculations and label table and CSV 
 
 test('regional tools keep their rules and currencies despite preferences',async({page})=>{
   await page.addInitScript(()=>localStorage.setItem('finflo.preferences.v1',JSON.stringify({country:'AE',currency:'AED'})));
-  for(const [slug,currency] of [['tax-calculator','USD'],['401k-calculator','USD'],['canadian-mortgage-calculator','CAD'],['mortgage-calculator-uk','GBP']]){
+  for(const [slug,currency] of [['tax-calculator','USD'],['401k-calculator','USD'],['mortgage/california','USD'],['canadian-mortgage-calculator','CAD'],['mortgage-calculator-uk','GBP']]){
     await page.goto('/'+slug);
-    await expect(page.locator('[data-calculator-currency]')).toContainText('Calculator currency: '+currency);
+    await expect(page.locator('[data-calculator-currency]')).toContainText('Calculator currency: '+(currency==='USD'?'$ (USD)':currency));
     await expect(page.locator('#calculator-currency')).toHaveCount(0);
-    const label=page.locator('.calculator-form label').filter({hasText:new RegExp(currency)}).first();
+    const label=page.locator('.calculator-form label').filter({hasText:currency==='USD'?'$':currency}).first();
     await expect(label).toBeVisible();
   }
   await page.goto('/inflation-calculator');
-  await expect(page.locator('[data-calculator-currency]')).toContainText('Calculator currency: USD');
+  await expect(page.locator('[data-calculator-currency]')).toContainText('Calculator currency: $ (USD)');
   await page.locator('#calculation-mode').getByRole('button',{name:'Inflation scenario',exact:true}).click();
   await expect(page.locator('#calculator-currency')).toContainText('AED');
 });
 
-test('country and currency settings work on small screens',async({page})=>{
+test('the mobile header omits region settings and the calculator offers currency selection',async({page})=>{
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
   await page.setViewportSize({width:360,height:800});
   await page.goto('/loan-calculator');
   await expect(page.locator('#calculator-currency')).toContainText('USD');
   await expect(page.locator('html')).toHaveAttribute('lang','en');
-  await page.getByRole('button',{name:'Country and currency'}).click();
-  await page.locator('#preferred-country').click();
-  await page.getByRole('option',{name:'Saudi Arabia',exact:true}).click();
-  await expect(page.locator('#preferred-currency')).toContainText('SAR');
+  await expect(page.getByRole('banner').getByRole('button',{name:/country|region|currency/i})).toHaveCount(0);
+  await selectCurrency(page,'SAR');
+  await expect(page.locator('#calculator-currency')).toContainText('SAR');
   const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
   expect(audit.violations.map(v=>v.id)).toEqual([]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -120,13 +115,14 @@ test('storage failures do not prevent choosing a currency or calculating',async(
   await expect(page.locator('#calculator-currency')).toContainText('GBP');
 });
 
-test('currency converter keeps its independently entered pair',async({page})=>{
+test('currency converter keeps its independently entered pair',async({page,context})=>{
   await page.goto('/currency-calculator');
   const inputs=page.locator('.calculator-form input[type="text"]');
   await inputs.nth(0).fill('GBP');await inputs.nth(1).fill('JPY');
-  await page.getByRole('button',{name:'Country and currency'}).click();
-  await selectCurrency(page,'EUR','preferred-currency');
-  await page.keyboard.press('Escape');
+  const other=await context.newPage();
+  await other.goto('/loan-calculator');
+  await selectCurrency(other,'EUR');
+  await other.close();
   await expect(inputs.nth(0)).toHaveValue('GBP');await expect(inputs.nth(1)).toHaveValue('JPY');
   await expect(page.locator('#calculator-currency')).toHaveCount(0);
 });

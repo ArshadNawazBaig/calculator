@@ -68,7 +68,7 @@ describe('local workspace persistence', () => {
     expect(saveCalculation(saved)).toEqual({ok: false, error: 'limit'});
     expect(target.setItem).not.toHaveBeenCalled();
   });
-  it('clears workspace storage without removing country or currency preferences', () => {
+  it('clears workspace storage without removing the currency preference', () => {
     const target = storage(JSON.stringify(document));
     expect(clearWorkspace()).toEqual({ok: true});
     expect(target.removeItem).toHaveBeenCalledExactlyOnceWith(workspaceKey);

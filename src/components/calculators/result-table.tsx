@@ -2,7 +2,7 @@
 import {useEffect, useId, useState, type ReactNode} from 'react';
 import {flushSync} from 'react-dom';
 import {Table2,MoveHorizontal} from 'lucide-react';
-import {currencyText} from '@/lib/preferences';
+import {currencyLabel} from '@/lib/preferences';
 import {number,money,currencyDigits} from '@/lib/format';
 import {useHydrated} from '@/lib/use-hydrated';
 import {Button} from '@/components/ui/button';
@@ -48,7 +48,7 @@ export function ResultTable({table,currency,currencyLabels,moneyColumns=[],previ
     description={<>{hasPreview ? summary : 'The complete calculation, row by row.'}{currencyLabels&&<> {`Amounts in ${currency}.`}</>}</>}
     hint={<><MoveHorizontal size={15} aria-hidden="true"/>Swipe or scroll horizontally for more columns.</>}>
     <ResultDataTable label="Detailed calculation results" caption={<>Detailed breakdown · {summary}</>}>
-        <thead><tr>{table.headers.map((header,index)=><th key={index} scope="col" data-money={currencyLabels&&moneyColumns.includes(index)||undefined}>{currencyLabels?currencyText(header,currency):header}</th>)}</tr></thead>
+        <thead><tr>{table.headers.map((header,index)=><th key={index} scope="col" data-money={currencyLabels&&moneyColumns.includes(index)||undefined}>{currencyLabels?currencyLabel(header,currency):header}</th>)}</tr></thead>
         <tbody id={titleId+'-rows'}>{rows.map((row,rowIndex)=><tr key={rowIndex}>{row.map((cell,columnIndex)=>{
           const isMoney=typeof cell==='number'&&currencyLabels&&moneyColumns.includes(columnIndex);
           return <td key={columnIndex} data-numeric={typeof cell==='number'||undefined} data-money={isMoney||undefined} title={isMoney?money(cell as number,currency,precision,'en-US'):undefined}>{typeof cell==='number'?(isMoney?amountFormatter.format(Math.abs(cell)<.5*10**(-precision)?0:cell):number(cell,undefined,'en-US')):cell}</td>;

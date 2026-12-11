@@ -13,7 +13,7 @@ async function expectPageUnchanged(page: Page, before: Awaited<ReturnType<typeof
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflowY)).not.toMatch(/hidden|clip/);
 }
 
-test("dropdowns and nested preferences keep the page scrollbar", async ({page}) => {
+test("calculator dropdowns and the appearance menu keep the page scrollbar", async ({page}) => {
   await page.goto(`/loan-calculator#mode-frequencies`);
   const frequency = page.locator('#frequencies-payments');
   await expect(frequency).toBeEnabled();
@@ -25,27 +25,27 @@ test("dropdowns and nested preferences keep the page scrollbar", async ({page}) 
   await page.keyboard.press('Escape');
   await expect(frequency).toBeFocused();
 
-  await page.evaluate(() => window.scrollTo(0, 0));
-  const headerBefore = await pageGeometry(page);
-  const preferences = page.getByRole('button', {name: 'Country and currency'});
-  await preferences.click();
-  await expect(page.locator('#preferred-country')).toBeVisible();
-  await expectPageUnchanged(page, headerBefore);
-  await page.locator('#preferred-country').click();
+  await page.locator('[data-calculator-currency] summary').click();
+  const currency = page.locator('#calculator-currency');
+  await expect(currency).toBeEnabled();
+  await currency.scrollIntoViewIfNeeded();
+  const currencyBefore = await pageGeometry(page);
+  await currency.click();
   await expect(page.locator('[data-anchored-popover] input[role="combobox"]')).toBeVisible();
   await expect(page.locator('[data-anchored-popover][data-trigger="Select"]')).toHaveCSS('opacity', '1');
-  await expectPageUnchanged(page, headerBefore);
+  await expectPageUnchanged(page, currencyBefore);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('listbox')).toHaveCount(0);
-  await expect(page.locator('#preferred-country')).toBeFocused();
-  await page.locator('#preferred-currency').click();
-  await expect(page.getByRole('listbox')).toBeVisible();
+  await expect(currency).toBeFocused();
+
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const headerBefore = await pageGeometry(page);
+  const appearance = page.getByRole('button', {name: 'Appearance'});
+  await appearance.click();
+  await expect(page.getByRole('radiogroup', {name: 'Color theme'})).toBeVisible();
   await expectPageUnchanged(page, headerBefore);
   await page.mouse.click(10, 250);
-  await expect(page.getByRole('listbox')).toHaveCount(0);
-  await expect(page.locator('#preferred-country')).toBeVisible();
-  await page.mouse.click(10, 250);
-  await expect(page.locator('#preferred-country')).toHaveCount(0);
+  await expect(page.getByRole('dialog', {name: 'Appearance'})).toHaveCount(0);
   await expectPageUnchanged(page, headerBefore);
 });
 

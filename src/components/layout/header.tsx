@@ -2,7 +2,6 @@
 import {usePathname} from "next/navigation";
 import Link from "@/components/document-link";
 import {Logo} from "@/components/ui/logo";
-import {HeaderPreferences} from "./header-preferences";
 import {HeaderSearch} from "./header-search";
 import {ThemeSelector} from "./theme-selector";
 import {MobileNavigation} from "./mobile-navigation";
@@ -20,7 +19,6 @@ export function Header(){
       </nav>
       <div className={styles.actions}>
         <div className={styles.utilities}>
-          <HeaderPreferences/>
           <ThemeSelector/>
           <HeaderSearch/>
         </div>

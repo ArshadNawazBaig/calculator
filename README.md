@@ -2,7 +2,7 @@
 
 A modular Next.js calculator website for **finflo.org**, using Finflo's existing green palette, typography, and shared calculator components. This is a working implementation with an explicit coverage record; it is not a claim of complete competitor parity or public launch readiness.
 
-Finflo publishes calculators, guides and articles in English at unprefixed URLs. The header’s Country and currency menu controls regional preferences for supported calculators.
+Finflo publishes calculators, guides and articles in English at unprefixed URLs. Supported calculators default to US dollars ($) and remember the currency selected above the inputs.
 
 The historical audit accounts for 204 Calculator.net entries, including the subsequently removed WeightWatchers placeholder; later original tools are recorded separately. See the [planning toolkit](docs/planning-toolkit.md), [coverage manifest](docs/audit/coverage-manifest.json), and [mode review](docs/audit/remaining-modes.json).
 

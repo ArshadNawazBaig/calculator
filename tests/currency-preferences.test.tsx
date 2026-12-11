@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {parsePreferences, resolvePreferences, currencyText, currencyLabel} from '@/lib/preferences';
+import {preferredCurrency, currencyText, currencyLabel} from '@/lib/preferences';
 import {calculatorCurrencyPolicy, resolveCalculatorCurrency} from '@/lib/calculators/currency-policy';
 import {definitionMap} from '@/lib/calculators/registry';
 import {formatMetric} from '@/lib/calculators/format-metric';
@@ -12,17 +12,20 @@ const mode = (slug: string, algorithm?: string) => {
   return algorithm ? definition.modes.find(mode => mode.algorithm === algorithm)! : definition.modes[0];
 };
 
-describe('country and currency preferences', () => {
-  it('defaults to US dollars and respects saved country and currency choices', () => {
-    expect(resolvePreferences({})).toEqual({country: 'US', currency: 'USD'});
-    expect(resolvePreferences({country: 'PH'})).toEqual({country: 'PH', currency: 'PHP'});
-    expect(resolvePreferences({country: 'IN', currency: 'USD'})).toEqual({country: 'IN', currency: 'USD'});
-    expect(resolvePreferences({country: 'CA'})).toEqual({country: 'CA', currency: 'CAD'});
-    expect(resolvePreferences({country: 'CA', currency: 'EUR'})).toEqual({country: 'CA', currency: 'EUR'});
+describe('calculator currency preferences', () => {
+  it('defaults to US dollars, ignores legacy country settings and honors saved currencies', () => {
+    expect(preferredCurrency(null)).toBe('USD');
+    expect(preferredCurrency('{"country":"PH"}')).toBe('USD');
+    expect(preferredCurrency('{"country":"CA","currency":"EUR"}')).toBe('EUR');
+    expect(preferredCurrency('{"currency":"GBP"}')).toBe('GBP');
+    expect(currencyLabel('Price ($/kWh)', 'USD')).toBe('Price ($/kWh)');
+    expect(currencyLabel('Amount (USD)', 'USD')).toBe('Amount ($)');
   });
   it('ignores invalid or tampered browser storage', () => {
-    for (const raw of ['invalid', 'null', '[]', '{"country":"constructor","currency":"toString"}', '{"country":{},"currency":123}']) expect(parsePreferences(raw)).toEqual({});
-    expect(parsePreferences('{"country":"GB","currency":"CHF","inputs":{"salary":1234}}')).toEqual({country:'GB',currency:'CHF'});
+    for (const raw of ['invalid', 'null', '[]', '{"country":"CA","currency":"toString"}', '{"currency":123}']) {
+      expect(preferredCurrency(raw)).toBe('USD');
+    }
+    expect(preferredCurrency('{"country":"GB","currency":"CHF","inputs":{"salary":1234}}')).toBe('CHF');
   });
   it('keeps all regional tools fixed regardless of preferred currency', () => {
     for (const [slug, currency] of [

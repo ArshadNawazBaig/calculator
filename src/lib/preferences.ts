@@ -1,33 +1,18 @@
-export const countryCurrencies = {
-  US: 'USD', GB: 'GBP', CA: 'CAD', AU: 'AUD', NZ: 'NZD', IE: 'EUR',
-  ES: 'EUR', MX: 'MXN', AR: 'ARS', FR: 'EUR', BE: 'EUR', CH: 'CHF',
-  DE: 'EUR', AT: 'EUR', PT: 'EUR', BR: 'BRL', AE: 'AED', SA: 'SAR',
-  QA: 'QAR', KW: 'KWD', EG: 'EGP', MA: 'MAD', IN: 'INR', PK: 'PKR',
-  SG: 'SGD', JP: 'JPY', PH: 'PHP',
-} as const;
-export type Country = keyof typeof countryCurrencies;
-export const currencies = [...new Set(Object.values(countryCurrencies))].sort();
+export const defaultCurrency = 'USD';
+export const currencies = [
+  defaultCurrency, 'AED', 'ARS', 'AUD', 'BRL', 'CAD', 'CHF', 'EGP', 'EUR', 'GBP', 'INR',
+  'JPY', 'KWD', 'MAD', 'MXN', 'NZD', 'PHP', 'PKR', 'QAR', 'SAR', 'SGD',
+] as const;
 export type Currency = (typeof currencies)[number];
-export type Preferences = {country?: Country; currency?: Currency};
 export const preferenceKey = 'finflo.preferences.v1';
-export const isCountry = (value: string): value is Country => Object.hasOwn(countryCurrencies, value);
-export const isCurrency = (value: string): value is Currency => currencies.some(currency => currency === value);
+export const isCurrency = (value: unknown): value is Currency => currencies.some(currency => currency === value);
 
-export function parsePreferences(raw: string | null): Preferences {
+export function preferredCurrency(raw: string | null): Currency {
+  if (!raw) return defaultCurrency;
   try {
-    const value: unknown = JSON.parse(raw || '{}');
-    if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
-    const {country, currency} = value as Record<string, unknown>;
-    return {
-      ...(typeof country === 'string' && isCountry(country) ? {country} : {}),
-      ...(typeof currency === 'string' && isCurrency(currency) ? {currency} : {}),
-    };
-  } catch { return {}; }
-}
-
-export function resolvePreferences(preferences: Preferences) {
-  const country = preferences.country ?? 'US';
-  return {country, currency: preferences.currency ?? countryCurrencies[country]};
+    const currency: unknown = JSON.parse(raw)?.currency;
+    return isCurrency(currency) ? currency : defaultCurrency;
+  } catch { return defaultCurrency; }
 }
 
 // Update only metadata supplied by the calculator, never user-entered strings.
@@ -40,5 +25,5 @@ export function currencyLabel(text: string, currency: string) {
     Dollars: 'Fixed amount', 'Fixed annual dollars': 'Fixed annual amount',
     'Dollars in today’s purchasing power': 'Amount in today’s purchasing power',
   };
-  return currencyText(Object.hasOwn(neutral, text) ? neutral[text] : text, currency);
+  return currencyText(Object.hasOwn(neutral, text) ? neutral[text] : text, currency === 'USD' ? '$' : currency);
 }

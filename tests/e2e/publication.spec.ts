@@ -54,9 +54,9 @@ test('saved calculations reopen from old translated bookmarks',async({page})=>{
 
 test('publishes English links and one canonical sitemap',async({page,request})=>{
   await page.goto('/');
-  await page.getByRole('button',{name:'Country and currency'}).click();
-  await expect(page.locator('#preferred-country')).toBeVisible();
-  await expect(page.locator('#preferred-currency')).toBeVisible();
+  const header=page.getByRole('banner');
+  await expect(header.getByRole('button',{name:'Appearance'})).toBeVisible();
+  await expect(header.getByRole('button',{name:/country|region|currency/i})).toHaveCount(0);
   await expect(page.locator('link[hreflang], a[hreflang]')).toHaveCount(0);
   await page.goto('/age-calculator');
   await page.getByRole('button', {name: 'Open calendar Date of birth', exact: true}).click();

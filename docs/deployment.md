@@ -34,7 +34,7 @@ On October 22, the configured GitHub trigger did not create a deployment during 
 
 Run type checks, lint, unit tests, a production build, browser checks and the relevant crawl audits before pushing. Railway deploys `main` independently of GitHub quality checks, so a push must contain the already verified source. Record the commit and deployment ID, then wait for Railway health checks and verify the custom domain against that release. Updating these documents or passing a local build does not establish deployment.
 
-Verify that former language-prefixed pages redirect to the corresponding English URL with queries and fragments intact. Check a saved workspace link, country and currency preferences, and the canonical `/sitemap.xml`. Published blog entries appear there when the database contains public posts.
+Verify that former language-prefixed pages redirect to the corresponding English URL with queries and fragments intact. Check a saved workspace link, the US dollar default and saved calculator currency, and the canonical `/sitemap.xml`. Published blog entries appear there when the database contains public posts.
 
 Keep the previous successful Railway deployment ID in the release record. If post-release verification finds a regression, use Railway's rollback for that verified deployment and recheck `/api/health`, canonical pages and the sitemap. Preserve the failing release evidence before a replacement deployment.
 

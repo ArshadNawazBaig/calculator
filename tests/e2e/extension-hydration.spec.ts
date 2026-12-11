@@ -24,13 +24,12 @@ test("extension body attributes do not interrupt hydration",async({page})=>{
   await expect(page.locator('body')).toHaveAttribute('data-new-gr-c-s-check-loaded','14.1336.0');
   await expect(page.locator('body')).toHaveAttribute('data-gr-ext-installed','');
   await expect(page.locator('html')).toHaveAttribute('lang','en');
-  const preferences=page.getByRole('button',{name:'Country and currency'});
-  await preferences.click();
-  const dialog=page.getByRole('dialog');
-  await expect(dialog.locator('#preferred-country')).toBeVisible();
-  await expect(dialog.locator('#preferred-currency')).toBeVisible();
+  const appearance=page.getByRole('button',{name:'Appearance'});
+  await appearance.click();
+  const dialog=page.getByRole('dialog',{name:'Appearance'});
+  await expect(dialog.getByRole('radiogroup',{name:'Color theme'})).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(preferences).toBeFocused();
+  await expect(appearance).toBeFocused();
   expect(hydrationErrors).toEqual([]);
   expect(pageErrors).toEqual([]);
 });
