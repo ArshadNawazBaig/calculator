@@ -16,13 +16,16 @@ async function openShare(page: Page, image: string) {
   expect(description).toBeTruthy();
   await expect(dialog.locator('figcaption strong')).toHaveText(await hero.locator('h1').innerText());
   await expect(dialog.locator('figcaption p')).toHaveText(description!);
-  await expect(dialog.locator('[data-platform] svg use')).toHaveCount(4);
+  const icons = dialog.locator('[data-platform] svg use');
+  await expect(icons).toHaveCount(6);
+  await expect.poll(() => icons.evaluateAll(nodes => nodes.every(node => (node as SVGUseElement).getBBox().width > 0))).toBe(true);
   const src = await dialog.getByRole('img').evaluate(async (element: HTMLImageElement) => {
     await element.decode();
     return element.currentSrc;
   });
   expect(src).toBe(new URL(image, page.url()).href);
   await expect(page.locator('head meta[property="og:image"]')).toHaveAttribute('content', publicUrl + image);
+  await expect(page.locator('head meta[name="twitter:image"]')).toHaveAttribute('content', publicUrl + image);
   return dialog;
 }
 
@@ -43,6 +46,8 @@ test('sharing uses the public page and its cover, omitting inputs, query strings
     ['Facebook', 'https://www.facebook.com/sharer/sharer.php', {u: url}],
     ['WhatsApp', 'https://wa.me/', {text: caption + '\n' + url}],
     ['Pinterest', 'https://www.pinterest.com/pin/create/button/', {url, media: publicUrl + dogImage, description: caption}],
+    ['X (Twitter)', 'https://x.com/intent/tweet', {url, text: caption}],
+    ['Telegram', 'https://t.me/share/url', {url, text: caption}],
   ] as const) {
     const link = dialog.getByRole('link', {name, exact: true});
     const destination = new URL((await link.getAttribute('href'))!);
