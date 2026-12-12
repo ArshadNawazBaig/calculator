@@ -18,7 +18,8 @@
     "Entertainment/Anecdotes": "entertainment",
     "Electronics/Circuits": "electronics",
     "Transportation": "transport",
-    "Tax and Salary": "tax"
+    "Tax and Salary": "tax",
+    "Pet care": "pets"
   },
   "defaults": {
     "finance": "finance",
@@ -166,6 +167,13 @@
         "Calculator"
       ],
       "motif": "coins and a calculator"
+    },
+    "pets": {
+      "icons": [
+        "PawPrint",
+        "Heart"
+      ],
+      "motif": "a paw print and heart"
     }
   },
   "template": "Illustration for {tool}: {symbol}; {motif}.",

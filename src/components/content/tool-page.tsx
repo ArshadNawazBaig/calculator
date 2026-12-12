@@ -17,6 +17,7 @@ import { CalculatorVisual } from '@/components/content/calculator-visual';
 import { AdultBmiScreening } from '@/components/content/adult-bmi-screening';
 import { MethodNavigation } from '@/components/content/method-navigation';
 import { isStudentCalculator } from '@/lib/student-tools';
+import { petDirectory } from '@/lib/pet-tools';
 import { StudentTools } from '@/components/content/student-tools';
 import { RelatedCalculatorAside } from '@/components/content/related-calculator-aside';
 import {
@@ -151,6 +152,7 @@ export async function ToolPage({slug, loanExample}: {slug: string; loanExample?:
     'volume-calculator',
     'surface-area-calculator',
   ].includes(slug);
+  const isPet = tool.subcategory === petDirectory.name;
   const guide = mathSearchContent[slug];
   const referenceModes = new Set(
     illustratedReference ? guide?.rows.map((row) => row.id) : [],
@@ -171,6 +173,7 @@ export async function ToolPage({slug, loanExample}: {slug: string; loanExample?:
         }
         breadcrumbs={[
           { label: category.name, href: `/calculators/${tool.category}` },
+          ...(isPet ? [{label: petDirectory.name, href: petDirectory.path}] : []),
           { label: tool.title },
         ]}
       >
@@ -183,6 +186,9 @@ export async function ToolPage({slug, loanExample}: {slug: string; loanExample?:
       <div className="container tool-page page-content">
         {isStudentCalculator(slug) && (
           <StudentTools compact currentSlug={slug} />
+        )}
+        {slug === 'pet-emergency-kit-calculator' && (
+          <p className="mb-4">For urgent help, see the <Link className="text-link" href={petDirectory.firstAid}>pet first aid quick reference</Link>.</p>
         )}
         <CalculatorNavigation />
         <CalculatorForm
@@ -320,6 +326,7 @@ export async function ToolPage({slug, loanExample}: {slug: string; loanExample?:
                 name: category.name,
                 item: `${site.url}/calculators/${tool.category}`,
               },
+              ...(isPet ? [{name: petDirectory.name, item: site.url + petDirectory.path}] : []),
               { name: tool.title, item: `${site.url}/${slug}` },
             ].map((item, i) => ({
               '@type': 'ListItem',

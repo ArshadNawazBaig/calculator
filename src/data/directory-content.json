@@ -598,5 +598,50 @@
         ]
       }
     ]
+  },
+  "/calculators/everyday/pet-care": {
+    "description": "Compare dog and cat ages, plan food portions, price pet care and prepare for travel. Find quick first-aid guidance for a pet emergency.",
+    "sections": [
+      {
+        "title": "Start with the question in front of you",
+        "paragraphs": [
+          "A birthday, a food label and a boarding quote each tell a different part of your pet’s story. Use the age charts for a rough comparison, a measured daily portion to price a bag, and the written fee schedule for a stay. The amounts shown in dollars are examples you can replace with prices in your area."
+        ],
+        "links": [
+          {
+            "label": "Compare dog years by size",
+            "href": "/dog-age-calculator"
+          },
+          {
+            "label": "Look up a kitten’s age in human years",
+            "href": "/cat-age-calculator"
+          },
+          {
+            "label": "Price a feeding plan",
+            "href": "/pet-food-cost-calculator"
+          }
+        ]
+      },
+      {
+        "title": "Make the budget match your household",
+        "paragraphs": [
+          "Two pets might share one walking fee but need separate meals and insurance claims. Check which charges apply per visit, per pet or per household. Spread a yearly charge over twelve months for a savings plan and keep the original due date on the calendar."
+        ],
+        "links": [
+          {
+            "label": "Plan the first year of pet ownership",
+            "href": "/pet-ownership-cost-calculator"
+          },
+          {
+            "label": "Calculate the balance for a kennel stay",
+            "href": "/pet-boarding-cost-calculator"
+          },
+          {
+            "label": "Check emergency supplies",
+            "href": "/pet-emergency-kit-calculator"
+          }
+        ]
+      }
+    ]
   }
 }

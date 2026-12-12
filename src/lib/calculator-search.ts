@@ -1,3 +1,4 @@
+import {petDirectory} from './pet-tools';
 import {toolListings,type ToolListing} from "@/lib/tool-listings";
 import type {ToolCategoryId} from "@/lib/site";
 
@@ -5,7 +6,13 @@ function normalize(value:string) {
   return value.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
 }
 
-const index=toolListings.map(tool=>({
+const firstAid: ToolListing = {
+  title: 'Pet First Aid Quick Reference', slug: 'pet-first-aid', href: petDirectory.firstAid,
+  type: 'reference', iconSlug: 'pet-emergency-kit-calculator', category: 'everyday', subcategory: petDirectory.name,
+  description: 'Find emergency steps for dogs and cats and the US animal poison control number.',
+  searchTerms: ['dog cat emergency vet', 'poison control', 'seizure', 'heatstroke', 'bleeding'], favorite: false,
+};
+const index=[...toolListings, firstAid].map(tool=>({
   tool,
   title:normalize(tool.title),
   text:normalize(`${tool.title} ${tool.slug} ${tool.category} ${tool.subcategory} ${(tool.searchTerms||[]).join(" ")}`),

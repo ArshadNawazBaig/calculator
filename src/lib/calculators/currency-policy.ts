@@ -11,6 +11,8 @@ const fixedTools: Record<string, Currency> = {
 };
 // Explicitly reviewed arithmetic models. New algorithms do not inherit a currency override.
 const selectable = new Set([
+  'pet-food-cost', 'pet-food-cups', 'pet-food-cans', 'pet-litter', 'pet-walk', 'pet-board', 'pet-daycare', 'pet-groom',
+  'pet-claim', 'pet-fund', 'pet-budget', 'pet-travel', 'pet-rent',
   'closing-cost', 'home-sale-proceeds', 'mortgage-recast', 'mortgage-points', 'mortgage-buydown',
   'paint', 'wallpaper', 'fence', 'board-foot', 'pool-volume',
   'toolkit-freelance', 'toolkit-invoice', 'toolkit-payment', 'toolkit-breakeven', 'toolkit-networth', 'toolkit-emergency', 'toolkit-subscriptions', 'toolkit-split', 'toolkit-cashflow', 'toolkit-seller', 'toolkit-solar', 'toolkit-ev',

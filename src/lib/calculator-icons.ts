@@ -1,3 +1,4 @@
+import {Dog, Cat, PawPrint, Rabbit, ShoppingBasket, Soup, CookingPot, Cookie, PackageOpen, Boxes, MapPinCheck, BedDouble, CalendarRange, Scissors, Hospital, Ambulance, BookOpenCheck, ScanBox, PlaneTakeoff, DoorOpen, Backpack} from 'lucide-react';
 import {NotebookPen, Goal, BriefcaseConveyorBelt, FileText, BadgeCent, ChartNoAxesCombined, ChartCandlestick, LifeBuoy, Repeat, UsersRound, ChartNoAxesGantt, Store, Sun, BatteryCharging, CircleHelp, Disc3, Globe2, ListChecks, Palette, PartyPopper} from 'lucide-react';
 import {
   FileCheckCorner, Houses, FileSliders, TicketPercent, ChartNoAxesColumnDecreasing,
@@ -41,6 +42,27 @@ import {
 
 /** One distinct symbol for every catalog entry, shared across cards and search. */
 export const calculatorIcons:Readonly<Record<string,LucideIcon>>={
+  'dog-age-calculator': Dog,
+  'cat-age-calculator': Cat,
+  'dog-breed-size-calculator': PawPrint,
+  'pet-weight-change-calculator': Rabbit,
+  'pet-food-cost-calculator': ShoppingBasket,
+  'pet-food-portion-calculator': Soup,
+  'mixed-feeding-calculator': CookingPot,
+  'pet-treat-calorie-calculator': Cookie,
+  'dog-food-bag-calculator': PackageOpen,
+  'cat-litter-cost-calculator': Boxes,
+  'dog-walking-cost-calculator': MapPinCheck,
+  'pet-boarding-cost-calculator': BedDouble,
+  'dog-daycare-cost-calculator': CalendarRange,
+  'dog-grooming-cost-calculator': Scissors,
+  'pet-insurance-calculator': Hospital,
+  'pet-emergency-fund-calculator': Ambulance,
+  'pet-ownership-cost-calculator': BookOpenCheck,
+  'dog-crate-size-calculator': ScanBox,
+  'pet-travel-cost-calculator': PlaneTakeoff,
+  'pet-rent-calculator': DoorOpen,
+  'pet-emergency-kit-calculator': Backpack,
   'closing-cost-calculator':FileCheckCorner,
   'home-sale-proceeds-calculator':Houses,
   'mortgage-recast-calculator':FileSliders,

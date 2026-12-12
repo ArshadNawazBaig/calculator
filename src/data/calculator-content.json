@@ -23918,5 +23918,1227 @@
     ],
     "description": "Calculate the future GPA needed to reach your cumulative GPA goal and compare scenarios for your remaining credits.",
     "seoTitle": "GPA Goal Calculator: Required Future GPA"
+  },
+  "dog-age-calculator": {
+    "description": "Convert dog years and months to human years with an age chart for small, medium, large and giant dogs. See how adult weight changes the comparison.",
+    "seoTitle": "Dog Age Calculator by Size and Weight in Human Years",
+    "sections": [
+      {
+        "title": "Choose the size your dog will reach",
+        "paragraphs": [
+          "The Dog Age Calculator uses expected adult weight. For a young Labrador, entering today’s weight may put a large dog into the small column. Start with a documented adult weight when you have one. Otherwise compare plausible low and high weights and treat the two readings as a range.",
+          "Size groups have sharp edges because the published chart has four columns. A dog that weighs 20 lb goes into the small column, one above 20 through 50 lb goes into medium, and one above 50 through 100 lb goes into large. We use giant above 100 lb."
+        ]
+      },
+      {
+        "title": "Why the seven-year shortcut misses a birthday",
+        "paragraphs": [
+          "Multiplying by seven gives a one-year-old dog a human age of seven. The chart already places a medium dog at 15 by then. By the second birthday the estimate is 24. The first two increments differ, and the later increments also depend on size. A single multiplier cannot match all three parts of the comparison."
+        ]
+      },
+      {
+        "title": "Read a birthday that falls between chart rows",
+        "paragraphs": [
+          "For a seven-year-old medium dog, read 47 on the seventh birthday and 51 on the eighth. Six months is halfway between, so the estimate is 49. The extra months make the arithmetic smoother without making the underlying chart more precise."
+        ],
+        "links": [
+          {
+            "label": "Dog Breed Size Calculator",
+            "href": "/dog-breed-size-calculator"
+          },
+          {
+            "label": "Cat Age Calculator",
+            "href": "/cat-age-calculator"
+          }
+        ]
+      },
+      {
+        "title": "Compare the same two birthdays across size groups",
+        "paragraphs": [
+          "For a small dog, the estimate moves from 36 to 40 between ages five and six. For a large dog, it goes from 36 to 45. That difference explains why using an adult weight is particularly important near these birthdays. The chart gives the same result for several groups at age five and then separates them. A birthday estimate on one side of that boundary can hide a difference that becomes apparent a year later."
+        ],
+        "table": {
+          "caption": "Two birthdays by adult size",
+          "headers": [
+            "Size group",
+            "At five years",
+            "At six years"
+          ],
+          "rows": [
+            [
+              "Small",
+              "36",
+              "40"
+            ],
+            [
+              "Medium",
+              "36",
+              "42"
+            ],
+            [
+              "Large",
+              "36",
+              "45"
+            ],
+            [
+              "Giant",
+              "45",
+              "49"
+            ]
+          ]
+        }
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I enter a puppy under one year?",
+        "answer": "The size table begins at the first birthday. Keep the puppy’s actual age in weeks or months until then. The breed reference can help with rough adult equipment planning in the meantime."
+      },
+      {
+        "question": "What if my rescue dog’s age is uncertain?",
+        "answer": "Try the youngest and oldest plausible birthdays from the adoption record. Keep the range with your notes so a guessed month does not become a recorded fact."
+      },
+      {
+        "question": "Should I change columns after a temporary weight change?",
+        "answer": "Use the dog’s usual adult size for a consistent comparison. A new reading on the scale is worth recording separately, particularly if you did not expect it."
+      }
+    ]
+  },
+  "cat-age-calculator": {
+    "description": "Compare a kitten or adult cat’s age with human years. Enter years and extra months to see feline milestones from one month to 20 years.",
+    "seoTitle": "Cat Age Calculator for Kittens and Adult Cats",
+    "sections": [
+      {
+        "title": "Count months from the last birthday",
+        "paragraphs": [
+          "Use the Cat Age Calculator with completed years and the months since the last birthday. A 19-month-old cat is one year and seven months old. Entering 19 in the years box places that same animal near the opposite end of the chart.",
+          "For an estimated birth month, use a consistent day when counting completed months. When the exact day eventually becomes available, keep the source of that date in the adoption record."
+        ]
+      },
+      {
+        "title": "Follow the kitten milestones in order",
+        "paragraphs": [
+          "The kitten comparison starts near one human year at one month, four at three months and ten at six months. The difference between months three and six is six human years. At four months the estimate sits one third of the way along that interval, around six human years."
+        ]
+      },
+      {
+        "title": "Separate a calendar year from a chart year",
+        "paragraphs": [
+          "By the first birthday the estimate reaches 15. A year later it reaches 24. After age two the calculator adds four human years per complete year, so six more months add two. A cat that is five and a half years old therefore maps to about 38."
+        ],
+        "links": [
+          {
+            "label": "Dog Age Calculator",
+            "href": "/dog-age-calculator"
+          },
+          {
+            "label": "Pet Weight Change Calculator",
+            "href": "/pet-weight-change-calculator"
+          }
+        ]
+      },
+      {
+        "title": "Work backward from an adoption record",
+        "paragraphs": [
+          "A foster family took in a kitten on April 10. The shelter’s best estimate on that date was three months. On October 10, six calendar months have passed since adoption, so the kitten is approximately nine months old. On the chart, nine months sits halfway between the six-month and one-year entries. Halfway from ten to fifteen gives a human comparison of twelve and a half years.",
+          "Now try an uncertainty of one month in either direction. An eight-month entry returns about 11.67 human years, while ten months returns about 13.33. The decimals show how the line between the two milestones was divided. They cannot settle the kitten’s birthday. A useful record would read “approximately nine months in October, based on the shelter estimate.”"
+        ],
+        "table": {
+          "caption": "One adoption date with three possible starting ages",
+          "headers": [
+            "Age on April 10",
+            "Age on October 10",
+            "Approximate human years"
+          ],
+          "rows": [
+            [
+              "2 months",
+              "8 months",
+              "11.67"
+            ],
+            [
+              "3 months",
+              "9 months",
+              "12.5"
+            ],
+            [
+              "4 months",
+              "10 months",
+              "13.33"
+            ]
+          ]
+        }
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I enter a kitten younger than one month?",
+        "answer": "The youngest entry is one month. Use actual days or weeks for a younger kitten and ask a veterinarian about age-specific care."
+      },
+      {
+        "question": "Does the estimate change for an indoor cat?",
+        "answer": "The comparison uses calendar age alone. It has no adjustment for environment, activity, breed or health history."
+      },
+      {
+        "question": "Why does the table stop at age 20?",
+        "answer": "The last comparison used here is 20 cat years to roughly 96 human years. The cutoff describes the chart’s coverage. A cat’s actual age can extend beyond it."
+      }
+    ]
+  },
+  "dog-breed-size-calculator": {
+    "description": "Look up the adult weight range for 25 dog breeds, compare a current weight and see the reference in pounds and kilograms.",
+    "seoTitle": "Dog Breed Size Calculator and Adult Weight Ranges",
+    "sections": [
+      {
+        "title": "Use a breed name that matches the record",
+        "paragraphs": [
+          "The Dog Breed Size Calculator covers 25 breeds with weight ranges in the American Kennel Club reference. A Cocker Spaniel and an English Cocker Spaniel have separate entries. Look at the full name on the paperwork before picking the nearest familiar label.",
+          "If a dog has several possible breed backgrounds, try each as an independent example. Combining the low end of one with the high end of another creates a wide planning interval, but it cannot establish a puppy’s final build."
+        ]
+      },
+      {
+        "title": "Compare a current measurement to the interval",
+        "paragraphs": [
+          "For a Golden Retriever the listed interval is 55 to 75 lb. The midpoint is 65 lb. Entering 61 lb returns a difference of negative four pounds, even though 61 lies inside that interval. A negative difference alone has no clinical meaning."
+        ]
+      },
+      {
+        "title": "Check which measurement a product actually uses",
+        "paragraphs": [
+          "A furniture weight rating can use pounds directly. A crate also requires length, height and width, and a harness uses measurements around the body. Two dogs with the same scale weight can need different products. Check the maker’s measurement instructions before ordering."
+        ],
+        "links": [
+          {
+            "label": "Dog Age Calculator",
+            "href": "/dog-age-calculator"
+          },
+          {
+            "label": "Pet Weight Change Calculator",
+            "href": "/pet-weight-change-calculator"
+          }
+        ]
+      },
+      {
+        "title": "Check a carrier’s combined load rating",
+        "paragraphs": [
+          "Suppose a wheeled platform can carry 90 lb including the travel crate. The empty crate weighs 18 lb, leaving 72 lb for the dog and anything else inside. A Labrador’s reference interval extends above that number. Weigh the loaded equipment before choosing it and check the manufacturer’s individual restrictions."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I predict a puppy’s adult weight from one weigh-in?",
+        "answer": "One reading cannot establish an individual growth curve. The calculator always shows the selected breed range even if you change the current reading."
+      },
+      {
+        "question": "Why might a breed be missing?",
+        "answer": "The selector uses a subset with numeric lower and upper weights. A standard that states only a maximum lacks the second endpoint needed for this comparison."
+      },
+      {
+        "question": "How do I use a vet record in kilograms?",
+        "answer": "Choose kilograms and enter the reading in that unit. The results table also keeps the original reference in pounds so you can check the conversion."
+      }
+    ]
+  },
+  "pet-weight-change-calculator": {
+    "description": "Find the percentage and weekly change between two pet weigh-ins. Track a dog or cat’s weight in pounds or kilograms over the actual number of days.",
+    "seoTitle": "Pet Weight Change Calculator for Dogs and Cats",
+    "sections": [
+      {
+        "title": "Make two scale readings comparable",
+        "paragraphs": [
+          "Open the Pet Weight Change Calculator with the earlier weight first. Check the scale unit on each record. If you weighed an animal inside a carrier, subtract the carrier and everything in it on both dates. A blanket added on the second visit can conceal a small decrease.",
+          "For a home reference, record the scale used and the date. If a new scale rounds to half pounds and the old one showed tenths, avoid drawing a conclusion from a difference smaller than the new display step."
+        ]
+      },
+      {
+        "title": "Why the number of days matters",
+        "paragraphs": [
+          "A one-pound decrease over 28 days averages one quarter of a pound per week. The same decrease over seven days averages a full pound per week. The first and last readings cannot tell you when the change took place. An intermediate record can help your veterinarian interpret it."
+        ]
+      },
+      {
+        "title": "Combine intervals from the original readings",
+        "paragraphs": [
+          "A pet goes from 12 to 11 lb and then back to 12 lb. Adding the two reported percentages does not produce zero, because the second interval starts at 11. To summarize the full period, compare the first 12 lb with the final 12 lb directly."
+        ],
+        "links": [
+          {
+            "label": "Dog Breed Size Calculator",
+            "href": "/dog-breed-size-calculator"
+          },
+          {
+            "label": "Dog Age Calculator",
+            "href": "/dog-age-calculator"
+          }
+        ]
+      },
+      {
+        "title": "Keep a short log for the next appointment",
+        "paragraphs": [
+          "Imagine three readings spaced two weeks apart. The first shows 24 lb, the second 23.8 lb and the last 23 lb. The overall change is one pound over four weeks. The last two weeks account for 0.8 lb of that difference. A single weekly average hides the timing, so take the dated readings with you to the clinic. Also record a change of scale, a different carrier or a difference in the way you weighed the animal."
+        ],
+        "table": {
+          "caption": "A sample log with two separate intervals",
+          "headers": [
+            "Day",
+            "Reading",
+            "Since the preceding reading"
+          ],
+          "rows": [
+            [
+              "0",
+              "24 lb",
+              "Starting point"
+            ],
+            [
+              "14",
+              "23.8 lb",
+              "Down 0.2 lb"
+            ],
+            [
+              "28",
+              "23 lb",
+              "Down 0.8 lb"
+            ]
+          ]
+        }
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I compare ounces with pounds?",
+        "answer": "Convert both values to one unit first. Twelve pounds eight ounces equals 12.5 lb because there are sixteen ounces in a pound."
+      },
+      {
+        "question": "Can I use the weekly change to set a feeding target?",
+        "answer": "A rate between weigh-ins describes a past observation. Your veterinarian can assess body condition and set a plan for future feeding."
+      },
+      {
+        "question": "What should I do with an unexpected result?",
+        "answer": "Check the date order, units and scale. Contact your veterinarian about unexplained changes, especially when your pet also seems unwell."
+      }
+    ]
+  },
+  "pet-food-cost-calculator": {
+    "description": "Calculate daily, monthly and yearly food costs from ounces, cups, cans or pouches. Compare the cost of feeding your dog or cat with whole-package prices.",
+    "seoTitle": "Pet Food Cost Calculator for Daily and Monthly Spending",
+    "sections": [
+      {
+        "title": "Match the price tag to the food you measure",
+        "paragraphs": [
+          "Use the Pet Food Cost Calculator with a price and a daily quantity that describe the same recipe. A checkout price of $48 for a 20 lb bag works out to $2.40 per pound. Divide by 16 to get 15 cents per ounce. At eight ounces per day, the daily cost is $1.20."
+        ]
+      },
+      {
+        "title": "Choose between ounces, cups and cans",
+        "paragraphs": [
+          "A volume scoop cannot tell you the weight of a new kibble. Choose the cup calculation if you know the grams in a level cup of that particular food. For canned food, enter the number of containers in the case and the full case price.",
+          "For example, a $36 case of 24 cans costs $1.50 per can. Using two and a half cans each day costs $3.75 per day. The food consumed in 30 days costs $112.50. Starting from zero stock, you need four cases and spend $144 at checkout."
+        ]
+      },
+      {
+        "title": "Plan for the first order and the next one",
+        "paragraphs": [
+          "The four cases in that example contain 96 cans. After 75 have been used, the remaining 21 cans cover part of the next month. Keep a running count of stock to avoid buying four fresh cases every month by habit."
+        ],
+        "links": [
+          {
+            "label": "Dog Food Bag Calculator",
+            "href": "/dog-food-bag-calculator"
+          },
+          {
+            "label": "Pet Food Portion Calculator",
+            "href": "/pet-food-portion-calculator"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What if I feed both wet and dry food?",
+        "answer": "Calculate each recipe separately at the amount actually used and add the two daily costs. A wet food percentage by calories cannot be used as a percentage of the total price."
+      },
+      {
+        "question": "Should I include delivery and coupons?",
+        "answer": "Use the amount you expect to pay. Run a separate comparison for a first-order coupon when your later deliveries return to the regular price."
+      },
+      {
+        "question": "Does a bigger bag always save money?",
+        "answer": "Compare cost per usable ounce after discounts and any expected waste. If food cannot be used within its storage guidance, a smaller bag can work out better."
+      }
+    ]
+  },
+  "pet-food-portion-calculator": {
+    "description": "Turn a daily calorie target into cups of dry food or cans of wet food per meal for your dog or cat. Account for calories from other foods.",
+    "seoTitle": "Pet Food Portion Calculator for Cups or Cans per Meal",
+    "sections": [
+      {
+        "title": "Start with the energy line on the label",
+        "paragraphs": [
+          "The Pet Food Portion Calculator needs a daily calorie target and an energy value for a particular serving. Look for kcal per cup on dry food or kcal per can on wet food. You may also see an energy figure per kilogram nearby. Those numbers describe different amounts of food."
+        ]
+      },
+      {
+        "title": "Set aside the calories that are already spoken for",
+        "paragraphs": [
+          "Suppose the daily plan allows 400 kcal. A separate food accounts for 40 kcal, leaving 360 for the recipe in this calculation. With a density of 360 kcal per cup, that is one cup per day. Two equal meals use half a cup each.",
+          "Check the other-food entry whenever you change routines. A topper served twice should appear in the daily total twice. A single evening snack belongs there once."
+        ]
+      },
+      {
+        "title": "Work from a package when the label lists only weight",
+        "paragraphs": [
+          "Multiply kcal per kilogram by net grams divided by 1,000. A 100 g tray labeled 900 kcal per kilogram supplies 90 kcal in the whole tray. You can use the wet calculation with trays as the container, as long as the energy figure and portion refer to that same tray."
+        ],
+        "links": [
+          {
+            "label": "Mixed Feeding Calculator",
+            "href": "/mixed-feeding-calculator"
+          },
+          {
+            "label": "Pet Treat Calorie Calculator",
+            "href": "/pet-treat-calorie-calculator"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Will the calculator choose the right calorie target for my pet?",
+        "answer": "No. Enter the target from your veterinary team. The opening values demonstrate the arithmetic and do not account for your animal’s age, growth or medical needs."
+      },
+      {
+        "question": "Can meals be different sizes?",
+        "answer": "Yes. Take the calculated daily quantity as the amount to divide according to your feeding plan. The per-meal display assumes equal meals."
+      },
+      {
+        "question": "Why do rounded portions give a slightly different total?",
+        "answer": "A third of a cup displays approximately as 0.33. Three such readings sum to 0.99. Measure the full daily allocation once when repeated rounding matters."
+      }
+    ]
+  },
+  "mixed-feeding-calculator": {
+    "description": "Calculate how many cans and cups to serve when combining wet and dry dog or cat food. Split a known calorie budget by percentage and meals per day.",
+    "seoTitle": "Mixed Feeding Calculator for Wet and Dry Pet Food",
+    "sections": [
+      {
+        "title": "Use one energy budget for two recipes",
+        "paragraphs": [
+          "The Mixed Feeding Calculator starts with calories available for both foods together. If your plan also includes treats, first subtract their calories. Entering the full daily target here and adding treats afterward counts those extras on top of the plan."
+        ]
+      },
+      {
+        "title": "Translate the wet percentage into a serving",
+        "paragraphs": [
+          "For a 400 kcal food budget, a 45% wet share supplies 180 kcal. At 90 kcal per can that takes two cans. The other 220 kcal come from the dry recipe. At 360 kcal per cup the dry portion is about 0.61 cup per day.",
+          "To test an easier serving, work backward from one whole 90 kcal can. Divide 90 by 400 and multiply by 100. Enter 22.5% to see the complementary dry amount before discussing the change with your veterinary team."
+        ]
+      },
+      {
+        "title": "Check the two labels after a recipe change",
+        "paragraphs": [
+          "A new can might be the same physical size but contain 120 kcal instead of 90. The 180 kcal wet portion would then take one and a half cans. The dry portion stays the same when its recipe and allotted calories are unchanged."
+        ],
+        "links": [
+          {
+            "label": "Pet Food Portion Calculator",
+            "href": "/pet-food-portion-calculator"
+          },
+          {
+            "label": "Pet Food Cost Calculator",
+            "href": "/pet-food-cost-calculator"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does a 50% split mean equal weights?",
+        "answer": "It assigns half the available calories to each recipe. The weight and volume required depend on each food’s energy density."
+      },
+      {
+        "question": "How can I include a topper?",
+        "answer": "If it is separate from both foods, deduct its daily calories before using the calculator. If it is the wet food being entered, include it only in that share."
+      },
+      {
+        "question": "Can I combine any two foods that add up correctly?",
+        "answer": "Calorie arithmetic cannot check nutrient balance or compatibility with a therapeutic diet. Confirm your food choices and serving plan with your veterinarian."
+      }
+    ]
+  },
+  "pet-treat-calorie-calculator": {
+    "description": "Check a dog or cat’s treat calories against a daily limit and calculate how many whole treats fit after counting snacks already given.",
+    "seoTitle": "Pet Treat Calorie Calculator for Dogs and Cats",
+    "sections": [
+      {
+        "title": "Budget every extra before counting pieces",
+        "paragraphs": [
+          "The Pet Treat Calorie Calculator uses a daily calorie budget for one animal. The general WSAVA ceiling is 10% for treats. Use a lower percentage if your veterinary team has recommended one. A pet that cannot have extras can have a zero allowance."
+        ]
+      },
+      {
+        "title": "Round down before handing out another treat",
+        "paragraphs": [
+          "A 400 kcal day with a 10% ceiling leaves up to 40 kcal for treats. If nine calories have already been given, there are 31 left. Four pieces at seven calories each use 28. A fifth would bring the daily total to 44, so the result stays at four.",
+          "Unused calories in this calculation are simply headroom. There is no reason to use them up or to carry them forward to tomorrow."
+        ]
+      },
+      {
+        "title": "Read the serving count on a snack packet",
+        "paragraphs": [
+          "A packet may state that a serving of four pieces contains 24 kcal. Divide by four to estimate six kcal per piece if all pieces are the same size. For irregular chews or homemade portions, ask for an appropriate estimate before relying on a piece count."
+        ],
+        "links": [
+          {
+            "label": "Pet Food Portion Calculator",
+            "href": "/pet-food-portion-calculator"
+          },
+          {
+            "label": "Mixed Feeding Calculator",
+            "href": "/mixed-feeding-calculator"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What if my pet has already eaten more than the ceiling?",
+        "answer": "The result shows zero whole pieces left and reports the excess. The calculator cannot determine whether an ingredient or amount was dangerous. Contact a veterinarian about possible poisoning."
+      },
+      {
+        "question": "Can I include kibble used during training?",
+        "answer": "Count it once within the feeding plan. If it came out of a premeasured daily ration, keep a record of that amount so someone else does not replace it in the bowl."
+      },
+      {
+        "question": "Can I split a treat into smaller rewards?",
+        "answer": "Only use pieces suitable for the animal. If a safe product is divided evenly, the number of pieces changes but the total calories in the original treat stay the same."
+      }
+    ]
+  },
+  "dog-food-bag-calculator": {
+    "description": "Find how long a bag of dog food will last from bag weight and daily ounces. See full days, food left over and when to reorder before delivery.",
+    "seoTitle": "Dog Food Bag Calculator for Supply and Reorder Timing",
+    "sections": [
+      {
+        "title": "Weigh the supply you actually have",
+        "paragraphs": [
+          "The Dog Food Bag Calculator works with a full bag or the amount still in storage. For an open bag, weigh the container with food and subtract the empty container weight. A new bag’s printed net weight describes what it held when you opened it."
+        ]
+      },
+      {
+        "title": "Allow time for delivery before the last portion",
+        "paragraphs": [
+          "At eight ounces per day, a 20 lb bag contains 40 daily portions. With three days for delivery and two days in reserve, the replacement should be ordered after 35 full days. Bring that reminder forward if the seller processes orders only on weekdays.",
+          "Write the start date on the bag and compare the day it actually runs out with the calculation. A gap can reveal a second feeder, inconsistent scoops or a change in daily usage."
+        ]
+      },
+      {
+        "title": "Make a stock check before an extended trip",
+        "paragraphs": [
+          "For a ten-day stay at eight ounces per day, set aside 80 ounces or five pounds before calculating what stays at home. A sitter can use separate daily bags and keep a note of any unopened portions returned at pickup."
+        ],
+        "links": [
+          {
+            "label": "Pet Food Cost Calculator",
+            "href": "/pet-food-cost-calculator"
+          },
+          {
+            "label": "Pet Emergency Kit Calculator",
+            "href": "/pet-emergency-kit-calculator"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do I convert cups into ounces?",
+        "answer": "Weigh a level cup of this food or use the manufacturer’s grams per cup. Multiply by cups used per day and divide the grams by about 28.35 to get weight ounces."
+      },
+      {
+        "question": "Why does the result say to order now?",
+        "answer": "Delivery time plus your reserve is at least as long as the number of complete days left. Check whether you need a local supply while waiting."
+      },
+      {
+        "question": "Can I combine two dogs in one estimate?",
+        "answer": "Add their daily weight amounts when they eat from the same bag. Use separate calculations for separate recipes."
+      }
+    ]
+  },
+  "cat-litter-cost-calculator": {
+    "description": "Budget for one or more litter boxes using weekly usage, package size and price. See how much to buy and how much remains after the planned weeks.",
+    "seoTitle": "Cat Litter Cost Calculator by Week and Package Size",
+    "sections": [
+      {
+        "title": "Measure a week of litter use",
+        "paragraphs": [
+          "Use the Cat Litter Cost Calculator after recording the total amount taken from storage. Include litter added during scooping and the larger quantity used for a full change. For boxes with different patterns, divide total weekly use by the number of boxes to obtain an average."
+        ]
+      },
+      {
+        "title": "Compare checkout cost with the cost of use",
+        "paragraphs": [
+          "At $18 per 20 lb bag, one pound costs 90 cents. Two boxes using five pounds each per week consume $9 worth of litter. Over five weeks they use 50 lb worth $45. Buying three full bags costs $54, leaving ten pounds for the next period."
+        ]
+      },
+      {
+        "title": "Price lightweight and conventional litter separately",
+        "paragraphs": [
+          "Two materials that fill a box to the same depth can weigh very different amounts. Track a week with each product using weight from that specific package. Reusing the same pounds for both products can give an unfair comparison.",
+          "A receipt showing volume alone needs an extra step. Weigh what you actually dispense and use a measured package weight, or compare how many weeks a package lasts under similar conditions."
+        ],
+        "links": [
+          {
+            "label": "Pet Ownership Cost Calculator",
+            "href": "/pet-ownership-cost-calculator"
+          },
+          {
+            "label": "Pet Food Cost Calculator",
+            "href": "/pet-food-cost-calculator"
+          }
+        ]
+      },
+      {
+        "title": "Account for unused stock in the next order",
+        "paragraphs": [
+          "You have eight pounds left and expect two boxes to use a combined ten pounds a week. Four weeks require 40 lb, leaving 32 lb to purchase. Buying two 20 lb packages for $36 brings the starting stock to 48 lb. After using 40 lb, the shelf once again holds eight. Checking the opening and closing amounts is a simple way to see whether your estimate matches the household routine."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I enter a four-week month?",
+        "answer": "Yes. Four weeks covers 28 days. For a yearly estimate use 52 weeks and divide the cost of the litter used by twelve to get an average month."
+      },
+      {
+        "question": "What about litter already at home?",
+        "answer": "The package count assumes an empty shelf. Subtract usable stock from total pounds needed before rounding the remainder up to packages."
+      },
+      {
+        "question": "Is the opening amount a recommended cleaning schedule?",
+        "answer": "No. It illustrates what a purchase might cost. Use your own cleaning routine and the directions for your litter and box."
+      }
+    ]
+  },
+  "dog-walking-cost-calculator": {
+    "description": "Price a dog walker by visit, week, month and year. Include extra dogs on a shared walk and skip weeks when you do not need the service.",
+    "seoTitle": "Dog Walking Cost Calculator for One or More Dogs",
+    "sections": [
+      {
+        "title": "Read the dog walker’s quote one visit at a time",
+        "paragraphs": [
+          "The Dog Walking Cost Calculator treats a booking as one walk at a specified length. A quote of $22 for thirty minutes and a quote of $30 for forty-five minutes describe different services. Start by deciding which visit length suits the arrangement. Then compare the full weekly price for providers offering that service.",
+          "Ask how the clock starts. A provider who includes pickup, drying paws and returning keys in the visit may spend a different amount of time outdoors from a walker who lists a separate pickup window."
+        ]
+      },
+      {
+        "title": "Build a schedule from the weeks you pay for",
+        "paragraphs": [
+          "Five walks a week for 48 paid weeks gives 240 bookings. At $22 each that costs $5,280 per year for one dog. An extra dog at $5 per shared walk adds $1,200 across those bookings. If the walker charges for late cancellations, include the paid dates even when no walk happened.",
+          "To price a schedule that changes in summer, calculate each block of weeks separately. Ten weeks of three visits produce 30 bookings. Another 38 weeks at five visits produce 190 bookings. Together they make 220, a reduction of 20 visits compared with a constant five-day schedule."
+        ]
+      },
+      {
+        "title": "Check the invoice against a real month",
+        "paragraphs": [
+          "A $540 monthly average works as a savings figure for the two-dog example. A particular month with 23 walks at $27 costs $621. Mark each booked date on a calendar to see which month needs more cash. Keep holiday charges and optional tips separate if they vary by date."
+        ],
+        "links": [
+          {
+            "label": "Dog Daycare Cost Calculator",
+            "href": "/dog-daycare-cost-calculator"
+          },
+          {
+            "label": "Pet Boarding Cost Calculator",
+            "href": "/pet-boarding-cost-calculator"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do I enter two dogs walked separately?",
+        "answer": "Use one dog per booking and count both sets of visits, provided each booking costs the same. Run each schedule separately if the dogs have different walk lengths or rates."
+      },
+      {
+        "question": "Can I use a discounted weekly plan?",
+        "answer": "If the plan covers a fixed number of identical walks, divide its price by that count. Check the total against the actual weekly charge because a rounded per-visit amount can introduce a few cents of difference."
+      },
+      {
+        "question": "What if my walker charges for weekends?",
+        "answer": "Calculate regular dates and weekends as separate groups. Use the full weekend rate for the weekend group. Add the annual totals together once."
+      }
+    ]
+  },
+  "pet-boarding-cost-calculator": {
+    "description": "Estimate a kennel or cattery bill for a stay. Include holiday surcharges, one-time charges and the deposit already paid to see the balance due.",
+    "seoTitle": "Pet Boarding Cost Calculator for Dogs and Cats",
+    "sections": [
+      {
+        "title": "Count the nights the kennel will bill",
+        "paragraphs": [
+          "Enter the dates from the confirmation in your calendar before using the Pet Boarding Cost Calculator. A five-night reservation can involve six check-in and pickup dates. Ask which checkout time ends the last overnight charge and when another daycare fee starts.",
+          "When two pets share a room, enter the total room price for one night. A facility that charges $45 for the first pet and $25 for the second has a combined nightly rate of $70. Using only the first pet’s rate understates a six-night booking by $150."
+        ]
+      },
+      {
+        "title": "Separate peak nights from ordinary nights",
+        "paragraphs": [
+          "Take a five-night stay at $55 with two holiday nights priced at $65 each. Start with $275 for five nights at the ordinary rate. Enter two peak nights and just the $10 difference. The holiday charge adds $20. A $15 late pickup fee brings the total to $310.",
+          "The same invoice can be checked another way. Three ordinary nights cost $165 and two holiday nights cost $130. That makes $295 before the $15 pickup fee. The two methods agree because each night appears exactly once."
+        ]
+      },
+      {
+        "title": "Record what the deposit covers",
+        "paragraphs": [
+          "A credited $50 payment reduces a $310 balance to $260 due at pickup. A separate refundable security hold may tie up part of your card limit without reducing the booking invoice. Keep it on a separate cash checklist until the facility releases it.",
+          "For a household deciding between boarding and pet-friendly travel, use the full stay price in the comparison. A smaller amount due at pickup could simply reflect a larger deposit paid earlier."
+        ],
+        "links": [
+          {
+            "label": "Pet Travel Cost Calculator",
+            "href": "/pet-travel-cost-calculator"
+          },
+          {
+            "label": "Dog Daycare Cost Calculator",
+            "href": "/dog-daycare-cost-calculator"
+          }
+        ]
+      },
+      {
+        "title": "Compare a nightly rate with a bundled stay",
+        "paragraphs": [
+          "For four nights at $60 plus a $20 departure fee, the full bill is $260. A second facility quotes $65 per night including departure service. The totals match even though the base prices differ. Add a fifth night and the first quote becomes $320 while the second reaches $325."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do I include a daily medication administration fee?",
+        "answer": "Ask the facility how many times it expects to charge the fee. Multiply that count by the quoted price and add the total to one-time fees along with other extra costs."
+      },
+      {
+        "question": "What if the rate changes more than once?",
+        "answer": "Use one calculation for each rate period. Assign any one-time charges and deposit to a single period so they are counted once."
+      },
+      {
+        "question": "Why is my balance zero with a credit showing?",
+        "answer": "Your credited payment exceeds the modeled bill. Check for missing charges and the facility’s refund terms before relying on that amount."
+      }
+    ]
+  },
+  "dog-daycare-cost-calculator": {
+    "description": "Compare daily daycare rates with prepaid bundles. Find the cheapest mix of packages and single visits and see how many passes would go unused.",
+    "seoTitle": "Dog Daycare Cost Calculator for Packages and Day Passes",
+    "sections": [
+      {
+        "title": "Find the first day that justifies buying a pass",
+        "paragraphs": [
+          "The Dog Daycare Cost Calculator compares the total cash required for the visits you can use. Divide a package price by the regular single-day rate to locate the crossover. A $290 package divided by $35 gives about 8.29 days. Since the center sells whole visits, the ninth day is the first that favors the package.",
+          "A ten-day pass advertised at $29 per visit reaches that price only if you use all ten credits. If you attend nine times, the effective cost is $290 divided by nine, or about $32.22 per used visit. If you attend eight times, it rises to $36.25."
+        ]
+      },
+      {
+        "title": "Handle the last few days of a longer schedule",
+        "paragraphs": [
+          "For nineteen visits, one pack plus nine singles costs $605. Two packages cost $580 and leave one credit. Buying all nineteen days separately costs $665. The cheapest option saves $85 against singles even with the spare visit valued at zero.",
+          "These three comparisons cover a fixed single price and one package size. Whenever a full pack saves money, use those savings on complete blocks of days. Then check whether the remaining visits cost less as singles or as one more full package."
+        ]
+      },
+      {
+        "title": "Test the expiry date against a calendar",
+        "paragraphs": [
+          "Suppose ten credits expire thirty days after the first visit. A dog attending Tuesday and Thursday may fit eight, nine or ten visits into that window depending on the starting date and center closures. Count the actual eligible dates before pricing the pass.",
+          "Leave a tentative visit off your first estimate. Add it back for a second run. If the lower price depends on that visit, the apparent savings are sensitive to a change in plans. Ask how reservations, refunds and late cancellations use up credits."
+        ],
+        "links": [
+          {
+            "label": "Dog Walking Cost Calculator",
+            "href": "/dog-walking-cost-calculator"
+          },
+          {
+            "label": "Pet Boarding Cost Calculator",
+            "href": "/pet-boarding-cost-calculator"
+          }
+        ]
+      },
+      {
+        "title": "Put a price on a missed reservation",
+        "paragraphs": [
+          "A family expects nine eligible days next month and considers a $290 package. They would pay $315 at the regular $35 rate, so they stand to save $25. One day is uncertain. If the center permits free cancellation on individual days but the package expires, eight attended days cost $280 as singles. The unused package then costs $10 more. A useful comparison includes both the potential saving and the amount at risk if that appointment falls through."
+        ],
+        "table": {
+          "caption": "Bookings near a ten-day pass threshold",
+          "headers": [
+            "Visits used",
+            "Single-day total",
+            "One pass",
+            "Lower cash price"
+          ],
+          "rows": [
+            [
+              "7",
+              "$245",
+              "$290",
+              "Single days"
+            ],
+            [
+              "8",
+              "$280",
+              "$290",
+              "Single days"
+            ],
+            [
+              "9",
+              "$315",
+              "$290",
+              "One pass"
+            ],
+            [
+              "10",
+              "$350",
+              "$290",
+              "One pass"
+            ]
+          ]
+        }
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I compare a membership with unlimited visits?",
+        "answer": "For a fixed period, divide the membership fee by the days you expect to attend. Compare that cost with the lowest booking total for the same period. Check any enrollment fee or minimum term separately."
+      },
+      {
+        "question": "What if two options tie?",
+        "answer": "The result favors fewer prepaid packages when the calculated price is equal. Check scheduling privileges or other benefits before choosing."
+      },
+      {
+        "question": "Do unused days roll over?",
+        "answer": "The calculation gives no credit for unused days. If the provider confirms rollover, extend the comparison to include the additional visits you will actually book."
+      }
+    ]
+  },
+  "dog-grooming-cost-calculator": {
+    "description": "Count visits over 52 weeks from your next grooming appointment. Add optional tips and service extras to work out the annual cost and monthly budget.",
+    "seoTitle": "Dog Grooming Cost Calculator for a Year of Appointments",
+    "sections": [
+      {
+        "title": "Put the next grooming appointment on a timeline",
+        "paragraphs": [
+          "Use the Dog Grooming Cost Calculator to count actual visits inside a 52-week budget. Week zero starts now. If your next appointment is two weeks away, enter two for the first visit. For a six-week interval the next dates fall in weeks 2, 8, 14, 20, 26, 32, 38, 44 and 50.",
+          "The first appointment matters even for a regular schedule. Dividing 52 by six produces a fraction, but the groomer bills whole visits. A later starting date can move the final appointment past the end of the period."
+        ]
+      },
+      {
+        "title": "Price the services that repeat",
+        "paragraphs": [
+          "Begin with the quoted service for your dog’s size and coat. Suppose the base price is $65, the regular add-on is $10 and you choose a 12% tip. The $75 service amount produces a $9 tip and an $84 total. Nine appointments add up to $756, or $63 per month set aside.",
+          "A service performed only twice a year belongs in a separate calculation. At $15 each, those two services add $30 before any applicable tip. Including $15 at all nine visits would budget $135 for the same work."
+        ]
+      },
+      {
+        "title": "Consider what a quote leaves open",
+        "paragraphs": [
+          "Check whether drying, nail care, detangling and special handling are included. If a shop provides a range, calculate a year at both endpoints. The difference between a $70 visit and an $85 visit is $135 across nine appointments.",
+          "Use the interval agreed with the groomer or veterinary team. A cost comparison cannot tell you how often a particular coat needs maintenance. The booking list in the result is a budget calendar and does not account for holidays or cancellations."
+        ],
+        "links": [
+          {
+            "label": "Dog Walking Cost Calculator",
+            "href": "/dog-walking-cost-calculator"
+          },
+          {
+            "label": "Dog Daycare Cost Calculator",
+            "href": "/dog-daycare-cost-calculator"
+          }
+        ]
+      },
+      {
+        "title": "Budget for appointments that cross a month end",
+        "paragraphs": [
+          "A four-week schedule produces thirteen visits during 52 weeks when it starts today. At $75 each, that is $975. A budget based on one visit per calendar month would set aside only $900. In months with two appointments, carry forward the balance saved during months with fewer charges."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I leave the tip at zero?",
+        "answer": "Yes. The optional percentage begins at zero. Set it to the amount you actually plan to use for the estimate."
+      },
+      {
+        "question": "How does the calculator handle a visit in week 52?",
+        "answer": "That visit falls at the start of the following window. Excluding it here avoids counting the same appointment twice when you prepare another year."
+      },
+      {
+        "question": "What if the service price rises during the year?",
+        "answer": "Use the schedule to count how many appointments fall before the change. Multiply each group of appointments by its applicable amount and add the results."
+      }
+    ]
+  },
+  "pet-insurance-calculator": {
+    "description": "Estimate reimbursement and your share of a veterinary bill after exclusions, the remaining deductible, coinsurance and the policy payout limit.",
+    "seoTitle": "Pet Insurance Calculator for Vet Bill Reimbursement",
+    "sections": [
+      {
+        "title": "Read the claim in the order your insurer uses",
+        "paragraphs": [
+          "The Pet Insurance Calculator models reimbursement after a deductible. Start with the itemized invoice. Mark the lines the policy excludes, then check the amount your insurer treats as eligible. If a benefit schedule pays a lower allowed price, the difference also needs to come out of the eligible amount for this estimate.",
+          "A $1,200 bill with $100 outside coverage starts at $1,100 of eligible charges. A remaining deductible of $250 leaves $850. At 80% reimbursement, that produces $680 before any cap. Subtracting the $680 reimbursement from the original bill leaves the household paying $520."
+        ]
+      },
+      {
+        "title": "Reconcile every dollar of the bill",
+        "paragraphs": [
+          "In that example the $520 consists of $100 outside coverage, $250 applied to the deductible and $170 of coinsurance. If only $500 of benefit is still available, the insurer payment drops by $180. The owner’s share then rises to $700.",
+          "Look at the two amounts that carry forward. A claim can use up the remaining deductible without using up the annual payout limit. Conversely, the limit can be reached while some treatments are still excluded. Copy each figure from the latest statement."
+        ]
+      },
+      {
+        "title": "Compare policies on consistent assumptions",
+        "paragraphs": [
+          "If the insurer applies the reimbursement percentage first, that changes the arithmetic. For the same $1,100 eligible amount, 80% is $880. Subtracting a $250 deductible afterward would leave $630. That differs from this calculator’s $680 by $50. Check the policy wording before relying on either order.",
+          "Include premiums separately when comparing a full year of coverage. Monthly premiums affect the annual ownership budget even in a year with no claims. A claim estimate only addresses an individual invoice."
+        ],
+        "links": [
+          {
+            "label": "Pet Emergency Fund Calculator",
+            "href": "/pet-emergency-fund-calculator"
+          },
+          {
+            "label": "Pet Ownership Cost Calculator",
+            "href": "/pet-ownership-cost-calculator"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What do I enter after meeting my annual deductible?",
+        "answer": "Use zero for the remaining deductible if the insurer confirms it has been satisfied for this claim. A per-condition deductible may follow a different schedule."
+      },
+      {
+        "question": "Why could the reimbursement be zero?",
+        "answer": "Exclusions, the remaining deductible or an exhausted limit can each reduce the modeled payment to zero. A zero result cannot establish whether a real claim will be accepted."
+      },
+      {
+        "question": "Do I pay the entire invoice first?",
+        "answer": "That depends on the payment arrangement. Ask whether the practice receives a direct payment or expects you to pay and seek reimbursement afterward."
+      }
+    ]
+  },
+  "pet-emergency-fund-calculator": {
+    "description": "Set an upfront cash target for a veterinary emergency. Calculate the monthly deposit and compare it with your planned savings before the deadline.",
+    "seoTitle": "Pet Emergency Fund Calculator for Vet Bill Savings",
+    "sections": [
+      {
+        "title": "Set a cash target that matches the payment process",
+        "paragraphs": [
+          "The Pet Emergency Fund Calculator starts with an amount you want to have available. A useful starting point is a local clinic’s explanation of deposits and payment timing. Keep emergency savings separate from a routine wellness budget if the same money cannot cover both.",
+          "For an insured pet, distinguish the cash required at intake from the amount you may owe after reimbursement. Timing matters when a practice collects payment immediately. Count only funds you could access when the invoice falls due."
+        ]
+      },
+      {
+        "title": "Compare the required deposit with a realistic plan",
+        "paragraphs": [
+          "With a $2,400 target and $600 saved, the remaining gap is $1,800. A twelve-month plan needs $150 per month. If your current budget allows $100 per month, the balance reaches $1,800 at the deadline. That leaves $600 still to cover.",
+          "Increasing the deposit is one option. Keeping it at $100 and extending the deadline to eighteen months closes the same gap under the calculator’s assumptions. The time available and household expenses determine which approach is practical."
+        ]
+      },
+      {
+        "title": "Handle the final cents and later withdrawals",
+        "paragraphs": [
+          "Dividing a $500 gap by three gives $166.666 and a repeating decimal. Three deposits of $166.66 would fall two cents short. Rounding up to $166.67 produces $500.01. The final transfer can be reduced by a cent once you check the actual balance.",
+          "After a withdrawal, enter the new balance and the months left. An old transfer amount may no longer meet the target. If a reimbursement arrives later, add it to savings only after it has cleared and you have set it aside."
+        ],
+        "links": [
+          {
+            "label": "Pet Insurance Calculator",
+            "href": "/pet-insurance-calculator"
+          },
+          {
+            "label": "Pet Ownership Cost Calculator",
+            "href": "/pet-ownership-cost-calculator"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does this target include routine veterinary care?",
+        "answer": "You choose what the target covers. Budget predictable costs separately to keep scheduled expenses from consuming money intended for unexpected events."
+      },
+      {
+        "question": "Should I include a promised reimbursement in savings?",
+        "answer": "Use the amount already available. A claim in review has uncertain timing and may pay a different amount from the estimate."
+      },
+      {
+        "question": "What happens when I already have enough?",
+        "answer": "The required monthly contribution falls to zero. A positive planned deposit still appears in the projected balance so you can see any amount above the target."
+      }
+    ]
+  },
+  "pet-ownership-cost-calculator": {
+    "description": "Estimate the cost of owning a dog or cat in the first year and over multiple years. Separate setup from food, insurance, supplies and routine care.",
+    "seoTitle": "Pet Ownership Cost Calculator for First Year and Beyond",
+    "sections": [
+      {
+        "title": "Separate bringing a pet home from caring for one",
+        "paragraphs": [
+          "Use the Pet Ownership Cost Calculator to set up two lists. The first covers costs of adoption and equipment needed at the start. The second covers expenses that repeat, such as food, litter, walking services, insurance premiums and routine checkups. Keep an emergency savings goal in a separate line of the household budget.",
+          "If an adoption fee includes an initial veterinary visit, confirm exactly which services it covers. Add only the other expected costs to your first-year list. Decide whether durable equipment belongs entirely in setup or needs a planned replacement allowance in a later year."
+        ]
+      },
+      {
+        "title": "Estimate an ordinary year from actual purchases",
+        "paragraphs": [
+          "Suppose monthly spending includes $55 for food, $45 for supplies and care, and $30 for insurance. Together they cost $130 per month, or $1,560 in twelve months. Another $300 in annual expenses brings the recurring total to $1,860. A $450 setup budget raises year one to $2,310.",
+          "For three years at unchanged prices, multiply $1,860 by three and add $450 once. The result is $6,030. Multiplying first-year spending by three would produce $6,930 because the same setup expense appears two additional times."
+        ]
+      },
+      {
+        "title": "Check what changes with another pet",
+        "paragraphs": [
+          "Some costs belong to an animal and others to the household. Two insurance premiums may be billed individually, while a landlord may charge one household fee. A walker may offer a lower price for a second dog on the same visit. Start with the existing spending list and add only the amount that changes.",
+          "To compare adoption options, use the same number of years and price date for both. Vary the actual food, supplies and services needed in each scenario. Comparing a first year for one pet against an ongoing year for another can hide several hundred dollars in equipment."
+        ],
+        "links": [
+          {
+            "label": "Pet Food Cost Calculator",
+            "href": "/pet-food-cost-calculator"
+          },
+          {
+            "label": "Pet Insurance Calculator",
+            "href": "/pet-insurance-calculator"
+          }
+        ]
+      },
+      {
+        "title": "Build a calendar for annual charges",
+        "paragraphs": [
+          "Consider a $300 annual allowance that consists of a $240 appointment in March and a $60 registration or membership renewal in November. Dividing by twelve suggests saving $25 per month. Starting from zero in January leaves only $75 at the end of March. The annual budget can be right even when the account is short on the due date. Keep a starting balance for early bills or adjust the first few deposits."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does the calculator predict a pet’s lifetime cost?",
+        "answer": "It extends your chosen amounts over the years you enter. A longer horizon is a planning exercise. Actual lifespan, prices and care needs can differ."
+      },
+      {
+        "question": "Where should I enter grooming every six weeks?",
+        "answer": "Estimate the cost of the appointments in one year and include that in annual expenses. Leave those visits out of monthly care if you use the annual figure."
+      },
+      {
+        "question": "How do I include a large upcoming purchase?",
+        "answer": "Add it to setup if it happens once at the beginning. For a later purchase, keep a separate year-specific note and add the receipt to the corresponding year."
+      }
+    ]
+  },
+  "dog-crate-size-calculator": {
+    "description": "Estimate internal travel crate length, width and height for one dog from four body measurements and bedding. Switch between inches and centimeters.",
+    "seoTitle": "Dog Crate Size Calculator for Air Travel Dimensions",
+    "sections": [
+      {
+        "title": "Take four measurements with your dog standing naturally",
+        "paragraphs": [
+          "Use the Dog Crate Size Calculator with measurements taken on a level surface. Measure from the nose to the base of the tail, then from the floor to the elbow. For width use the widest part of the body. For height use whichever is higher, the head or the top of the ears.",
+          "Keep the starting point of the height measurement on the floor. The bedding has its own entry, so adding it to standing height first would include it twice."
+        ]
+      },
+      {
+        "title": "Work out the interior space before shopping",
+        "paragraphs": [
+          "A dog measuring 28 inches from nose to tail base with an elbow height of 10 inches needs an estimated length of 33 inches under this method. Nine inches across the widest point gives 18 inches of width. A 23-inch standing height plus one inch of bedding produces 24 inches inside the crate.",
+          "For a snub-nosed dog, the optional calculation multiplies each estimate by 1.10 before rounding up. A larger crate alone cannot resolve airline restrictions or establish that travel is safe. Discuss the proposed journey with your veterinarian and airline."
+        ]
+      },
+      {
+        "title": "Compare internal space with external dimensions",
+        "paragraphs": [
+          "A seller may list the overall size including handles, rims and wheels. Get the usable inside measurements and confirm the door opening. The airline may also limit external dimensions. Both requirements matter when you compare products."
+        ],
+        "links": [
+          {
+            "label": "Dog Breed Size Calculator",
+            "href": "/dog-breed-size-calculator"
+          },
+          {
+            "label": "Pet Travel Cost Calculator",
+            "href": "/pet-travel-cost-calculator"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I use the weight range for a breed instead?",
+        "answer": "A breed range cannot supply body proportions. Measure the individual dog, particularly if the head or ear height is near a carrier limit."
+      },
+      {
+        "question": "Does the calculator cover two animals sharing a crate?",
+        "answer": "No. It uses the single-animal method. Check carrier rules and the suitability of any shared arrangement with the airline."
+      },
+      {
+        "question": "Why do inches and centimeters round differently?",
+        "answer": "Each calculation rounds up to a whole unit after the adjustments. One inch is 2.54 centimeters, so a whole inch represents a larger rounding increment."
+      }
+    ]
+  },
+  "pet-travel-cost-calculator": {
+    "description": "Add up pet transport fees, hotel surcharges and other expenses for a trip with one or more pets. Compare travel with boarding at home.",
+    "seoTitle": "Pet Travel Cost Calculator for Flights and Hotel Fees",
+    "sections": [
+      {
+        "title": "Decide which prices belong to the pet",
+        "paragraphs": [
+          "The Pet Travel Cost Calculator adds costs that appear because an animal is traveling. Start with the same trip without the pet. If the room would have cost $150 either way and the property adds a $25 pet fee, enter $25. If the only suitable room costs extra, include that difference as well."
+        ]
+      },
+      {
+        "title": "Count charged segments from the booking",
+        "paragraphs": [
+          "A round trip may show two charges even when each direction involves a connection. Check the quoted itinerary instead of counting aircraft. With one pet, two paid legs at $125 each cost $250. A three-night room charge of $25 per night adds $75. Another $40 in confirmed costs raises the total to $365.",
+          "A second pet changes the transport term to $500 when both are charged the same fare. If the room fee stays the same and the other costs are shared, the new total is $615. Doubling every item would overstate the quote."
+        ]
+      },
+      {
+        "title": "Compare the alternative booking",
+        "paragraphs": [
+          "A home boarding estimate should cover the actual drop-off and collection times. Include a late collection charge when your return arrives after the facility closes. Compare total costs before deposits. Travel eligibility and your pet’s welfare remain separate decisions."
+        ],
+        "links": [
+          {
+            "label": "Pet Boarding Cost Calculator",
+            "href": "/pet-boarding-cost-calculator"
+          },
+          {
+            "label": "Dog Crate Size Calculator",
+            "href": "/dog-crate-size-calculator"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do I price a road trip with no carrier fee?",
+        "answer": "Enter zero paid travel legs. Add only the additional travel expenses attributable to the pet, such as a room surcharge or a charge for a required stop."
+      },
+      {
+        "question": "Where does a flat hotel pet fee go?",
+        "answer": "Enter a single charge in other expenses and set the nightly fee to zero. If it is charged for each room or pet, add those charges first."
+      },
+      {
+        "question": "Can this confirm my pet is allowed to travel?",
+        "answer": "No. Check reservations, vaccination or health documentation, destination restrictions and carrier rules directly with the relevant authorities and providers."
+      }
+    ]
+  },
+  "pet-rent-calculator": {
+    "description": "Add pet rent, one-time fees and refundable deposits. Compare move-in cash with the full lease cost for one or more pets.",
+    "seoTitle": "Pet Rent Calculator for Monthly Fees and Deposits",
+    "sections": [
+      {
+        "title": "Separate move-in cash from the long-term housing cost",
+        "paragraphs": [
+          "The Pet Rent Calculator keeps the household deposit apart from rent and nonrefundable charges. If two pets cost $25 each per month, the first pet rent payment is $50. A $200 one-time fee and $300 refundable deposit bring the move-in amount attributable to pets to $550.",
+          "The next eleven payments add $550 over a twelve-month lease. Total cash paid before any refund is $1,100. If the full deposit comes back, the final cost is $800. The effective monthly cost of about $66.67 includes the one-time fee spread over the year."
+        ]
+      },
+      {
+        "title": "Compare two offers with different fees",
+        "paragraphs": [
+          "One apartment charges $30 per month for one pet and a $240 fee. A second charges $50 monthly with no fee. The first saves $20 each month but takes twelve months to recover the initial $240. At six months the second offer costs $120 less. At eighteen months the first costs $120 less.",
+          "A different deposit policy can reverse which apartment is easier to afford at move-in. Record any expected refund date separately, especially if you must pay the next deposit before the old one comes back."
+        ]
+      },
+      {
+        "title": "Read the charge basis in the lease",
+        "paragraphs": [
+          "For a household rate covering all pets together, use one billed unit and enter the household amount. For an individual fee, multiply by the number of charged pets before entering the one-time household fee. Check the written lease for caps and conditions.",
+          "The calculator models the terms you provide. For questions about permissible fees, assistance animals or refund rules, consult local housing guidance or a qualified housing adviser before assuming a charge applies."
+        ],
+        "links": [
+          {
+            "label": "Pet Ownership Cost Calculator",
+            "href": "/pet-ownership-cost-calculator"
+          },
+          {
+            "label": "Pet Emergency Fund Calculator",
+            "href": "/pet-emergency-fund-calculator"
+          }
+        ]
+      },
+      {
+        "title": "Compare a household fee with a per-pet charge",
+        "paragraphs": [
+          "One lease charges a flat $45 per month for up to two pets. Another asks $25 per animal. For one animal the second lease saves $20 a month. For two, the flat household charge saves $5 a month. Over twelve months that difference reaches $60 before deposits or upfront fees. Read any limits on additional animals before assuming that either quote also covers a third pet."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I compare a short lease with a long one?",
+        "answer": "Use each contract’s actual number of billed months. Compare both the total and effective monthly cost so a large one-time fee stays visible."
+      },
+      {
+        "question": "What if a deposit is only partly returned?",
+        "answer": "Add the retained amount to the modeled cost after return. For example, an $80 deduction adds $80 to the full-refund estimate. Check any separate repair charge for overlap."
+      },
+      {
+        "question": "Is regular apartment rent included?",
+        "answer": "Only enter the amounts attributable to pets. Add the result to your separate housing budget when checking overall affordability."
+      }
+    ]
+  },
+  "pet-emergency-kit-calculator": {
+    "description": "Plan emergency supplies for pets using daily food and water needs. Subtract stock on hand and see how many pounds and gallon jugs to pack.",
+    "seoTitle": "Pet Emergency Kit Calculator for Food and Water",
+    "sections": [
+      {
+        "title": "Use your household’s daily amounts",
+        "paragraphs": [
+          "The Pet Emergency Kit Calculator turns a daily supply list into a packing total. Start with what each animal needs, include enough water for care, and combine quantities only when the supplies are interchangeable. For pets on different foods, run the food calculation separately and label each package.",
+          "The default horizon reflects the CDC two-week checklist. The example amounts are there to demonstrate the conversions. Use a veterinarian’s guidance for individual needs and plan for the conditions you may face."
+        ]
+      },
+      {
+        "title": "Check the packaging before counting containers",
+        "paragraphs": [
+          "A household packing eight weight ounces of food daily for fourteen days needs 112 ounces, or seven pounds. If two pounds are already stored, the food gap is five pounds. One sealed five-pound bag would fill that particular gap.",
+          "For water, a packing estimate of 48 US fluid ounces daily over fourteen days is 672 fluid ounces or 5.25 gallons. After one gallon already stored, the gap is 4.25 gallons. Five whole gallon jugs cover it. Smaller bottles can cover the same volume in another combination."
+        ]
+      },
+      {
+        "title": "Prepare the records that go with the supplies",
+        "paragraphs": [
+          "Keep veterinarian contact information, identification, current photographs, instructions for care and copies of relevant medical records with the kit. Check medication storage and refill plans with your veterinary practice. A carrier, leash, bowls and sanitation supplies need space too."
+        ],
+        "links": [
+          {
+            "label": "Dog Food Bag Calculator",
+            "href": "/dog-food-bag-calculator"
+          },
+          {
+            "label": "Pet Travel Cost Calculator",
+            "href": "/pet-travel-cost-calculator"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Should I count opened food in the reserve?",
+        "answer": "Count only food that will still be usable when needed. Check shelf life and storage directions, label the stock and plan a rotation date."
+      },
+      {
+        "question": "Can I use a two-liter bottle as a gallon?",
+        "answer": "No. The calculator uses US gallons. A two-liter bottle holds roughly 0.53 US gallon. Convert every bottle to the same unit before adding up the stored amount."
+      },
+      {
+        "question": "Where can I find immediate help for poisoning or an injury?",
+        "answer": "Contact an emergency veterinarian immediately. The Pet care directory includes first-aid information and the US ASPCA Poison Control number. Do not delay care to finish a packing calculation."
+      }
+    ]
   }
 }

@@ -10,7 +10,9 @@ export async function calculate(category:CategoryId,mode:Mode,values:Values,cont
  if(mode.algorithm==='state-mortgage'||mode.algorithm==='state-property-tax')return (await import('./state-mortgage')).calculateStateScenario(mode,values);
  if(mode.algorithm==='road-route')return (await import('./road-route')).runRoadRoute(values);
  if(category==='everyday'&&['base64','base64-charset'].includes(mode.algorithm))return (await import('./base64-codec')).runBase64Text(values);
- const r=mode.algorithm.startsWith('toolkit-')
+ const r=mode.algorithm.startsWith('pet-')
+  ? (await import('./pet-engine')).runPet(mode,values)
+  : mode.algorithm.startsWith('toolkit-')
   ? (await import('./toolkit-engine')).runToolkit(mode.algorithm,values)
   : await (category==="math"?await import("./math-engine"):category==="finance"?await import("./finance-engine"):category==="health"?await import("./health-engine"):await import("./everyday-engine")).run(mode.algorithm,category==="math"?prepareMathInputs(mode,values):values,context);
  if(r.metrics.some(metric=>metric.numericText&&/NaN|Infinity/.test(String(metric.value))))throw new Error("These inputs do not produce a finite result. Check the values and formula limits.");

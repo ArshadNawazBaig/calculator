@@ -1402,5 +1402,404 @@
         "result": "3.50"
       }
     ]
+  },
+  "dog-age-calculator": {
+    "title": "Which dogs share the same birthday?",
+    "notation": "Age 10",
+    "inputHeading": "Adult weight",
+    "resultHeading": "Human years",
+    "rows": [
+      {
+        "input": "18 lb",
+        "calculation": "Small, year 10",
+        "result": "56 years"
+      },
+      {
+        "input": "75 lb",
+        "calculation": "Large, year 10",
+        "result": "66 years"
+      }
+    ],
+    "note": "Both dogs are ten years old on their records. The chart places them ten human years apart."
+  },
+  "cat-age-calculator": {
+    "title": "How far apart are two kitten milestones?",
+    "notation": "3 to 6 months",
+    "inputHeading": "Cat age",
+    "resultHeading": "Human years",
+    "rows": [
+      {
+        "input": "3 months",
+        "calculation": "First quarter",
+        "result": "4 years"
+      },
+      {
+        "input": "6 months",
+        "calculation": "Half a year",
+        "result": "10 years"
+      }
+    ],
+    "note": "Three months early in a cat’s life account for a much larger step than three months in adulthood."
+  },
+  "dog-breed-size-calculator": {
+    "title": "What sits halfway across two breed ranges?",
+    "notation": "(Low + high) ÷ 2",
+    "inputHeading": "Breed",
+    "resultHeading": "Midpoint",
+    "rows": [
+      {
+        "input": "Border Collie",
+        "calculation": "(30 + 55) ÷ 2",
+        "result": "42.5 lb"
+      },
+      {
+        "input": "Labrador",
+        "calculation": "(55 + 80) ÷ 2",
+        "result": "67.5 lb"
+      }
+    ],
+    "note": "The two ranges touch at 55 lb. Knowing a dog’s weight alone cannot identify a breed."
+  },
+  "pet-weight-change-calculator": {
+    "title": "What does a one-pound drop mean?",
+    "notation": "Change ÷ start",
+    "inputHeading": "Starting weight",
+    "resultHeading": "Change",
+    "rows": [
+      {
+        "input": "10 lb",
+        "calculation": "−1 ÷ 10 × 100",
+        "result": "−10%"
+      },
+      {
+        "input": "25 lb",
+        "calculation": "−1 ÷ 25 × 100",
+        "result": "−4%"
+      }
+    ],
+    "note": "The same change moves a smaller animal’s starting weight by a larger proportion."
+  },
+  "pet-food-cost-calculator": {
+    "title": "How much of a $48 bag gets used?",
+    "notation": "320 oz total",
+    "inputHeading": "Daily amount",
+    "resultHeading": "Daily cost",
+    "rows": [
+      {
+        "input": "8 oz",
+        "calculation": "8 × $48 ÷ 320",
+        "result": "$1.20"
+      },
+      {
+        "input": "10 oz",
+        "calculation": "10 × $48 ÷ 320",
+        "result": "$1.50"
+      }
+    ],
+    "note": "A 20 lb bag holds 320 ounces. Two more ounces each day add $9 to the cost of 30 days of food."
+  },
+  "pet-food-portion-calculator": {
+    "title": "How does meal count affect the scoop?",
+    "notation": "360 kcal left",
+    "inputHeading": "Meals",
+    "resultHeading": "Cups per meal",
+    "rows": [
+      {
+        "input": "2 meals",
+        "calculation": "360 ÷ 360 ÷ 2",
+        "result": "0.5 cup"
+      },
+      {
+        "input": "4 meals",
+        "calculation": "360 ÷ 360 ÷ 4",
+        "result": "0.25 cup"
+      }
+    ],
+    "note": "In both examples one cup provides the day’s 360 kcal from this recipe."
+  },
+  "mixed-feeding-calculator": {
+    "title": "What does a 45% wet share look like?",
+    "notation": "400 kcal",
+    "inputHeading": "Food",
+    "resultHeading": "Daily portion",
+    "rows": [
+      {
+        "input": "Wet",
+        "calculation": "180 ÷ 90",
+        "result": "2 cans"
+      },
+      {
+        "input": "Dry",
+        "calculation": "220 ÷ 360",
+        "result": "0.61 cup"
+      }
+    ],
+    "note": "The wet portion supplies 180 kcal, leaving 220 kcal for dry food. Keep extra precision until measuring."
+  },
+  "pet-treat-calorie-calculator": {
+    "title": "How many seven-calorie rewards still fit?",
+    "notation": "40 kcal cap",
+    "inputHeading": "Already used",
+    "resultHeading": "Whole pieces",
+    "rows": [
+      {
+        "input": "5 kcal",
+        "calculation": "35 ÷ 7",
+        "result": "5 treats"
+      },
+      {
+        "input": "9 kcal",
+        "calculation": "31 ÷ 7",
+        "result": "4 treats"
+      }
+    ],
+    "note": "Four treats use 28 kcal, leaving three. A fifth would exceed the allowance."
+  },
+  "dog-food-bag-calculator": {
+    "title": "When should a replacement ship?",
+    "notation": "40 days total",
+    "inputHeading": "Reserve",
+    "resultHeading": "Order after",
+    "rows": [
+      {
+        "input": "5 days",
+        "calculation": "40 − 5",
+        "result": "35 days"
+      },
+      {
+        "input": "8 days",
+        "calculation": "40 − 8",
+        "result": "32 days"
+      }
+    ],
+    "note": "The bag lasts equally long in both cases. Longer delivery and extra reserve move the order earlier."
+  },
+  "cat-litter-cost-calculator": {
+    "title": "When does one more box change the bill?",
+    "notation": "20 lb per bag",
+    "inputHeading": "Four-week use",
+    "resultHeading": "Checkout",
+    "rows": [
+      {
+        "input": "40 lb",
+        "calculation": "2 × $18",
+        "result": "$36"
+      },
+      {
+        "input": "42 lb",
+        "calculation": "3 × $18",
+        "result": "$54"
+      }
+    ],
+    "note": "With the larger order, 18 lb carry over. The household used only two extra pounds."
+  },
+  "dog-walking-cost-calculator": {
+    "title": "How much does a second dog add each week?",
+    "notation": "5 visits",
+    "inputHeading": "Dogs per walk",
+    "resultHeading": "Weekly bill",
+    "rows": [
+      {
+        "input": "One dog",
+        "calculation": "5 × $22",
+        "result": "$110"
+      },
+      {
+        "input": "Two dogs",
+        "calculation": "5 × ($22 + $5)",
+        "result": "$135"
+      }
+    ],
+    "note": "A shared walk adds $25 a week under this quote. Separate bookings would cost $220."
+  },
+  "pet-boarding-cost-calculator": {
+    "title": "What is still due after a kennel deposit?",
+    "notation": "$310 stay",
+    "inputHeading": "Credited deposit",
+    "resultHeading": "Balance",
+    "rows": [
+      {
+        "input": "$50",
+        "calculation": "$310 − $50",
+        "result": "$260"
+      },
+      {
+        "input": "$120",
+        "calculation": "$310 − $120",
+        "result": "$190"
+      }
+    ],
+    "note": "Five nights at $55, two $10 holiday charges and a $15 pickup fee make up the bill."
+  },
+  "dog-daycare-cost-calculator": {
+    "title": "Should you buy a ten-day pass for $290?",
+    "notation": "$35 per visit",
+    "inputHeading": "Days used",
+    "resultHeading": "Lowest cost",
+    "rows": [
+      {
+        "input": "8 days",
+        "calculation": "8 × $35",
+        "result": "$280"
+      },
+      {
+        "input": "9 days",
+        "calculation": "1 × $290",
+        "result": "$290"
+      }
+    ],
+    "note": "Nine separate visits would cost $315. One unused day can still leave the package ahead."
+  },
+  "dog-grooming-cost-calculator": {
+    "title": "How many grooming sessions fall in a year?",
+    "notation": "Every 6 weeks",
+    "inputHeading": "First visit",
+    "resultHeading": "Annual cost",
+    "rows": [
+      {
+        "input": "Week 0",
+        "calculation": "9 × $75",
+        "result": "$675"
+      },
+      {
+        "input": "Week 5",
+        "calculation": "8 × $75",
+        "result": "$600"
+      }
+    ],
+    "note": "Week 48 is the last appointment in the first calendar. The second schedule ends at week 47."
+  },
+  "pet-insurance-calculator": {
+    "title": "What happens if a claim hits the annual cap?",
+    "notation": "$850 eligible",
+    "inputHeading": "Limit left",
+    "resultHeading": "Insurer pays",
+    "rows": [
+      {
+        "input": "$5,000",
+        "calculation": "$850 × 80%",
+        "result": "$680"
+      },
+      {
+        "input": "$500",
+        "calculation": "min($680, $500)",
+        "result": "$500"
+      }
+    ],
+    "note": "The $1,200 invoice includes $100 outside coverage and a $250 deductible. A $500 cap adds $180 to the owner’s share."
+  },
+  "pet-emergency-fund-calculator": {
+    "title": "How soon can savings cover the cash gap?",
+    "notation": "$1,800 gap",
+    "inputHeading": "Deadline",
+    "resultHeading": "Monthly amount",
+    "rows": [
+      {
+        "input": "12 months",
+        "calculation": "$1,800 ÷ 12",
+        "result": "$150"
+      },
+      {
+        "input": "9 months",
+        "calculation": "$1,800 ÷ 9",
+        "result": "$200"
+      }
+    ],
+    "note": "The target remains $2,400 and $600 is already saved. Moving the deadline forward needs $50 more per month."
+  },
+  "pet-ownership-cost-calculator": {
+    "title": "How much of the first year repeats?",
+    "notation": "$130 monthly",
+    "inputHeading": "Period",
+    "resultHeading": "Budget",
+    "rows": [
+      {
+        "input": "First year",
+        "calculation": "$1,860 + $450",
+        "result": "$2,310"
+      },
+      {
+        "input": "Next year",
+        "calculation": "12 × $130 + $300",
+        "result": "$1,860"
+      }
+    ],
+    "note": "Only the first year includes adoption and setup. The annual $300 charge recurs in both."
+  },
+  "dog-crate-size-calculator": {
+    "title": "How much clearance does bedding use?",
+    "notation": "23 in standing",
+    "inputHeading": "Bedding",
+    "resultHeading": "Inside height",
+    "rows": [
+      {
+        "input": "1 inch",
+        "calculation": "23 + 1",
+        "result": "24 in"
+      },
+      {
+        "input": "2.5 inches",
+        "calculation": "23 + 2.5",
+        "result": "26 in"
+      }
+    ],
+    "note": "The second result rounds 25.5 inches upward. Compare with interior space before inserting the bedding."
+  },
+  "pet-travel-cost-calculator": {
+    "title": "Which trip charges double for a second pet?",
+    "notation": "Two paid legs",
+    "inputHeading": "Pets",
+    "resultHeading": "Transport fee",
+    "rows": [
+      {
+        "input": "One pet",
+        "calculation": "1 × 2 × $125",
+        "result": "$250"
+      },
+      {
+        "input": "Two pets",
+        "calculation": "2 × 2 × $125",
+        "result": "$500"
+      }
+    ],
+    "note": "If the hotel charges $25 per room for each of three nights, its pet fee stays at $75."
+  },
+  "pet-rent-calculator": {
+    "title": "How much cash does a landlord collect?",
+    "notation": "$50 per month",
+    "inputHeading": "Timing",
+    "resultHeading": "Total",
+    "rows": [
+      {
+        "input": "Move-in",
+        "calculation": "$50 + $200 + $300",
+        "result": "$550"
+      },
+      {
+        "input": "Lease cost",
+        "calculation": "12 × $50 + $200",
+        "result": "$800"
+      }
+    ],
+    "note": "The first figure includes the deposit. The second assumes all $300 comes back after twelve months."
+  },
+  "pet-emergency-kit-calculator": {
+    "title": "How many gallon jugs are missing?",
+    "notation": "48 fl oz daily",
+    "inputHeading": "Kit length",
+    "resultHeading": "Extra jugs",
+    "rows": [
+      {
+        "input": "7 days",
+        "calculation": "336 ÷ 128 − 1",
+        "result": "2 jugs"
+      },
+      {
+        "input": "14 days",
+        "calculation": "672 ÷ 128 − 1",
+        "result": "5 jugs"
+      }
+    ],
+    "note": "One gallon is already packed. Round up to buy sealed jugs after subtracting the stored gallon."
   }
 }
