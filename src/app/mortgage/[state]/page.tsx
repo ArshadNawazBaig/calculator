@@ -3,6 +3,7 @@ import countyData from '@/data/mortgage-counties.json';
 import Link from '@/components/document-link';
 import {CalculatorForm} from '@/components/calculators/calculator';
 import {CalculatorNavigation} from '@/components/calculators/calculator-navigation';
+import {CalculatorShare} from '@/components/calculators/calculator-share';
 import {ResultDataTable} from '@/components/calculators/result-table';
 import {CalculatorGuideByline} from '@/components/content/math-search-content';
 import {GuideSections} from '@/components/content/calculator-guidance';
@@ -17,7 +18,7 @@ import {calculate} from '@/lib/calculators/engine';
 import {defaults} from '@/lib/calculators/types';
 import {mortgagePayment} from '@/lib/calculators/mortgage';
 import {breadcrumbData, calculatorApplicationData, guideData} from '@/lib/structured-data';
-import {pageMetadata} from '@/lib/metadata';
+import {calculatorShareData, pageMetadata} from '@/lib/metadata';
 import {acsPeriod, benchmarkPercent, money, mortgageRateYear, mortgageStates, salePeriod, stateMortgagePath, stateSlug, taxLabel, type CountyBenchmark} from '@/lib/mortgage-states';
 
 export const dynamicParams = false;
@@ -32,11 +33,16 @@ async function loadState(params: Props['params']) {
   if (!state) notFound();
   return state;
 }
+
+function stateDescription(name: string) {
+  return `Estimate a ${name} mortgage payment with local property taxes, PMI and insurance. Start from the ${salePeriod} median sale price or enter your own price.`;
+}
+
 export async function generateMetadata({params}: Props) {
   const state = await loadState(params);
   const title = ['TX', 'GA'].includes(state.code) ? `${state.name} Property Tax Calculator & Mortgage Estimate`
     : `${state.name} Mortgage Calculator with PMI & Property Tax`;
-  return pageMetadata(title, `Estimate a ${state.name} mortgage payment with local property taxes, PMI and insurance. Start from the ${salePeriod} median sale price or enter your own price.`, stateMortgagePath(state));
+  return pageMetadata(title, stateDescription(state.name), stateMortgagePath(state), true, state.name + ' Mortgage Calculator');
 }
 
 export default async function Page({params}: Props) {
@@ -57,6 +63,7 @@ export default async function Page({params}: Props) {
     <PageHero title={title} highlight="Calculator" eyebrow="Finance · FREE ONLINE TOOL" description={definition.description}
       breadcrumbs={[{label: 'Finance', href: '/calculators/finance'}, {label: 'Mortgages by state', href: '/mortgage'}, {label: state.name}]}>
       <CalculatorGuideByline showOperator/>
+      <CalculatorShare {...calculatorShareData(path, title, stateDescription(state.name))}/>
     </PageHero>
     <div className="container tool-page page-content">
       <CalculatorNavigation/>

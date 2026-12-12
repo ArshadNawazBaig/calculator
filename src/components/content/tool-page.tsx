@@ -44,17 +44,23 @@ import {
   sensitiveTools,
 } from '@/lib/calculators/registry';
 import { calculate } from '@/lib/calculators/engine';
-import { defaults } from '@/lib/calculators/types';
+import { defaults, type CatalogEntry } from '@/lib/calculators/types';
 import { site, categories } from '@/lib/site';
-import { pageMetadata } from '@/lib/metadata';
+import { calculatorShareData, pageMetadata } from '@/lib/metadata';
 import { information } from '@/data/information';
 import { InfoPage } from '@/components/content/info-page';
 import { JsonLd } from '@/components/content/json-ld';
 import { ToolDirectory } from '@/components/content/tool-directory';
 import { CalculatorNavigation } from '@/components/calculators/calculator-navigation';
+import { CalculatorShare } from '@/components/calculators/calculator-share';
 import { CalculatorForm } from '@/components/calculators/calculator';
 import { compactDefaultExample } from '@/lib/calculators/loan-schedule';
 import { WorkedExample } from '@/components/content/worked-example';
+
+function toolDescription(tool: CatalogEntry) {
+  return definitionMap.get(tool.slug)?.description || blocked[tool.slug] || calculatorCardData(tool).description;
+}
+
 export function toolMetadata(slug: string): Metadata {
   const info = information[slug];
   if (info)
@@ -70,13 +76,9 @@ export function toolMetadata(slug: string): Metadata {
     );
   const tool = toolMap.get(slug);
   if (!tool) notFound();
-  const description =
-    definitionMap.get(slug)?.description ||
-    blocked[slug] ||
-    calculatorCardData(tool).description;
   return pageMetadata(
     getCalculatorSeoTitle(slug) || tool.title,
-    description,
+    toolDescription(tool),
     `/${slug}`,
     isIndexableTool(slug),
     tool.title,
@@ -89,6 +91,8 @@ export async function ToolPage({slug, loanExample}: {slug: string; loanExample?:
   if (!tool) notFound();
   const category = categories.find((c) => c.id === tool.category)!;
   const def = definitionMap.get(slug);
+  const description = toolDescription(tool);
+  const share = <CalculatorShare {...calculatorShareData(`/${slug}`, tool.title, description)} />;
   const currency =
     slug === 'mortgage-calculator-uk'
       ? 'GBP'
@@ -101,12 +105,14 @@ export async function ToolPage({slug, loanExample}: {slug: string; loanExample?:
         <PageHero
           eyebrow={category.name}
           title={tool.title}
-          description={blocked[slug] || calculatorCardData(tool).description}
+          description={description}
           breadcrumbs={[
             { label: category.name, href: `/calculators/${tool.category}` },
             { label: tool.title },
           ]}
-        />
+        >
+          {share}
+        </PageHero>
         <div className="container tool-page page-content">
           {blocked[slug] ? (
             <div className="availability-panel">
@@ -182,6 +188,7 @@ export async function ToolPage({slug, loanExample}: {slug: string; loanExample?:
           modifiedAt={guide?.modifiedAt}
           showOperator={tool.category === 'finance'}
         />
+        {share}
       </PageHero>
       <div className="container tool-page page-content">
         {isStudentCalculator(slug) && (
