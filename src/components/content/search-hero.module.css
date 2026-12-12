@@ -16,11 +16,9 @@
 .quickSearches>span { margin-inline-end: 4px; }
 .quickSearches a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; border: 1px solid var(--color-line-strong); border-radius: 999px; color: var(--color-text-secondary); }
 .quickSearches a:hover { background: var(--color-soft); border-color: var(--color-brand); }
-.quickSearches a:focus-visible,.searchScope button:focus-visible { outline-color: var(--color-focus); }
+.quickSearches a:focus-visible { outline-color: var(--color-focus); }
 .searchHint { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; color: var(--color-muted); }
 .searchHint kbd { display: inline-grid; place-items: center; width: 23px; height: 25px; font-family: inherit; border: 1px solid var(--color-line-strong); border-radius: 4px; }
-.searchScope { color: var(--color-text-secondary); font-size: 14px; line-height: 1.65; margin-top: 16px; }
-.searchScope button { border: 0; min-height: 44px; padding: 6px; background: none; text-decoration: underline; color: var(--color-brand-text); }
 .promises { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; }
 .promises span { display: inline-flex; align-items: center; gap: 7px; color: var(--color-text-secondary); }
 .promises svg { color: var(--color-brand-text); }
@@ -50,5 +48,5 @@
   .intro h1 { max-width: none; margin: 0 0 12px; font-size: 30px; letter-spacing: -.035em; }
   .heroEyebrow,.intro h1,.intro h1 span,.heroDescription { color: #000; }
   .heroDescription { max-width: none; margin: 0; }
-  .heroBreadcrumbs,.heroFooter,.searchScope { display: none; }
+  .heroBreadcrumbs,.heroFooter { display: none; }
 }

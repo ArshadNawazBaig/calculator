@@ -2,7 +2,7 @@
 import {useEffect,useRef} from "react";
 import {ChevronRight,SearchX} from "lucide-react";
 import {ToolIcon} from "@/components/ui/tool-icon";
-import {toolCategoryLabels as categoryLabels,type ToolCategoryId} from "@/lib/site";
+import {toolCategoryLabels as categoryLabels,type BrowseCategoryId} from "@/lib/site";
 import type {ToolListing} from "@/lib/tool-listings";
 import styles from "./search.module.css";
 
@@ -12,7 +12,7 @@ type SearchSuggestionsProps={
   matches:ToolListing[];
   total:number;
   activeIndex:number;
-  category?:ToolCategoryId;
+  category?:BrowseCategoryId;
   onActive:(index:number)=>void;
   onSelect:(slug:string)=>void;
   onBrowse:()=>void;

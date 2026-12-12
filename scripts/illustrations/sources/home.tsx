@@ -1,4 +1,4 @@
-import {Calculator, CalendarDays, Clock3, Disc3, HeartPulse} from 'lucide-react';
+import {Calculator, CalendarDays, Clock3, Disc3, HeartPulse, PawPrint} from 'lucide-react';
 
 /** Maintained source artwork for the homepage's static spotlight backgrounds. */
 export const homeIllustrations = [
@@ -6,6 +6,7 @@ export const homeIllustrations = [
   {id: 'health', width: 125, height: 125},
   {id: 'math', width: 125, height: 125},
   {id: 'everyday', width: 125, height: 125},
+  {id: 'pets', width: 125, height: 125},
   {id: 'spin-wheels', width: 125, height: 125},
   {id: 'time', width: 125, height: 125},
 ] as const;
@@ -16,6 +17,7 @@ const categoryDrawings = {
   health: HeartPulse,
   math: Calculator,
   everyday: CalendarDays,
+  pets: PawPrint,
   'spin-wheels': Disc3,
   time: Clock3,
 };

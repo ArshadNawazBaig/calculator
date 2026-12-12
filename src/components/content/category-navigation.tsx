@@ -1,7 +1,5 @@
-import Link from '@/components/document-link';
+import {CategoryOption, CategoryOptions} from '@/components/ui/category-options';
 import {petDirectory} from '@/lib/pet-tools';
-import {GraduationCap, PawPrint} from 'lucide-react';
-import {Icon} from '@/components/ui/icon';
 import {catalog} from '@/lib/calculators/registry';
 import {categories} from '@/lib/site';
 import {studentDirectory, studentTools} from '@/lib/student-tools';
@@ -18,13 +16,16 @@ const links = [
 ];
 
 export function CategoryNavigation({currentPath = '/calculators'}: {currentPath?: string}) {
-  return <nav className={styles.navigation} aria-label="Browse by category" data-category-navigation>
-    <ul className={styles.list}>{links.map(link => <li key={link.href}>
-      <Link className={styles.link} href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>
-        {link.icon === 'students' ? <GraduationCap size={18} aria-hidden="true"/> : link.icon === 'pets' ? <PawPrint size={18} aria-hidden="true"/> : <Icon name={link.icon} size={18}/>}
-        <span className={styles.label}>{link.label}</span>
-        <span className={styles.count}>{link.count}</span>
-      </Link>
-    </li>)}</ul>
-  </nav>;
+  const page = links.find(link => currentPath === link.href);
+  const active = page ?? links.find(link => currentPath.startsWith(link.href + '/'));
+  const current = page ? 'page' : 'location';
+  return (
+    <nav className={styles.navigation} aria-label="Browse by category" data-category-navigation>
+      <CategoryOptions>
+        {links.map(link => (
+          <CategoryOption {...link} key={link.href} current={link === active ? current : undefined}/>
+        ))}
+      </CategoryOptions>
+    </nav>
+  );
 }

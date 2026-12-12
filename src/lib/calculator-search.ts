@@ -1,6 +1,6 @@
 import {petDirectory} from './pet-tools';
 import {toolListings,type ToolListing} from "@/lib/tool-listings";
-import type {ToolCategoryId} from "@/lib/site";
+import type {BrowseCategoryId} from "@/lib/site";
 
 function normalize(value:string) {
   return value.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
@@ -19,12 +19,15 @@ const index=[...toolListings, firstAid].map(tool=>({
 }));
 
 /** Shared by live suggestions and the full results page. No calculation engines are loaded. */
-export function searchCalculators(query:string,category?:ToolCategoryId):ToolListing[] {
+export function searchCalculators(query:string,category?:BrowseCategoryId):ToolListing[] {
   const phrase=normalize(query);
   if(!phrase)return [];
-  const terms=phrase.split(/\s+/);
+  const terms=phrase.split(/\s+/).map(term => term === 'pets' ? 'pet' : term);
   return index
-    .filter(item=>(!category||item.tool.category===category)&&terms.every(term=>item.text.includes(term)))
+    .filter(({tool, text}) => {
+      const inCategory = category === 'pets' ? tool.subcategory === petDirectory.name : !category || tool.category === category;
+      return inCategory && terms.every(term => text.includes(term));
+    })
     .map(item=>{
       const name=item.title.replace(/\s+calculator$/,"");
       const score=(name===phrase||item.title===phrase?1000:item.title.startsWith(phrase)?500:item.title.includes(phrase)?250:0)

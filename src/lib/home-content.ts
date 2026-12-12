@@ -1,13 +1,24 @@
-import {toolCategoryLabels as categoryLabels,type CategoryId,type ToolCategoryId} from "@/lib/site";
+import {toolCategoryLabels as categoryLabels,toolCategories,type BrowseCategoryId,type CategoryId,type ToolCategoryId} from "@/lib/site";
+import {petDirectory} from '@/lib/pet-tools';
 import {spinWheels,wheelHref} from "@/lib/spin-wheels/catalog";
 import {timeTools} from '@/lib/time/tools';
 export {toolCategoryLabels as categoryLabels} from "@/lib/site";
 
-export type HomeCategory = ToolCategoryId | "all";
+export type HomeCategory = BrowseCategoryId | "all";
 export type FeaturedTool = {title:string; slug:string; category:ToolCategoryId; description:string; href?:string; favorite?:boolean};
-export type Spotlight = {category:ToolCategoryId; title:string; description:string; links:{title:string;slug:string;href?:string}[]};
-export const homeFilters:{id:HomeCategory;label:string}[]=[{id:"all",label:"All tools"},...Object.entries(categoryLabels).map(([id,label])=>({id:id as ToolCategoryId,label}))];
-export const spotlights:Record<ToolCategoryId,Spotlight>={
+export type Spotlight = {category:BrowseCategoryId; title:string; description:string; links:{title:string;slug:string;href?:string}[]};
+export const homeFilters:{id:HomeCategory;label:string}[]=[{id:"all",label:"All tools"},...toolCategories.map(({id})=>({id,label:categoryLabels[id]}))];
+export const spotlights:Record<BrowseCategoryId,Spotlight>={
+  pets: {
+    category: 'pets',
+    title: 'Plan ahead for your pet.',
+    description: 'See how long a bag of food will last, check daily costs and prepare for an emergency.',
+    links: [
+      {title: 'Pet food cost calculator', slug: 'pet-food-cost-calculator'},
+      {title: 'Dog food bag calculator', slug: 'dog-food-bag-calculator'},
+      {title: 'Pet first aid quick reference', slug: 'pet-first-aid', href: petDirectory.firstAid},
+    ],
+  },
   time:{category:'time',title:'Make time work for you.',description:'Plan a call, check a date, or focus on what comes next.',links:timeTools.slice(0,3).map(tool=>({...tool}))},
   finance:{category:"finance",title:"Plan your next move.",description:"Run the numbers. Explore your options. Make more confident decisions.",links:[{title:"Mortgage calculator",slug:"mortgage-calculator"},{title:"Loan calculator",slug:"loan-calculator"},{title:"Retirement calculator",slug:"retirement-calculator"}]},
   health:{category:"health",title:"Know your numbers.",description:"Explore the estimates behind your nutrition, fitness, and everyday health.",links:[{title:"BMI calculator",slug:"bmi-calculator"},{title:"Calorie calculator",slug:"calorie-calculator"},{title:"BMR calculator",slug:"bmr-calculator"}]},
@@ -19,7 +30,7 @@ const compound:FeaturedTool={title:"Compound interest",slug:"compound-interest-c
 const bmi:FeaturedTool={title:"BMI",slug:"bmi-calculator",category:"health",description:"Check your body mass index and its reference range."};
 const percentage:FeaturedTool={title:"Percentage",slug:"percent-calculator",category:"math",description:"Calculate percentages, changes, and what-if scenarios."};
 const age:FeaturedTool={title:"Age",slug:"age-calculator",category:"everyday",description:"Find an exact age in years, months, and days."};
-export const featuredTools:Record<HomeCategory,FeaturedTool[]>={
+export const featuredTools:Record<ToolCategoryId | 'all',FeaturedTool[]>={
   time:timeTools.map(tool=>({...tool,category:'time',favorite:false})),
   all:[compound,bmi,percentage,age],
   finance:[compound,{title:"Salary",slug:"salary-calculator",category:"finance",description:"Compare hourly, monthly, and annual pay."},{title:"Investment",slug:"investment-calculator",category:"finance",description:"Explore contributions and potential returns."},{title:"Income tax",slug:"tax-calculator",category:"finance",description:"Estimate your US federal income tax."}],

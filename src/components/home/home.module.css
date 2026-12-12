@@ -40,8 +40,8 @@
 
 /* Categories stay light and scannable instead of becoming another card wall. */
 .browse { padding-top: 0; }
-.categoryGrid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); padding-top: 8px; }
-.category { display: flex; flex-direction: column; align-items: start; border-inline-start: 1px solid var(--color-line); padding: 0 28px; min-width: 0; }
+.categoryGrid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); padding-top: 8px; }
+.category { display: flex; flex-direction: column; align-items: start; border-inline-start: 1px solid var(--color-line); padding: 0 18px; min-width: 0; }
 .category:first-child { border-inline-start: 0; padding-inline-start: 0; }
 .category:last-child { padding-inline-end: 0; }
 .categoryIcon { display: grid; place-items: center; height: 44px; width: 44px; border-radius: 10px; background: var(--color-brand-tile); color: var(--color-brand-tile-ink); margin-bottom: 18px; }
@@ -93,6 +93,15 @@
   .category { padding-inline: 20px; }
   .spotlight { gap: 42px; }
 }
+@media (min-width: 1280px) {
+  .category { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+  .category ul { margin-top: 0; align-content: start; }
+}
+@media (800px < width < 1280px) {
+  .categoryGrid { grid-template-columns: repeat(3,minmax(0,1fr)); row-gap: 32px; }
+  .category:nth-child(3n + 1) { border-inline-start: 0; padding-inline-start: 0; }
+  .category:nth-child(3n) { padding-inline-end: 0; }
+}
 @media(max-width:800px) {
   .section { padding-block: 48px; }
   .sectionHeading { align-items: start; gap: 20px; }
@@ -106,6 +115,7 @@
   .categoryGrid { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 32px; }
   .category { padding-inline: 28px; }
   .category:nth-child(odd) { border-inline-start: 0; padding-inline-start: 0; }
+  .category:nth-child(even) { padding-inline-end: 0; }
   .category>p { max-width: 260px; }
   .browse,.faq { padding-top: 0; }
   .guideGrid { gap: 22px; }

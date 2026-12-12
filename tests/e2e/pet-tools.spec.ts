@@ -3,6 +3,37 @@ import AxeBuilder from '@axe-core/playwright';
 
 const directory = '/calculators/everyday/pet-care';
 
+test('the homepage Pet care filter shows each pet once and scopes search suggestions and results', async ({page}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await page.goto('/');
+  const filters = page.getByRole('group', {name: 'Filter featured calculators'});
+  const pets = filters.getByRole('button', {name: 'Pet care', exact: true});
+  const cards = page.locator('#featured-calculators [data-calculator-card]');
+  const petCards = page.locator('[data-featured-subcategory="Pet care"] [data-calculator-card]');
+  const slugs = await petCards.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-calculator-card')).sort());
+  expect(slugs).toHaveLength(21);
+  expect(new Set(slugs).size).toBe(slugs.length);
+  await expect(pets).toHaveAccessibleDescription('21 tools');
+  await pets.click();
+  await expect(pets).toHaveAttribute('aria-pressed', 'true');
+  await expect(cards).toHaveCount(slugs.length);
+  expect(await cards.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-calculator-card')).sort())).toEqual(slugs);
+  await expect(page.locator('#featured-calculators a[href$="#first-aid"]')).toHaveAttribute('href', directory + '#first-aid');
+  await expect(page.locator('section[aria-labelledby="featured-title"]').getByRole('link', {name: 'Explore pet care'})).toHaveAttribute('href', directory);
+  await expect(page.locator('section[aria-labelledby="browse-title"] h3 a[href="' + directory + '"]')).toBeVisible();
+  const input = page.getByRole('combobox', {name: 'Search calculators'});
+  await input.fill('mortgage');
+  await expect(page.getByText('No matches in pet care')).toBeVisible();
+  await input.fill('age');
+  await expect(page.getByRole('option').filter({hasText: 'Dog Age Calculator'})).toBeVisible();
+  await input.press('Enter');
+  await expect(page).toHaveURL(/\/search\?q=age&category=pets$/);
+  await expect(page.getByText('Searching in pet care.', {exact: false})).toBeVisible();
+  await expect(page.locator('[data-calculator-card="cat-age-calculator"]')).toBeVisible();
+  const results = await page.locator('.directory-grid [data-calculator-card]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-calculator-card')));
+  expect(results.every(slug => slugs.includes(slug))).toBe(true);
+});
+
 async function calculate(page: Page, expected: string) {
   await page.getByRole('button', {name: 'Calculate', exact: true}).click();
   await expect(page.locator('#calculation-summary .primary-metric')).toContainText(expected);

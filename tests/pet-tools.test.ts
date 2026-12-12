@@ -27,6 +27,10 @@ describe('Pet care discovery', () => {
       expect(relatedTools(toolMap.get(slug)!).every(t => t.subcategory === petDirectory.name)).toBe(true);
     }
     expect(searchCalculators('pet first aid')[0].href).toBe(petDirectory.firstAid);
+    expect(searchCalculators('pets', 'pets').filter(t => t.type !== 'reference')).toHaveLength(tools.length);
+    expect(searchCalculators('first aid', 'pets')[0].href).toBe(petDirectory.firstAid);
+    expect(searchCalculators('age', 'pets').every(t => t.subcategory === petDirectory.name)).toBe(true);
+    expect(searchCalculators('mortgage', 'pets')).toEqual([]);
     expect(searchCalculators('dog years')[0].slug).toBe('dog-age-calculator');
     expect(searchCalculators('kitten age')[0].slug).toBe('cat-age-calculator');
     expect(searchCalculators('cat food cost').some(t => t.slug === 'pet-food-cost-calculator')).toBe(true);
